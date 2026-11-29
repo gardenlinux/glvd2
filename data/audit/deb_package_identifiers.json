@@ -5584,6 +5584,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/ezdxf": {
+        "VendorProductIDs": [
+            "\"mozman\":\"ezdxf\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/ezdxf"
+        ]
+    },
     "pkg:deb/debian/f2fs-tools": {
         "VendorProductIDs": [
             "\"n/a\":\"f2fs-tools\""
@@ -11268,6 +11278,7 @@
             "cpe:2.3:a:linuxcontainers:incus:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": [
+            "\"https://canonical.com/lxd\":\"lxd\"",
             "\"https://github.com/canonical\":\"lxd\"",
             "\"https://github.com/canonical/lxd\":\"lxd\""
         ],
@@ -23766,9 +23777,13 @@
             "\"opencv\":\"opencv\"",
             "\"opencv\":\"wechat_qrcode module\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:opencv:opencv:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/opencv/opencv"
+        ]
     },
     "pkg:deb/debian/opendkim": {
         "VendorProductIDs": [
@@ -28653,6 +28668,14 @@
         "PackageIDs": [
             "\"https://github.com/pulp/pulp_python\":\"pulp_python\""
         ],
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/python-pylxd": {
+        "VendorProductIDs": [
+            "\"canonical\":\"pylxd\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
         "PackageURLs": null
     },
     "pkg:deb/debian/python-pyramid": {

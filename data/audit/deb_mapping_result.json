@@ -2363,7 +2363,7 @@
             "pkg:deb/debian/assertj-core": 1
         },
         "\"assimp\":\"assimp\"": {
-            "pkg:deb/debian/assimp": 29
+            "pkg:deb/debian/assimp": 30
         },
         "\"asterisk\":\"asterisk\"": {
             "pkg:deb/debian/asterisk": 37
@@ -2911,14 +2911,17 @@
             "pkg:deb/debian/linux": 1
         },
         "\"canonical\":\"lxd\"": {
-            "pkg:deb/debian/incus": 24,
-            "pkg:deb/debian/lxd": 48
+            "pkg:deb/debian/incus": 27,
+            "pkg:deb/debian/lxd": 81
         },
         "\"canonical\":\"ppp\"": {
             "pkg:deb/debian/ppp": 1
         },
         "\"canonical\":\"pulseaudio\"": {
             "pkg:deb/debian/pulseaudio": 2
+        },
+        "\"canonical\":\"pylxd\"": {
+            "pkg:deb/debian/python-pylxd": 1
         },
         "\"canonical\":\"python-apt\"": {
             "pkg:deb/debian/python-apt": 4
@@ -4744,8 +4747,8 @@
         },
         "\"freerdp\":\"freerdp\"": {
             "pkg:deb/debian/freerdp": 41,
-            "pkg:deb/debian/freerdp2": 328,
-            "pkg:deb/debian/freerdp3": 267
+            "pkg:deb/debian/freerdp2": 329,
+            "pkg:deb/debian/freerdp3": 268
         },
         "\"freeswitch\":\"sofia-sip\"": {
             "pkg:deb/debian/sofia-sip": 6
@@ -4889,7 +4892,7 @@
         },
         "\"ggml-org\":\"llama.cpp\"": {
             "pkg:deb/debian/ggml": 1,
-            "pkg:deb/debian/llama.cpp": 37
+            "pkg:deb/debian/llama.cpp": 38
         },
         "\"ggml-org\":\"whisper.cpp\"": {
             "pkg:deb/debian/whisper.cpp": 5
@@ -6230,7 +6233,7 @@
         },
         "\"gopacket\":\"gopacket\"": {
             "pkg:deb/debian/golang-github-gopacket-gopacket": 4,
-            "pkg:deb/debian/gopacket": 3
+            "pkg:deb/debian/gopacket": 4
         },
         "\"gopasspw\":\"gopass\"": {
             "pkg:deb/debian/golang-github-gopasspw-gopass": 1
@@ -6263,7 +6266,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "\"gpac\":\"gpac\"": {
-            "pkg:deb/debian/gpac": 117
+            "pkg:deb/debian/gpac": 118
         },
         "\"gpac\":\"gpac/gpac\"": {
             "pkg:deb/debian/gpac": 47
@@ -7033,7 +7036,7 @@
         },
         "\"imagemagick\":\"imagemagick\"": {
             "pkg:deb/debian/graphicsmagick": 4,
-            "pkg:deb/debian/imagemagick": 282
+            "pkg:deb/debian/imagemagick": 283
         },
         "\"immutable-js\":\"immutable-js\"": {
             "pkg:deb/debian/node-immutable": 3
@@ -9553,6 +9556,9 @@
             "pkg:deb/debian/firefox-esr": 8,
             "pkg:deb/debian/thunderbird": 13
         },
+        "\"mozman\":\"ezdxf\"": {
+            "pkg:deb/debian/ezdxf": 1
+        },
         "\"mpack\":\"mpack\"": {
             "pkg:deb/debian/mpack": 1
         },
@@ -11342,7 +11348,7 @@
             "pkg:deb/debian/open-vm-tools": 2
         },
         "\"n/a\":\"open5gs\"": {
-            "pkg:deb/debian/open5gs": 125
+            "pkg:deb/debian/open5gs": 128
         },
         "\"n/a\":\"open62541\"": {
             "pkg:deb/debian/open62541": 2
@@ -12353,7 +12359,7 @@
             "pkg:deb/debian/fastd": 1
         },
         "\"net-snmp\":\"net-snmp\"": {
-            "pkg:deb/debian/net-snmp": 8
+            "pkg:deb/debian/net-snmp": 9
         },
         "\"netapp\":\"active_iq_unified_manager\"": {
             "pkg:deb/debian/bouncycastle": 1,
@@ -13528,7 +13534,7 @@
             "pkg:deb/debian/opencryptoki": 3
         },
         "\"opencv\":\"opencv\"": {
-            "pkg:deb/debian/opencv": 1
+            "pkg:deb/debian/opencv": 2
         },
         "\"opencv\":\"wechat_qrcode module\"": {
             "pkg:deb/debian/opencv": 2
@@ -16281,7 +16287,7 @@
         "\"samba\":\"samba\"": {
             "pkg:deb/debian/cifs-utils": 1,
             "pkg:deb/debian/heimdal": 2,
-            "pkg:deb/debian/samba": 18
+            "pkg:deb/debian/samba": 20
         },
         "\"samboy\":\"maradns\"": {
             "pkg:deb/debian/maradns": 1
@@ -20942,7 +20948,7 @@
             "pkg:deb/debian/asio": 1
         },
         "cpe:2.3:a:assimp:assimp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/assimp": 58
+            "pkg:deb/debian/assimp": 59
         },
         "cpe:2.3:a:asterisk:asterisk:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/asterisk": 2
@@ -21624,8 +21630,8 @@
             "pkg:deb/debian/freeradius": 1
         },
         "cpe:2.3:a:freerdp:freerdp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/freerdp2": 185,
-            "pkg:deb/debian/freerdp3": 185
+            "pkg:deb/debian/freerdp2": 186,
+            "pkg:deb/debian/freerdp3": 186
         },
         "cpe:2.3:a:frontaccounting:frontaccounting:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/frontaccounting": 6
@@ -21690,7 +21696,7 @@
             "pkg:deb/debian/whisper.cpp": 4
         },
         "cpe:2.3:a:ggml:llama.cpp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/llama.cpp": 20
+            "pkg:deb/debian/llama.cpp": 21
         },
         "cpe:2.3:a:ghost:ghost:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ghost": 38
@@ -21995,7 +22001,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "cpe:2.3:a:gpac:gpac:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/gpac": 170
+            "pkg:deb/debian/gpac": 171
         },
         "cpe:2.3:a:gpsd_project:gpsd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gpsd": 2
@@ -22173,7 +22179,7 @@
         },
         "cpe:2.3:a:imagemagick:imagemagick:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/graphicsmagick": 3,
-            "pkg:deb/debian/imagemagick": 126
+            "pkg:deb/debian/imagemagick": 127
         },
         "cpe:2.3:a:influxdata:influxdb:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/influxdb": 1
@@ -22981,7 +22987,7 @@
             "pkg:deb/debian/neovim": 1
         },
         "cpe:2.3:a:net-snmp:net-snmp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/net-snmp": 4
+            "pkg:deb/debian/net-snmp": 5
         },
         "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/bouncycastle": 1,
@@ -23284,7 +23290,7 @@
             "pkg:deb/debian/dovecot": 1
         },
         "cpe:2.3:a:open5gs:open5gs:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/open5gs": 124
+            "pkg:deb/debian/open5gs": 127
         },
         "cpe:2.3:a:open62541:open62541:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/open62541": 6
@@ -23313,6 +23319,9 @@
         "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/openssh": 33,
             "pkg:deb/debian/openssh-gssapi": 15
+        },
+        "cpe:2.3:a:opencv:opencv:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/opencv": 1
         },
         "cpe:2.3:a:opendmarc:opendmarc:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/opendmarc": 1
@@ -25137,7 +25146,7 @@
             "pkg:deb/debian/libcap2": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"389-ds-base\"": {
-            "pkg:deb/debian/389-ds-base": 41
+            "pkg:deb/debian/389-ds-base": 42
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ImageMagick\"": {
             "pkg:deb/debian/imagemagick": 21
@@ -26512,13 +26521,13 @@
             "pkg:deb/debian/rust-rpm-sequoia": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba\"": {
-            "pkg:deb/debian/samba": 28
+            "pkg:deb/debian/samba": 30
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba-winbind\"": {
             "pkg:deb/debian/samba": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba4\"": {
-            "pkg:deb/debian/samba": 27
+            "pkg:deb/debian/samba": 29
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sbc\"": {
             "pkg:deb/debian/sbc": 1
@@ -27311,7 +27320,8 @@
             "pkg:deb/debian/juju": 1
         },
         "\"https://canonical.com/lxd\":\"lxd\"": {
-            "pkg:deb/debian/lxd": 1
+            "pkg:deb/debian/incus": 1,
+            "pkg:deb/debian/lxd": 4
         },
         "\"https://catalog.redhat.com/software/containers/\":\"aom-main\"": {
             "pkg:deb/debian/aom": 4
@@ -28536,7 +28546,7 @@
             "pkg:deb/debian/qemu": 1
         },
         "\"https://gitlab.com/samba-team/samba\":\"samba\"": {
-            "pkg:deb/debian/samba": 3
+            "pkg:deb/debian/samba": 5
         },
         "\"https://gitlab.freedesktop.org/gstreamer/gst-plugins-good\":\"gst-plugins-good\"": {
             "pkg:deb/debian/gst-plugins-good1.0": 5
@@ -31180,7 +31190,7 @@
             "pkg:deb/debian/bluez-alsa": 1
         },
         "pkg:github/assimp/assimp": {
-            "pkg:deb/debian/assimp": 22
+            "pkg:deb/debian/assimp": 23
         },
         "pkg:github/bakulf/libnxml": {
             "pkg:deb/debian/libnxml": 1
@@ -31330,7 +31340,7 @@
             "pkg:deb/debian/zziplib": 2
         },
         "pkg:github/ggml-org/llama.cpp": {
-            "pkg:deb/debian/llama.cpp": 10
+            "pkg:deb/debian/llama.cpp": 11
         },
         "pkg:github/gleam-lang/gleam": {
             "pkg:deb/debian/gleam": 6
@@ -31342,7 +31352,7 @@
             "pkg:deb/debian/libxml2": 4
         },
         "pkg:github/gpac/gpac": {
-            "pkg:deb/debian/gpac": 93
+            "pkg:deb/debian/gpac": 94
         },
         "pkg:github/gphoto/libgphoto2": {
             "pkg:deb/debian/libgphoto2": 1
@@ -31521,7 +31531,7 @@
             "pkg:deb/debian/ghidra": 19
         },
         "pkg:github/net-snmp/net-snmp": {
-            "pkg:deb/debian/net-snmp": 1
+            "pkg:deb/debian/net-snmp": 2
         },
         "pkg:github/netbox-community/netbox": {
             "pkg:deb/debian/netbox": 3
@@ -31572,6 +31582,9 @@
         },
         "pkg:github/open62541/open62541": {
             "pkg:deb/debian/open62541": 1
+        },
+        "pkg:github/opencv/opencv": {
+            "pkg:deb/debian/opencv": 1
         },
         "pkg:github/openshot/openshot-qt": {
             "pkg:deb/debian/openshot-qt": 1
@@ -32473,6 +32486,9 @@
         },
         "pkg:pypi/dulwich": {
             "pkg:deb/debian/dulwich": 5
+        },
+        "pkg:pypi/ezdxf": {
+            "pkg:deb/debian/ezdxf": 1
         },
         "pkg:pypi/flexget": {
             "pkg:deb/debian/flexget": 1
