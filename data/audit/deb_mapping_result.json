@@ -1696,7 +1696,7 @@
             "pkg:deb/debian/shiro": 1
         },
         "\"apache software foundation\":\"apache shiro\"": {
-            "pkg:deb/debian/shiro": 25
+            "pkg:deb/debian/shiro": 26
         },
         "\"apache software foundation\":\"apache solr\"": {
             "pkg:deb/debian/lucene-solr": 26
@@ -3946,7 +3946,7 @@
             "pkg:deb/debian/dpdk": 1
         },
         "\"dpgaspar\":\"flask-appbuilder\"": {
-            "pkg:deb/debian/flask-appbuilder": 13
+            "pkg:deb/debian/flask-appbuilder": 14
         },
         "\"drakkan\":\"sftpgo\"": {
             "pkg:deb/debian/sftpgo": 13
@@ -5115,7 +5115,7 @@
             "pkg:deb/debian/gittuf": 5
         },
         "\"giuspen\":\"cherrytree\"": {
-            "pkg:deb/debian/cherrytree": 2
+            "pkg:deb/debian/cherrytree": 4
         },
         "\"gksu-polkit\":\"gksu-polkit\"": {
             "pkg:deb/debian/gksu-polkit": 2
@@ -17827,6 +17827,9 @@
             "pkg:deb/debian/smarty": 1,
             "pkg:deb/debian/smarty3": 1
         },
+        "\"smb4k project\":\"smb4k\"": {
+            "pkg:deb/debian/smb4k": 2
+        },
         "\"smokeping\":\"smokeping\"": {
             "pkg:deb/debian/smokeping": 2
         },
@@ -21156,7 +21159,7 @@
             "pkg:deb/debian/ckeck-mk": 1
         },
         "cpe:2.3:a:cherrytree_project:cherrytree:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/cherrytree": 2
+            "pkg:deb/debian/cherrytree": 4
         },
         "cpe:2.3:a:chmlib:chmlib:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/chmlib": 1
@@ -21390,7 +21393,7 @@
             "pkg:deb/debian/dotclear": 3
         },
         "cpe:2.3:a:dpgaspar:flask-appbuilder:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/flask-appbuilder": 2
+            "pkg:deb/debian/flask-appbuilder": 3
         },
         "cpe:2.3:a:dpkp:kafka-python:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/python-kafka": 2
@@ -24323,6 +24326,9 @@
         "cpe:2.3:a:smarty-php:smarty:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/smarty3": 1,
             "pkg:deb/debian/smarty4": 1
+        },
+        "cpe:2.3:a:smb4k_project:smb4k:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/smb4k": 2
         },
         "cpe:2.3:a:snakeyaml_project:snakeyaml:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/snakeyaml": 1
@@ -30074,7 +30080,7 @@
             "pkg:deb/debian/shiro": 1
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.shiro:shiro-core\"": {
-            "pkg:deb/debian/shiro": 7
+            "pkg:deb/debian/shiro": 8
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.shiro:shiro-guice\"": {
             "pkg:deb/debian/shiro": 2
@@ -31342,6 +31348,9 @@
         "pkg:github/ggml-org/llama.cpp": {
             "pkg:deb/debian/llama.cpp": 11
         },
+        "pkg:github/giuspen/cherrytree": {
+            "pkg:deb/debian/cherrytree": 2
+        },
         "pkg:github/gleam-lang/gleam": {
             "pkg:deb/debian/gleam": 6
         },
@@ -32066,7 +32075,7 @@
             "pkg:deb/debian/shiro": 1
         },
         "pkg:maven/org.apache.shiro/shiro-core": {
-            "pkg:deb/debian/shiro": 4
+            "pkg:deb/debian/shiro": 5
         },
         "pkg:maven/org.apache.shiro/shiro-guice": {
             "pkg:deb/debian/shiro": 1
@@ -32489,6 +32498,9 @@
         },
         "pkg:pypi/ezdxf": {
             "pkg:deb/debian/ezdxf": 1
+        },
+        "pkg:pypi/flask-appbuilder": {
+            "pkg:deb/debian/flask-appbuilder": 1
         },
         "pkg:pypi/flexget": {
             "pkg:deb/debian/flexget": 1

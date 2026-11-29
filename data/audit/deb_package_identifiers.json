@@ -2782,7 +2782,9 @@
             "cpe:2.3:a:cherrytree_project:cherrytree:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/giuspen/cherrytree"
+        ]
     },
     "pkg:deb/debian/chicken": {
         "VendorProductIDs": [
@@ -6001,7 +6003,9 @@
             "cpe:2.3:a:dpgaspar:flask-appbuilder:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/flask-appbuilder"
+        ]
     },
     "pkg:deb/debian/flask-caching": {
         "VendorProductIDs": [
@@ -33417,9 +33421,12 @@
     },
     "pkg:deb/debian/smb4k": {
         "VendorProductIDs": [
-            "\"https://github.com/kde/\":\"smb4k\""
+            "\"https://github.com/kde/\":\"smb4k\"",
+            "\"smb4k project\":\"smb4k\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:smb4k_project:smb4k:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": null
     },
