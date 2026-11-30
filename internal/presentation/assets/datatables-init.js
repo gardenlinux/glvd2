@@ -102,6 +102,11 @@
           colReorder: true,
           language: { thousands: "," },
         };
+        var pageLength = Number(this.dataset.pageLength);
+        if (options.lengthMenu.indexOf(pageLength) !== -1) {
+          options.pageLength = pageLength;
+        }
+
         if (this.dataset.columnVisibility === "true" &&
             jq.fn.dataTable && jq.fn.dataTable.Buttons && jq.fn.dataTable.ext.buttons.colvis) {
           options.columnDefs = [];

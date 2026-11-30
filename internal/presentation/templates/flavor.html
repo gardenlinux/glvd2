@@ -1,6 +1,6 @@
 {{define "content"}}
 <section aria-labelledby="cves-heading">
-  <h2 id="cves-heading">CVEs</h2>
+  <h2 id="cves-heading">Relevant CVEs</h2>
   <p>{{num (len .CVEs)}} CVEs with results for source packages included in this flavor. Only CVEs relevant to Garden Linux are listed.</p>
   {{if .CVEs}}
   {{template "scopeFilters" .}}
