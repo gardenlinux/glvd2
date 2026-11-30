@@ -2363,7 +2363,7 @@
             "pkg:deb/debian/assertj-core": 1
         },
         "\"assimp\":\"assimp\"": {
-            "pkg:deb/debian/assimp": 30
+            "pkg:deb/debian/assimp": 31
         },
         "\"asterisk\":\"asterisk\"": {
             "pkg:deb/debian/asterisk": 37
@@ -4672,7 +4672,7 @@
             "pkg:deb/debian/foreman": 1
         },
         "\"forgejo\":\"forgejo\"": {
-            "pkg:deb/debian/forgejo": 8
+            "pkg:deb/debian/forgejo": 9
         },
         "\"form-data\":\"form-data\"": {
             "pkg:deb/debian/node-form-data": 1
@@ -5395,7 +5395,10 @@
             "pkg:deb/debian/autogen": 1
         },
         "\"gnu\":\"libredwg\"": {
-            "pkg:deb/debian/libredwg": 13
+            "pkg:deb/debian/libredwg": 14
+        },
+        "\"gnu\":\"m4\"": {
+            "pkg:deb/debian/m4": 1
         },
         "\"gnu\":\"mailman\"": {
             "pkg:deb/debian/mailman": 3
@@ -8010,7 +8013,7 @@
             "pkg:deb/debian/kubernetes": 54
         },
         "\"kyz\":\"libmspack\"": {
-            "pkg:deb/debian/libmspack": 2
+            "pkg:deb/debian/libmspack": 3
         },
         "\"l2c2technologies\":\"koha\"": {
             "pkg:deb/debian/koha": 1
@@ -8525,7 +8528,7 @@
             "pkg:deb/debian/liblivemedia": 1
         },
         "\"live networks, inc.\":\"live555\"": {
-            "pkg:deb/debian/liblivemedia": 1
+            "pkg:deb/debian/liblivemedia": 2
         },
         "\"lix project\":\"lix\"": {
             "pkg:deb/debian/nix": 1
@@ -8825,6 +8828,9 @@
         "\"mechanicalsoup_project\":\"mechanicalsoup\"": {
             "pkg:deb/debian/python-mechanicalsoup": 1
         },
+        "\"mediaarea\":\"mediainfolib\"": {
+            "pkg:deb/debian/libmediainfo": 11
+        },
         "\"mediaarea\":\"zenlib\"": {
             "pkg:deb/debian/libzen": 1
         },
@@ -8896,7 +8902,7 @@
         },
         "\"michaelrsweet\":\"pdfio\"": {
             "pkg:deb/debian/ippsample": 4,
-            "pkg:deb/debian/pdfio": 1
+            "pkg:deb/debian/pdfio": 2
         },
         "\"mickhansen\":\"dottie.js\"": {
             "pkg:deb/debian/node-dottie": 1
@@ -14698,7 +14704,7 @@
             "pkg:deb/debian/postgresql-9.6": 6
         },
         "\"postgresql\":\"psqlodbc\"": {
-            "pkg:deb/debian/psqlodbc": 29
+            "pkg:deb/debian/psqlodbc": 32
         },
         "\"postorius project\":\"postorius\"": {
             "pkg:deb/debian/postorius": 1
@@ -15151,7 +15157,7 @@
             "pkg:deb/debian/pytorch": 1
         },
         "\"pytorch\":\"vision\"": {
-            "pkg:deb/debian/pytorch-vision": 1
+            "pkg:deb/debian/pytorch-vision": 2
         },
         "\"pytorchlightning\":\"pytorch_lightning\"": {
             "pkg:deb/debian/pytorch": 2
@@ -15218,6 +15224,7 @@
             "pkg:deb/debian/qt6-3d": 1,
             "pkg:deb/debian/qt6-base": 1,
             "pkg:deb/debian/qt6-httpserver": 1,
+            "pkg:deb/debian/qt6-multimedia": 1,
             "pkg:deb/debian/qt6-websockets": 2,
             "pkg:deb/debian/qtbase-opensource-src": 1,
             "pkg:deb/debian/qtwebsockets-opensource-src": 2
@@ -15227,11 +15234,11 @@
             "pkg:deb/debian/qt6-5compat": 9,
             "pkg:deb/debian/qt6-base": 21,
             "pkg:deb/debian/qt6-connectivity": 2,
-            "pkg:deb/debian/qt6-declarative": 3,
+            "pkg:deb/debian/qt6-declarative": 4,
             "pkg:deb/debian/qt6-imageformats": 1,
             "pkg:deb/debian/qt6-svg": 4,
             "pkg:deb/debian/qtbase-opensource-src": 24,
-            "pkg:deb/debian/qtbase-opensource-src-gles": 8,
+            "pkg:deb/debian/qtbase-opensource-src-gles": 7,
             "pkg:deb/debian/qtconnectivity-opensource-src": 2,
             "pkg:deb/debian/qtdeclarative-opensource-src": 2,
             "pkg:deb/debian/qtdeclarative-opensource-src-gles": 1,
@@ -15962,7 +15969,7 @@
             "pkg:deb/debian/node-rollup": 2
         },
         "\"ronf\":\"asyncssh\"": {
-            "pkg:deb/debian/python-asyncssh": 5
+            "pkg:deb/debian/python-asyncssh": 9
         },
         "\"rordenlab\":\"dcm2niix\"": {
             "pkg:deb/debian/dcm2niix": 1
@@ -19134,7 +19141,7 @@
             "pkg:deb/debian/libimager-perl": 1
         },
         "\"tornadoweb\":\"tornado\"": {
-            "pkg:deb/debian/python-tornado": 27,
+            "pkg:deb/debian/python-tornado": 28,
             "pkg:deb/debian/salt": 1
         },
         "\"torprject\":\"tor\"": {
@@ -19794,17 +19801,41 @@
         "\"wbond\":\"certvalidator\"": {
             "pkg:deb/debian/python-certvalidator": 1
         },
-        "\"web-token\":\"jwt-encryption-algorithm-ecdh-es\"": {
+        "\"web-token\":\"jwt-core\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 2
+        },
+        "\"web-token\":\"jwt-encryption\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 7
+        },
+        "\"web-token\":\"jwt-encryption-algorithm-aesgcmkw\"": {
             "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
+        "\"web-token\":\"jwt-encryption-algorithm-aeskw\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
+        "\"web-token\":\"jwt-encryption-algorithm-ecdh-es\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 2
+        },
+        "\"web-token\":\"jwt-encryption-algorithm-experimental\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
+        "\"web-token\":\"jwt-encryption-algorithm-rsa\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 2
         },
         "\"web-token\":\"jwt-experimental\"": {
-            "pkg:deb/debian/php-web-token-jwt-framework": 1
+            "pkg:deb/debian/php-web-token-jwt-framework": 3
         },
         "\"web-token\":\"jwt-framework\"": {
-            "pkg:deb/debian/php-web-token-jwt-framework": 4
+            "pkg:deb/debian/php-web-token-jwt-framework": 15
         },
         "\"web-token\":\"jwt-library\"": {
-            "pkg:deb/debian/php-web-token-jwt-framework": 3
+            "pkg:deb/debian/php-web-token-jwt-framework": 14
+        },
+        "\"web-token\":\"jwt-signature\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 4
+        },
+        "\"web-token\":\"jwt-signature-algorithm-rsa\"": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
         },
         "\"web2py\":\"web2py\"": {
             "pkg:deb/debian/web2py": 4
@@ -20951,7 +20982,7 @@
             "pkg:deb/debian/asio": 1
         },
         "cpe:2.3:a:assimp:assimp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/assimp": 59
+            "pkg:deb/debian/assimp": 60
         },
         "cpe:2.3:a:asterisk:asterisk:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/asterisk": 2
@@ -20964,6 +20995,9 @@
         },
         "cpe:2.3:a:asynchttpclient_project:async-http-client:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/async-http-client": 1
+        },
+        "cpe:2.3:a:asyncssh_project:asyncssh:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/python-asyncssh": 4
         },
         "cpe:2.3:a:atheme:atheme:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/atheme-services": 1
@@ -21606,7 +21640,7 @@
             "pkg:deb/debian/fontforge": 1
         },
         "cpe:2.3:a:forgejo:forgejo:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/forgejo": 9
+            "pkg:deb/debian/forgejo": 10
         },
         "cpe:2.3:a:fort_validator_project:fort_validator:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/fort-validator": 4
@@ -21856,7 +21890,10 @@
             "pkg:deb/debian/libidn": 1
         },
         "cpe:2.3:a:gnu:libredwg:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/libredwg": 13
+            "pkg:deb/debian/libredwg": 14
+        },
+        "cpe:2.3:a:gnu:m4:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/m4": 1
         },
         "cpe:2.3:a:gnu:mailman:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mailman": 3
@@ -22428,6 +22465,9 @@
         "cpe:2.3:a:kubernetes:kubernetes:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/kubernetes": 2
         },
+        "cpe:2.3:a:kyz:libmspack:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/libmspack": 1
+        },
         "cpe:2.3:a:l2c2technologies:koha:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/koha": 1
         },
@@ -22613,6 +22653,9 @@
         "cpe:2.3:a:linuxfoundation:onnx:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/onnx": 1
         },
+        "cpe:2.3:a:linuxfoundation:torchvision:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/pytorch-vision": 1
+        },
         "cpe:2.3:a:lipnitsk:libcue:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libcue": 1
         },
@@ -22626,7 +22669,7 @@
             "pkg:deb/debian/openjdk-8": 1
         },
         "cpe:2.3:a:live555:live555:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/liblivemedia": 1
+            "pkg:deb/debian/liblivemedia": 2
         },
         "cpe:2.3:a:llama.cpp:llama.cpp:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/llama.cpp": 1
@@ -22969,7 +23012,7 @@
             "pkg:deb/debian/node-postcss": 2
         },
         "cpe:2.3:a:nats:jwt_library:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/php-web-token-jwt-framework": 3
+            "pkg:deb/debian/php-web-token-jwt-framework": 14
         },
         "cpe:2.3:a:naturalintelligence:fast_xml_parser:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/node-webfont": 1
@@ -23918,13 +23961,14 @@
             "pkg:deb/debian/qt6-5compat": 9,
             "pkg:deb/debian/qt6-base": 21,
             "pkg:deb/debian/qt6-connectivity": 2,
-            "pkg:deb/debian/qt6-declarative": 3,
+            "pkg:deb/debian/qt6-declarative": 4,
             "pkg:deb/debian/qt6-httpserver": 1,
             "pkg:deb/debian/qt6-imageformats": 1,
+            "pkg:deb/debian/qt6-multimedia": 1,
             "pkg:deb/debian/qt6-svg": 4,
             "pkg:deb/debian/qt6-websockets": 2,
             "pkg:deb/debian/qtbase-opensource-src": 24,
-            "pkg:deb/debian/qtbase-opensource-src-gles": 8,
+            "pkg:deb/debian/qtbase-opensource-src-gles": 7,
             "pkg:deb/debian/qtconnectivity-opensource-src": 2,
             "pkg:deb/debian/qtdeclarative-opensource-src": 2,
             "pkg:deb/debian/qtdeclarative-opensource-src-gles": 1,
@@ -23940,10 +23984,16 @@
             "pkg:deb/debian/qt6-5compat": 7,
             "pkg:deb/debian/qt6-base": 9,
             "pkg:deb/debian/qtbase-opensource-src": 14,
-            "pkg:deb/debian/qtbase-opensource-src-gles": 3
+            "pkg:deb/debian/qtbase-opensource-src-gles": 2
+        },
+        "cpe:2.3:a:qt:qtdeclarative:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/qt6-declarative": 1
         },
         "cpe:2.3:a:qt:qthttpserver:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/qt6-httpserver": 1
+        },
+        "cpe:2.3:a:qt:qtmultimedia:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/qt6-multimedia": 1
         },
         "cpe:2.3:a:qt:qtsvg:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/qt6-svg": 1,
@@ -24553,7 +24603,7 @@
             "pkg:deb/debian/tmux": 1
         },
         "cpe:2.3:a:tornadoweb:tornado:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/python-tornado": 12
+            "pkg:deb/debian/python-tornado": 13
         },
         "cpe:2.3:a:torproject:tor:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/tor": 13
@@ -27862,6 +27912,9 @@
         "\"https://cpan.org/modules\":\"ack\"": {
             "pkg:deb/debian/ack": 3
         },
+        "\"https://cpan.org/modules\":\"libnet\"": {
+            "pkg:deb/debian/perl": 1
+        },
         "\"https://cpan.org/modules\":\"libwww-perl\"": {
             "pkg:deb/debian/libwww-perl": 1
         },
@@ -27869,7 +27922,7 @@
             "pkg:deb/debian/libapache2-mod-perl2": 6
         },
         "\"https://cpan.org/modules\":\"perl\"": {
-            "pkg:deb/debian/perl": 9,
+            "pkg:deb/debian/perl": 10,
             "pkg:deb/debian/podlators-perl": 1
         },
         "\"https://cpan.org/modules\":\"podlators\"": {
@@ -28803,7 +28856,7 @@
             "pkg:deb/debian/log4net": 1
         },
         "\"https://odbc.postgresql.org/\":\"psqlodbc\"": {
-            "pkg:deb/debian/psqlodbc": 17
+            "pkg:deb/debian/psqlodbc": 20
         },
         "\"https://packagehub.suse.com/\":\"pam\"": {
             "pkg:deb/debian/pam": 1
@@ -30873,6 +30926,42 @@
         "pkg:composer/vrana/adminer": {
             "pkg:deb/debian/adminer": 1
         },
+        "pkg:composer/web-token/jwt-core": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 2
+        },
+        "pkg:composer/web-token/jwt-encryption": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 7
+        },
+        "pkg:composer/web-token/jwt-encryption-algorithm-aesgcmkw": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
+        "pkg:composer/web-token/jwt-encryption-algorithm-aeskw": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
+        "pkg:composer/web-token/jwt-encryption-algorithm-ecdh-es": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
+        "pkg:composer/web-token/jwt-encryption-algorithm-experimental": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
+        "pkg:composer/web-token/jwt-encryption-algorithm-rsa": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 2
+        },
+        "pkg:composer/web-token/jwt-experimental": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 2
+        },
+        "pkg:composer/web-token/jwt-framework": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 11
+        },
+        "pkg:composer/web-token/jwt-library": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 11
+        },
+        "pkg:composer/web-token/jwt-signature": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 4
+        },
+        "pkg:composer/web-token/jwt-signature-algorithm-rsa": {
+            "pkg:deb/debian/php-web-token-jwt-framework": 1
+        },
         "pkg:conan/log4cxx": {
             "pkg:deb/debian/log4cxx": 1
         },
@@ -31032,11 +31121,14 @@
         "pkg:cpan/YAML": {
             "pkg:deb/debian/libyaml-perl": 2
         },
+        "pkg:cpan/libnet": {
+            "pkg:deb/debian/perl": 1
+        },
         "pkg:cpan/mod_perl": {
             "pkg:deb/debian/libapache2-mod-perl2": 6
         },
         "pkg:cpan/perl": {
-            "pkg:deb/debian/perl": 6,
+            "pkg:deb/debian/perl": 7,
             "pkg:deb/debian/podlators-perl": 1
         },
         "pkg:cpan/podlators": {
@@ -31128,7 +31220,7 @@
             "pkg:deb/debian/librecad": 1
         },
         "pkg:github/LibreDWG/libredwg": {
-            "pkg:deb/debian/libredwg": 1
+            "pkg:deb/debian/libredwg": 2
         },
         "pkg:github/LimeSurvey/LimeSurvey": {
             "pkg:deb/debian/limesurvey": 2
@@ -31504,6 +31596,9 @@
         },
         "pkg:github/mchehab/zbar": {
             "pkg:deb/debian/zbar": 1
+        },
+        "pkg:github/mediaarea/mediainfolib": {
+            "pkg:deb/debian/libmediainfo": 9
         },
         "pkg:github/meetecho/janus-gateway": {
             "pkg:deb/debian/janus": 1
@@ -32487,6 +32582,9 @@
         "pkg:pypi/apache-airflow-task-sdk": {
             "pkg:deb/debian/airflow": 1
         },
+        "pkg:pypi/asyncssh": {
+            "pkg:deb/debian/python-asyncssh": 4
+        },
         "pkg:pypi/biopython": {
             "pkg:deb/debian/python-biopython": 1
         },
@@ -32594,10 +32692,10 @@
             "pkg:deb/debian/thrift": 6
         },
         "pkg:pypi/torchvision": {
-            "pkg:deb/debian/pytorch-vision": 1
+            "pkg:deb/debian/pytorch-vision": 2
         },
         "pkg:pypi/tornado": {
-            "pkg:deb/debian/python-tornado": 11
+            "pkg:deb/debian/python-tornado": 12
         },
         "pkg:pypi/trytond": {
             "pkg:deb/debian/tryton-server": 3
