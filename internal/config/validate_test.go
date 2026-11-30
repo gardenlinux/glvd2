@@ -13,6 +13,12 @@ func TestValidate_AcceptsValidConfig(t *testing.T) {
 	t.Parallel()
 
 	cfg := &config.AppConfig{
+		SBOMAnalysisDir: "./_data/sbom-analysis",
+		SBOMSanityChecks: config.SBOMSanityChecks{
+			MinFlavors:                  50,
+			MinSourcePackagesPerFlavor:  50,
+			MinSourcePackagesPerRelease: 100,
+		},
 		CVEListV5SubRepoPath:     "./_submodules/cvelistV5",
 		DebSecTrackerSubRepoPath: "./_submodules/debian-security-tracker",
 		InternalSqliteDBPath:     "./_data/tmp/internal.sqlite",
@@ -31,6 +37,12 @@ func TestValidate_ValidationErrors(t *testing.T) {
 	t.Parallel()
 
 	full := config.AppConfig{
+		SBOMAnalysisDir: "./_data/sbom-analysis",
+		SBOMSanityChecks: config.SBOMSanityChecks{
+			MinFlavors:                  50,
+			MinSourcePackagesPerFlavor:  50,
+			MinSourcePackagesPerRelease: 100,
+		},
 		CVEListV5SubRepoPath:     "./_submodules/cvelistV5",
 		DebSecTrackerSubRepoPath: "./_submodules/debian-security-tracker",
 		InternalSqliteDBPath:     "./_data/tmp/internal.sqlite",
@@ -52,6 +64,16 @@ func TestValidate_ValidationErrors(t *testing.T) {
 		{"missing InternalSqliteDBPath", func(c *config.AppConfig) { c.InternalSqliteDBPath = "" }},
 		{"missing PkgBuildStoreDir", func(c *config.AppConfig) { c.PkgBuildStoreDir = "" }},
 		{"missing AuditDir", func(c *config.AppConfig) { c.AuditDir = "" }},
+		{"missing SBOMAnalysisDir", func(c *config.AppConfig) { c.SBOMAnalysisDir = "" }},
+		{"zero flavor threshold", func(c *config.AppConfig) { c.SBOMSanityChecks.MinFlavors = 0 }},
+		{
+			"negative flavor source package threshold",
+			func(c *config.AppConfig) { c.SBOMSanityChecks.MinSourcePackagesPerFlavor = -1 },
+		},
+		{
+			"zero release source package threshold",
+			func(c *config.AppConfig) { c.SBOMSanityChecks.MinSourcePackagesPerRelease = 0 },
+		},
 		{"missing AssessmentDataDir", func(c *config.AppConfig) { c.AssessmentsDir = "" }},
 		{"missing BaselineCommitAnchor", func(c *config.AppConfig) { c.BaselineCommitAnchor = "" }},
 		{"missing LastCommitOfRunAnchor", func(c *config.AppConfig) { c.LastCommitOfRunAnchor = "" }},

@@ -3,22 +3,22 @@ package vendormap_test
 import (
 	"testing"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/cvelistv5"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/vendormap"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-// bomDebVendorsGolang builds a CycloneDX BOM where a deb source vendors a golang module.
-func bomDebVendorsGolang(debSource, debPURL, goPURL string) *cdx.BOM {
-	components := []cdx.Component{
-		{BOMRef: "deb", Type: cdx.ComponentTypeLibrary, Name: debSource, Version: "1.0", PackageURL: debPURL},
-		{BOMRef: "go", Type: cdx.ComponentTypeLibrary, Name: "mod", Version: "v1.0.0", PackageURL: goPURL},
+func inclusion(release, source, childPURL string) sbomanalysis.Analysis {
+	return sbomanalysis.Analysis{
+		Release:        release,
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: source, Namespace: "debian", Version: "1.0"}},
+		Vendored: []sbomanalysis.Inclusion{{
+			SourcePackagePURL: "pkg:deb/debian/" + source,
+			Identifiers:       []sbomanalysis.Identifier{{PURL: childPURL}},
+		}},
 	}
-	deps := []cdx.Dependency{{Ref: "deb", Dependencies: &[]string{"go"}}}
-
-	return &cdx.BOM{Components: &components, Dependencies: &deps}
 }
 
 func idsFromPURL(purl string) cvelistv5.Identifiers {
@@ -29,8 +29,7 @@ func TestAccumulator_ResolvesVendoredGolangToDebSource(t *testing.T) {
 	t.Parallel()
 
 	s := vendormap.NewAccumulator()
-	require.NoError(t, s.AddSBOM("", "", bomDebVendorsGolang("containerd",
-		"pkg:deb/debian/containerd@1.0?arch=amd64", "pkg:golang/golang.org/x/net@v0.23.0")))
+	require.NoError(t, s.AddAnalysis(inclusion("1877.3", "containerd", "pkg:golang/golang.org/x/net@v0.23.0")))
 
 	rules, err := s.Result()
 	require.NoError(t, err)
@@ -40,14 +39,12 @@ func TestAccumulator_ResolvesVendoredGolangToDebSource(t *testing.T) {
 	assert.Nil(t, rules.Lookup(idsFromPURL("pkg:golang/github.com/unrelated/x@v1.0.0")))
 }
 
-// The same vendored dep across two releases collapses to one target.
 func TestAccumulator_UnionsSameDepAcrossReleases(t *testing.T) {
 	t.Parallel()
 
 	s := vendormap.NewAccumulator()
-	for range 2 {
-		require.NoError(t, s.AddSBOM("", "", bomDebVendorsGolang("containerd",
-			"pkg:deb/debian/containerd@1.0?arch=amd64", "pkg:golang/golang.org/x/net@v0.23.0")))
+	for _, release := range []string{"1877.3", "2150.8.1"} {
+		require.NoError(t, s.AddAnalysis(inclusion(release, "containerd", "pkg:golang/golang.org/x/net@v0.23.0")))
 	}
 
 	rules, err := s.Result()
@@ -57,38 +54,20 @@ func TestAccumulator_UnionsSameDepAcrossReleases(t *testing.T) {
 		rules.Lookup(idsFromPURL("pkg:golang/golang.org/x/net@v0.23.0")))
 }
 
-// A dep vendored by two different packages yields both targets (set-valued).
 func TestAccumulator_SameDepTwoPackagesYieldsBothTargets(t *testing.T) {
 	t.Parallel()
 
 	goPURL := "pkg:golang/github.com/shared/mod@v1.0.0"
-
 	s := vendormap.NewAccumulator()
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			bomDebVendorsGolang("pkga", "pkg:deb/debian/pkga@1.0?arch=amd64", goPURL),
-		),
-	)
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			bomDebVendorsGolang("pkgb", "pkg:deb/debian/pkgb@1.0?arch=amd64", goPURL),
-		),
-	)
+	require.NoError(t, s.AddAnalysis(inclusion("1877.3", "pkga", goPURL)))
+	require.NoError(t, s.AddAnalysis(inclusion("1877.3", "pkgb", goPURL)))
 
 	rules, err := s.Result()
 	require.NoError(t, err)
 
-	assert.Equal(t, []string{"pkg:deb/debian/pkga", "pkg:deb/debian/pkgb"},
-		rules.Lookup(idsFromPURL(goPURL)))
+	assert.Equal(t, []string{"pkg:deb/debian/pkga", "pkg:deb/debian/pkgb"}, rules.Lookup(idsFromPURL(goPURL)))
 }
 
-// MissingSBOMSet is ignored: without an SBOM there is no dependency graph.
 func TestAccumulator_MissingSBOMSetContributesNothing(t *testing.T) {
 	t.Parallel()
 

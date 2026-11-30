@@ -11,39 +11,39 @@ import (
 	"fmt"
 	"log/slog"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/cpe"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbom"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/glmap"
 	"github.com/gardenlinux/glvd2/internal/identifier"
 	"github.com/gardenlinux/glvd2/internal/purl"
 )
 
-// Accumulator accumulates the derived vendored-inclusion rules across the shared
-// SBOM pass. It implements [sbom.Consumer]. Construct it via [NewAccumulator].
+// Accumulator builds vendored-inclusion rules from SBOM analyses.
+// It implements [sbomanalysis.Consumer]. Construct it via [NewAccumulator].
 type Accumulator struct {
 	derived []glmap.Rule
 }
 
-var _ sbom.Consumer = (*Accumulator)(nil)
+var _ sbomanalysis.Consumer = (*Accumulator)(nil)
 
 // NewAccumulator constructs a vendored-inclusion accumulator.
 func NewAccumulator() *Accumulator {
 	return &Accumulator{}
 }
 
-// AddSBOM folds a release-flavor SBOM's vendored-inclusion rules into the union.
-// Each vendored group (one deb source and the components it ships) becomes a
-// single rule mapping the shipped components' identifiers to the deb-source identity PURL.
-// The release and flavor parameters are unused: the vendormap unions all releases and flavors.
-// A derivation error is a hard failure.
-func (a *Accumulator) AddSBOM(_, _ string, bom *cdx.BOM) error {
-	groups, err := packages.VendoredFromSBOM(bom)
+// AddAnalysis adds rules mapping vendored-component PURLs and CPE vendor/product pairs
+// to the source packages that ship those components. Rules are combined across releases and flavors.
+func (a *Accumulator) AddAnalysis(analysis sbomanalysis.Analysis) error {
+	groups, err := analysis.VendoredGroups()
 	if err != nil {
-		return fmt.Errorf("deriving vendored components: %w", err)
+		return err
 	}
 
+	return a.addGroups(groups)
+}
+
+func (a *Accumulator) addGroups(groups []packages.ShippedBy) error {
 	for _, group := range groups {
 		rule, ruleErr := vendoredRule(group)
 		if ruleErr != nil {
@@ -84,10 +84,9 @@ func vendoredRule(group packages.ShippedBy) (glmap.Rule, error) {
 	return rule, nil
 }
 
-// MissingSBOMSet can be ignored here:
-// without an SBOM there is no dependency graph to derive vendored inclusion from.
+// MissingSBOMSet contributes no vendored relationships for a release with zero published SBOMs.
 func (a *Accumulator) MissingSBOMSet(_ context.Context, releaseVersion string) error {
-	slog.Debug("release has no complete SBOM set; no vendored rules derived",
+	slog.Debug("release has zero published SBOMs, no vendored rules derived",
 		slog.String("release", releaseVersion))
 
 	return nil

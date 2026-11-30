@@ -15,6 +15,24 @@ func hasExactLine(message, line string) bool {
 	return slices.Contains(strings.Split(message, "\n"), line)
 }
 
+func TestSBOMAnalysisPublicationOwnership(t *testing.T) {
+	t.Parallel()
+
+	cfg := &config.AppConfig{SBOMAnalysisDir: "custom/sbom", AuditDir: "custom/audit"}
+	groups := createCommitGroups(cfg)
+	owned := 0
+	for _, group := range groups {
+		if group.Name == string(commitGroupSBOMAnalysis) {
+			assert.Equal(t, []string{cfg.SBOMAnalysisDir}, group.Paths)
+			owned++
+		}
+	}
+
+	assert.Equal(t, 1, owned)
+	assert.NotContains(t, messageForGroup(string(commitGroupAudit), cfg, runSummary{}), "sbom_analysis.json")
+	assert.Contains(t, messageForGroup(string(commitGroupSBOMAnalysis), cfg, runSummary{}), "published SBOM analyses")
+}
+
 func TestCommitMessageForGroup(t *testing.T) {
 	t.Parallel()
 
@@ -34,6 +52,7 @@ func TestCommitMessageForGroup(t *testing.T) {
 		{"assessments as last commit carries both trailers", commitGroupAssessments, true, true, true},
 		{"assessments not last commit omits last-commit trailer", commitGroupAssessments, false, true, false},
 		{"audit as last commit carries only last-commit trailer", commitGroupAudit, true, false, true},
+		{"SBOM analysis carries completion trailer", commitGroupSBOMAnalysis, true, false, true},
 	}
 
 	for _, tc := range tests {

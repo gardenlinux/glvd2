@@ -28,20 +28,35 @@ type Screening struct {
 // defaultEscalationWindow is the wait before an undecided CVE escalates to human triage.
 const defaultEscalationWindow = 24 * time.Hour
 
+const (
+	defaultMinSBOMFlavors                  = 50
+	defaultMinSBOMSourcePackagesPerFlavor  = 50
+	defaultMinSBOMSourcePackagesPerRelease = 100
+)
+
+// SBOMSanityChecks holds plausibility floors for releases with published SBOMs.
+type SBOMSanityChecks struct {
+	MinFlavors                  int `mapstructure:"min_flavors"`
+	MinSourcePackagesPerFlavor  int `mapstructure:"min_source_packages_per_flavor"`
+	MinSourcePackagesPerRelease int `mapstructure:"min_source_packages_per_release"`
+}
+
 type AppConfig struct {
-	CVEListV5SubRepoPath     string    `mapstructure:"cve_list_v5_sub_repo_path"`
-	DebSecTrackerSubRepoPath string    `mapstructure:"deb_sec_tracker_sub_repo_path"`
-	InternalSqliteDBPath     string    `mapstructure:"internal_sqlite_db_path"`
-	PkgBuildStoreDir         string    `mapstructure:"pkgbuild_store_dir"`
-	AuditDir                 string    `mapstructure:"audit_dir"`
-	AssessmentsDir           string    `mapstructure:"assessments_dir"`
-	BaselineCommitAnchor     string    `mapstructure:"baseline_commit_anchor"`
-	LastCommitOfRunAnchor    string    `mapstructure:"last_commit_of_run_anchor"`
-	GLRDReleasesURL          string    `mapstructure:"glrd_releases_url"`
-	SiteOutDir               string    `mapstructure:"site_out_dir"`
-	Screening                Screening `mapstructure:"screening"`
-	Push                     Push      `mapstructure:"push"`
-	Committer                Committer `mapstructure:"committer"`
+	CVEListV5SubRepoPath     string           `mapstructure:"cve_list_v5_sub_repo_path"`
+	DebSecTrackerSubRepoPath string           `mapstructure:"deb_sec_tracker_sub_repo_path"`
+	InternalSqliteDBPath     string           `mapstructure:"internal_sqlite_db_path"`
+	PkgBuildStoreDir         string           `mapstructure:"pkgbuild_store_dir"`
+	SBOMAnalysisDir          string           `mapstructure:"sbom_analysis_dir"`
+	SBOMSanityChecks         SBOMSanityChecks `mapstructure:"sbom_sanity_checks"`
+	AuditDir                 string           `mapstructure:"audit_dir"`
+	AssessmentsDir           string           `mapstructure:"assessments_dir"`
+	BaselineCommitAnchor     string           `mapstructure:"baseline_commit_anchor"`
+	LastCommitOfRunAnchor    string           `mapstructure:"last_commit_of_run_anchor"`
+	GLRDReleasesURL          string           `mapstructure:"glrd_releases_url"`
+	SiteOutDir               string           `mapstructure:"site_out_dir"`
+	Screening                Screening        `mapstructure:"screening"`
+	Push                     Push             `mapstructure:"push"`
+	Committer                Committer        `mapstructure:"committer"`
 }
 
 // LoadAppConfig loads the configuration from the given directory.
@@ -55,6 +70,10 @@ func LoadAppConfig(configDir string) (*AppConfig, error) {
 	v.SetDefault("deb_sec_tracker_sub_repo_path", "./_submodules/debian-security-tracker")
 	v.SetDefault("internal_sqlite_db_path", "./_data/tmp/internal.sqlite")
 	v.SetDefault("pkgbuild_store_dir", "./_data/pkg-build")
+	v.SetDefault("sbom_analysis_dir", "./_data/sbom-analysis")
+	v.SetDefault("sbom_sanity_checks.min_flavors", defaultMinSBOMFlavors)
+	v.SetDefault("sbom_sanity_checks.min_source_packages_per_flavor", defaultMinSBOMSourcePackagesPerFlavor)
+	v.SetDefault("sbom_sanity_checks.min_source_packages_per_release", defaultMinSBOMSourcePackagesPerRelease)
 	v.SetDefault("audit_dir", "./_data/audit")
 	v.SetDefault("assessments_dir", "./_data/assessments")
 	v.SetDefault("baseline_commit_anchor", "GLVD2-Baseline: true")

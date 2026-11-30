@@ -16,6 +16,7 @@ const (
 	commitGroupDebSecTracker commitGroupName = "submodule-debian-security-tracker"
 	commitGroupAssessments   commitGroupName = "assessments"
 	commitGroupPkgBuild      commitGroupName = "pkgbuild"
+	commitGroupSBOMAnalysis  commitGroupName = "sbom-analysis"
 	commitGroupAudit         commitGroupName = "audit"
 )
 
@@ -28,6 +29,7 @@ func createCommitGroups(cfg *config.AppConfig) []publish.CommitGroup {
 		{Name: string(commitGroupDebSecTracker), Paths: []string{cfg.DebSecTrackerSubRepoPath}},
 		{Name: string(commitGroupAssessments), Paths: []string{cfg.AssessmentsDir}},
 		{Name: string(commitGroupPkgBuild), Paths: []string{cfg.PkgBuildStoreDir}},
+		{Name: string(commitGroupSBOMAnalysis), Paths: []string{cfg.SBOMAnalysisDir}},
 		{Name: string(commitGroupAudit), Paths: []string{cfg.AuditDir}},
 	}
 }
@@ -59,6 +61,8 @@ func messageForGroup(name string, cfg *config.AppConfig, summary runSummary) str
 		)
 	case commitGroupPkgBuild:
 		return buildPkgBuildUpdateMessage()
+	case commitGroupSBOMAnalysis:
+		return "chore: update published SBOM analyses"
 	case commitGroupAudit:
 		return buildAuditUpdateMessage([]string{
 			"deb_mapping_result.json",

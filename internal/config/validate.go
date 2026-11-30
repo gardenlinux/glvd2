@@ -12,6 +12,7 @@ func Validate(cfg *AppConfig) error {
 		{cfg.DebSecTrackerSubRepoPath, "deb_sec_tracker_sub_repo_path"},
 		{cfg.InternalSqliteDBPath, "internal_sqlite_db_path"},
 		{cfg.PkgBuildStoreDir, "pkgbuild_store_dir"},
+		{cfg.SBOMAnalysisDir, "sbom_analysis_dir"},
 		{cfg.AuditDir, "audit_dir"},
 		{cfg.AssessmentsDir, "assessments_dir"},
 		{cfg.BaselineCommitAnchor, "baseline_commit_anchor"},
@@ -30,6 +31,19 @@ func Validate(cfg *AppConfig) error {
 			errs,
 			fmt.Errorf("screening.escalation_window must be positive, got %s", cfg.Screening.EscalationWindow),
 		)
+	}
+
+	for _, threshold := range []struct {
+		name  string
+		value int
+	}{
+		{"min_flavors", cfg.SBOMSanityChecks.MinFlavors},
+		{"min_source_packages_per_flavor", cfg.SBOMSanityChecks.MinSourcePackagesPerFlavor},
+		{"min_source_packages_per_release", cfg.SBOMSanityChecks.MinSourcePackagesPerRelease},
+	} {
+		if threshold.value <= 0 {
+			errs = append(errs, fmt.Errorf("sbom_sanity_checks.%s must be positive", threshold.name))
+		}
 	}
 
 	return errors.Join(errs...)

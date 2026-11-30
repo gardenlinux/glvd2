@@ -44,6 +44,12 @@ func TestLoadAppConfig_PathDefaults(t *testing.T) {
 		assert.Equal(t, "./_submodules/debian-security-tracker", s.DebSecTrackerSubRepoPath)
 		assert.Equal(t, "./_data/tmp/internal.sqlite", s.InternalSqliteDBPath)
 		assert.Equal(t, "./_data/pkg-build", s.PkgBuildStoreDir)
+		assert.Equal(t, "./_data/sbom-analysis", s.SBOMAnalysisDir)
+		assert.Equal(
+			t,
+			config.SBOMSanityChecks{MinFlavors: 50, MinSourcePackagesPerFlavor: 50, MinSourcePackagesPerRelease: 100},
+			s.SBOMSanityChecks,
+		)
 		assert.Equal(t, "./_data/audit", s.AuditDir)
 		assert.Equal(t, "./_data/assessments", s.AssessmentsDir)
 		assert.Equal(t, "./_data/site", s.SiteOutDir)
@@ -58,6 +64,11 @@ func TestLoadAppConfig_PathOverrides(t *testing.T) {
 deb_sec_tracker_sub_repo_path: custom/tracker
 internal_sqlite_db_path: custom/database.sqlite
 pkgbuild_store_dir: custom/builds
+sbom_analysis_dir: custom/sbom
+sbom_sanity_checks:
+  min_flavors: 2
+  min_source_packages_per_flavor: 3
+  min_source_packages_per_release: 4
 audit_dir: custom/evidence
 assessments_dir: custom/records
 site_out_dir: custom/html
@@ -71,6 +82,12 @@ site_out_dir: custom/html
 	assert.Equal(t, "custom/tracker", s.DebSecTrackerSubRepoPath)
 	assert.Equal(t, "custom/database.sqlite", s.InternalSqliteDBPath)
 	assert.Equal(t, "custom/builds", s.PkgBuildStoreDir)
+	assert.Equal(t, "custom/sbom", s.SBOMAnalysisDir)
+	assert.Equal(
+		t,
+		config.SBOMSanityChecks{MinFlavors: 2, MinSourcePackagesPerFlavor: 3, MinSourcePackagesPerRelease: 4},
+		s.SBOMSanityChecks,
+	)
 	assert.Equal(t, "custom/evidence", s.AuditDir)
 	assert.Equal(t, "custom/records", s.AssessmentsDir)
 	assert.Equal(t, "custom/html", s.SiteOutDir)
