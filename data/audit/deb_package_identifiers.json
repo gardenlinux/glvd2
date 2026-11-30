@@ -14385,6 +14385,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/libemail-address-xs-perl": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Email-Address-XS\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/Email-Address-XS"
+        ]
+    },
     "pkg:deb/debian/libemail-mime-perl": {
         "VendorProductIDs": [
             "\"rjbs\":\"email-mime\"",
@@ -14531,6 +14541,16 @@
         ],
         "PackageURLs": null
     },
+    "pkg:deb/debian/libfindbin-libs-perl": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"FindBin-libs\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/FindBin-libs"
+        ]
+    },
     "pkg:deb/debian/libfontenc": {
         "VendorProductIDs": [
             "\"x.org\":\"libfontenc\""
@@ -14648,6 +14668,16 @@
             "\"php group\":\"php\""
         ],
         "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/libgeotiff": {
+        "VendorProductIDs": [
+            "\"osgeo\":\"libgeotiff\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:osgeo:libgeotiff:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": null
     },
@@ -15628,6 +15658,16 @@
         ],
         "PackageURLs": [
             "pkg:cpan/Net-OAuth"
+        ]
+    },
+    "pkg:deb/debian/libnet-server-perl": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Net-Server\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/Net-Server"
         ]
     },
     "pkg:deb/debian/libnet-statsd-perl": {
@@ -29491,11 +29531,13 @@
     "pkg:deb/debian/qt6-base": {
         "VendorProductIDs": [
             "\"qt\":\"qt framework\"",
+            "\"qt\":\"qt insight tracker\"",
             "\"qt\":\"qt\"",
             "\"qt\":\"qtbase\""
         ],
         "CPEs": [
             "cpe:2.3:a:qt:qt:*:*:*:*:*:*:*:*",
+            "cpe:2.3:a:qt:qt_insight_tracker:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:qt:qtbase:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
@@ -37988,6 +38030,7 @@
             "\"otrs ag\":\"otrsstorm\"",
             "\"otrs ag\":\"systemmonitoring\"",
             "\"otrs gmbh (former otrs ag)\":\"otrs\"",
+            "\"timlegge\":\"net::saml2\"",
             "\"znuny\":\"lts\"",
             "\"znuny\":\"znuny\""
         ],
@@ -37995,7 +38038,9 @@
             "cpe:2.3:a:znuny:lts:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:znuny:znuny:*:*:*:*:*:*:*:*"
         ],
-        "PackageIDs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Net-SAML2\""
+        ],
         "PackageURLs": null
     },
     "pkg:deb/debian/zoneminder": {

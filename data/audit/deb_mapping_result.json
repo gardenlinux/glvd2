@@ -4534,7 +4534,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 256
+            "pkg:deb/debian/ffmpeg": 258
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -8473,7 +8473,7 @@
             "pkg:deb/debian/linux": 43
         },
         "\"linux\":\"linux\"": {
-            "pkg:deb/debian/linux": 18762,
+            "pkg:deb/debian/linux": 18772,
             "pkg:deb/debian/xen": 4
         },
         "\"linux\":\"linux_kernel\"": {
@@ -14121,6 +14121,9 @@
         "\"osgeo\":\"geos\"": {
             "pkg:deb/debian/geos": 1
         },
+        "\"osgeo\":\"libgeotiff\"": {
+            "pkg:deb/debian/libgeotiff": 2
+        },
         "\"osgeo\":\"shapelib\"": {
             "pkg:deb/debian/shapelib": 1
         },
@@ -15228,6 +15231,9 @@
             "pkg:deb/debian/qt6-websockets": 2,
             "pkg:deb/debian/qtbase-opensource-src": 1,
             "pkg:deb/debian/qtwebsockets-opensource-src": 2
+        },
+        "\"qt\":\"qt insight tracker\"": {
+            "pkg:deb/debian/qt6-base": 1
         },
         "\"qt\":\"qt\"": {
             "pkg:deb/debian/qt4-x11": 1,
@@ -19049,6 +19055,9 @@
         "\"timlegge\":\"io::compress::brotli\"": {
             "pkg:deb/debian/libio-compress-brotli-perl": 1
         },
+        "\"timlegge\":\"net::saml2\"": {
+            "pkg:deb/debian/znuny": 3
+        },
         "\"tinfoil\":\"devise-two-factor\"": {
             "pkg:deb/debian/ruby-devise-two-factor": 1
         },
@@ -21597,7 +21606,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ffmpeg": 241
+            "pkg:deb/debian/ffmpeg": 243
         },
         "cpe:2.3:a:filezilla-project:filezilla_client:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/filezilla": 1
@@ -23620,6 +23629,9 @@
         "cpe:2.3:a:osgeo:gdal:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gdal": 6
         },
+        "cpe:2.3:a:osgeo:libgeotiff:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/libgeotiff": 2
+        },
         "cpe:2.3:a:osgeo:shapelib:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/shapelib": 1
         },
@@ -23975,6 +23987,9 @@
             "pkg:deb/debian/qtimageformats-opensource-src": 1,
             "pkg:deb/debian/qtsvg-opensource-src": 4,
             "pkg:deb/debian/qtwebsockets-opensource-src": 2
+        },
+        "cpe:2.3:a:qt:qt_insight_tracker:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/qt6-base": 1
         },
         "cpe:2.3:a:qt:qt_network_authorization:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/qt6-networkauth": 1,
@@ -25173,7 +25188,7 @@
             "pkg:deb/debian/linux": 6
         },
         "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/linux": 18754
+            "pkg:deb/debian/linux": 18764
         },
         "cpe:2.3:o:linux_mint:xreader:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xreader": 2
@@ -27673,6 +27688,9 @@
         "\"https://cpan.org/modules\":\"Date-Manip\"": {
             "pkg:deb/debian/libdate-manip-perl": 2
         },
+        "\"https://cpan.org/modules\":\"Email-Address-XS\"": {
+            "pkg:deb/debian/libemail-address-xs-perl": 1
+        },
         "\"https://cpan.org/modules\":\"Email-Sender\"": {
             "pkg:deb/debian/libemail-sender-perl": 1
         },
@@ -27684,6 +27702,9 @@
         },
         "\"https://cpan.org/modules\":\"File-Find-Rule\"": {
             "pkg:deb/debian/libfile-find-rule-perl": 1
+        },
+        "\"https://cpan.org/modules\":\"FindBin-libs\"": {
+            "pkg:deb/debian/libfindbin-libs-perl": 2
         },
         "\"https://cpan.org/modules\":\"Furl\"": {
             "pkg:deb/debian/libfurl-perl": 1
@@ -27800,6 +27821,12 @@
         },
         "\"https://cpan.org/modules\":\"Net-OAuth\"": {
             "pkg:deb/debian/libnet-oauth-perl": 4
+        },
+        "\"https://cpan.org/modules\":\"Net-SAML2\"": {
+            "pkg:deb/debian/znuny": 3
+        },
+        "\"https://cpan.org/modules\":\"Net-Server\"": {
+            "pkg:deb/debian/libnet-server-perl": 18
         },
         "\"https://cpan.org/modules\":\"Net-Statsd\"": {
             "pkg:deb/debian/libnet-statsd-perl": 1
@@ -31007,11 +31034,17 @@
         "pkg:cpan/Date-Manip": {
             "pkg:deb/debian/libdate-manip-perl": 2
         },
+        "pkg:cpan/Email-Address-XS": {
+            "pkg:deb/debian/libemail-address-xs-perl": 1
+        },
         "pkg:cpan/Email-Sender": {
             "pkg:deb/debian/libemail-sender-perl": 1
         },
         "pkg:cpan/ExtUtils-Typemaps-Default": {
             "pkg:deb/debian/libextutils-typemaps-default-perl": 3
+        },
+        "pkg:cpan/FindBin-libs": {
+            "pkg:deb/debian/libfindbin-libs-perl": 2
         },
         "pkg:cpan/Furl": {
             "pkg:deb/debian/libfurl-perl": 1
@@ -31066,6 +31099,9 @@
         },
         "pkg:cpan/Net-OAuth": {
             "pkg:deb/debian/libnet-oauth-perl": 4
+        },
+        "pkg:cpan/Net-Server": {
+            "pkg:deb/debian/libnet-server-perl": 18
         },
         "pkg:cpan/Net-Whois-Raw": {
             "pkg:deb/debian/libnet-whois-raw-perl": 1
@@ -31406,7 +31442,7 @@
             "pkg:deb/debian/elixir-ex-aws": 1
         },
         "pkg:github/ffmpeg/ffmpeg": {
-            "pkg:deb/debian/ffmpeg": 180
+            "pkg:deb/debian/ffmpeg": 182
         },
         "pkg:github/fltk/fltk": {
             "pkg:deb/debian/fltk1.3": 3,
