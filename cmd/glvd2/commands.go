@@ -7,7 +7,6 @@ import (
 	database "github.com/gardenlinux/glvd2/internal/db"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/glcve"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/glrd"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/pkgbuild"
 	"github.com/gardenlinux/glvd2/internal/logging"
 	"github.com/gardenlinux/glvd2/internal/publish"
@@ -80,7 +79,6 @@ func registerSubcommands(root *cobra.Command, cfg *config.AppConfig) {
 
 	factories := []func() *cobra.Command{
 		func() *cobra.Command { return glrd.Cmd(cfg) },
-		func() *cobra.Command { return packages.Cmd(cfg) },
 		glcve.ReleasePageCmd,
 		glcve.MentionedCVEsCmd,
 		func() *cobra.Command { return pkgbuild.Cmd(cfg) },

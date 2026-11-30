@@ -14,9 +14,8 @@ import (
 	"strconv"
 	"strings"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbom"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/purl"
 )
 
@@ -153,35 +152,29 @@ func releaseFields(s string) ([]int, bool) {
 	return fields, true
 }
 
-// Accumulator accumulates the per-release, per-flavor membership across the shared SBOM pass.
-// It implements [sbom.Consumer]. The zero value is not usable; construct it via [NewAccumulator].
+// Accumulator builds per-release, per-flavor source membership from SBOM analyses.
+// It implements [sbomanalysis.Consumer]. Construct it via [NewAccumulator].
 type Accumulator struct {
 	byRelease map[string]map[string]purl.VariantMap[struct{}]
 }
 
-var _ sbom.Consumer = (*Accumulator)(nil)
+var _ sbomanalysis.Consumer = (*Accumulator)(nil)
 
 // NewAccumulator constructs a per-release, per-flavor membership accumulator.
 func NewAccumulator() *Accumulator {
 	return &Accumulator{byRelease: make(map[string]map[string]purl.VariantMap[struct{}])}
 }
 
-// AddSBOM folds one release-flavor SBOM's sources into that flavor's membership set.
-// A conversion error is a hard failure.
-func (a *Accumulator) AddSBOM(releaseVersion, flavor string, bom *cdx.BOM) error {
-	pkgs, err := packages.PackageListFromSBOM(bom)
-	if err != nil {
-		return fmt.Errorf("converting SBOM: %w", err)
-	}
-
-	return a.addPackages(releaseVersion, flavor, pkgs)
+// AddAnalysis records which source package identities belong to the analysis's release and flavor.
+// The flavor is the SBOM's validated cname. Package versions are not retained.
+func (a *Accumulator) AddAnalysis(analysis sbomanalysis.Analysis) error {
+	return a.addPackages(analysis.Release, analysis.Flavor, analysis.Packages())
 }
 
-// MissingSBOMSet records that the release lacks a complete SBOM set, so no flavor membership
-// is known for it. The release is left absent from the inventory. The release-wide InRelease
-// fallback that keeps release-level analysis working lives in the identity inventory.
+// MissingSBOMSet leaves a release with zero published SBOMs absent from the inventory.
+// InRelease fallback cannot establish flavor membership.
 func (a *Accumulator) MissingSBOMSet(_ context.Context, releaseVersion string) error {
-	slog.Warn("not all flavors of the release have an SBOM; "+
+	slog.Warn("SBOM inventory unavailable; "+
 		"recording no flavor membership for the release",
 		slog.String("release", releaseVersion))
 

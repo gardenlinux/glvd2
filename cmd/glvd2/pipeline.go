@@ -19,10 +19,11 @@ import (
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/glrd"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/inventory"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/pkgbuild"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbom"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/shippedversions"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/vendormap"
 	"github.com/gardenlinux/glvd2/internal/git"
+	"github.com/gardenlinux/glvd2/internal/github"
 	"github.com/gardenlinux/glvd2/internal/glmap"
 	"github.com/gardenlinux/glvd2/internal/pkgsuggest"
 	"github.com/gardenlinux/glvd2/internal/presentation"
@@ -294,9 +295,6 @@ func loadSBOMData(
 		return inventory.Set{}, glmap.Rules{}, shippedversions.Index{}, flavorinventory.Inventory{}, nil,
 			fmt.Errorf("listing maintained releases: %w", err)
 	}
-	releaseSource := func(context.Context) ([]glrd.Release, error) {
-		return releases, nil
-	}
 
 	releaseVersions := make([]string, len(releases))
 	for i, r := range releases {
@@ -305,12 +303,21 @@ func loadSBOMData(
 
 	invAcc := inventory.NewAccumulator()
 	vmAcc := vendormap.NewAccumulator()
-	svAcc := shippedversions.NewAccumulator()
+	svAcc := shippedversions.NewAccumulator(
+		shippedversions.WithSBOMMinPerRelease(cfg.SBOMSanityChecks.MinSourcePackagesPerRelease),
+	)
 	fiAcc := flavorinventory.NewAccumulator()
 
-	if err = sbom.Feed(
-		ctx, releaseSource, sbom.LocateSBOM, sbom.FetchCycloneDX, invAcc, vmAcc, svAcc, fiAcc,
-	); err != nil {
+	thresholds := sbomanalysis.Thresholds{
+		MinFlavors:                  cfg.SBOMSanityChecks.MinFlavors,
+		MinSourcePackagesPerFlavor:  cfg.SBOMSanityChecks.MinSourcePackagesPerFlavor,
+		MinSourcePackagesPerRelease: cfg.SBOMSanityChecks.MinSourcePackagesPerRelease,
+	}
+	err = sbomanalysis.Feed(
+		ctx, sbomanalysis.NewStore(cfg.SBOMAnalysisDir), releaseVersions, thresholds,
+		github.DiscoverSBOMs, sbomanalysis.Fetch, invAcc, vmAcc, svAcc, fiAcc,
+	)
+	if err != nil {
 		return inventory.Set{}, glmap.Rules{}, shippedversions.Index{}, flavorinventory.Inventory{}, nil,
 			fmt.Errorf("feeding SBOMs: %w", err)
 	}

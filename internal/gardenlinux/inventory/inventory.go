@@ -9,9 +9,8 @@ import (
 	"log/slog"
 	"slices"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbom"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/purl"
 )
 
@@ -61,16 +60,15 @@ func (s Set) AuditEntries() []string {
 // inReleaseFetchFunc fetches and parses the package list from the InRelease file.
 type inReleaseFetchFunc func(ctx context.Context, releaseVersion string) ([]packages.Package, error)
 
-// Accumulator accumulates the inventory through consuming the SBOMs.
-// It implements [sbom.Consumer].
-// The zero value is not usable; construct it via [NewAccumulator].
+// Accumulator builds the inventory from SBOM analyses or InRelease fallback data.
+// It implements [sbomanalysis.Consumer]. Construct it via [NewAccumulator].
 type Accumulator struct {
 	minPURLs       int
 	fetchInRelease inReleaseFetchFunc
 	purls          purl.VariantMap[struct{}]
 }
 
-var _ sbom.Consumer = (*Accumulator)(nil)
+var _ sbomanalysis.Consumer = (*Accumulator)(nil)
 
 // Option configures an Accumulator.
 type Option func(*Accumulator)
@@ -101,22 +99,16 @@ func NewAccumulator(opts ...Option) *Accumulator {
 	return a
 }
 
-// AddSBOM folds a release-flavor SBOM's deb packages into the set.
-// The release and flavor parameters are unused: the inventory unions all releases and flavors.
-// A conversion error is a hard failure: the inventory gates CVEs and must be trustworthy.
-func (a *Accumulator) AddSBOM(_, _ string, bom *cdx.BOM) error {
-	pkgs, err := packages.PackageListFromSBOM(bom)
-	if err != nil {
-		return fmt.Errorf("converting SBOM: %w", err)
-	}
-
-	return a.addPackages(pkgs)
+// AddAnalysis adds the analysis's source package identities to the global inventory.
+// Versions, releases, and flavors are not retained in this union.
+func (a *Accumulator) AddAnalysis(analysis sbomanalysis.Analysis) error {
+	return a.addPackages(analysis.Packages())
 }
 
 // MissingSBOMSet falls back to the release's InRelease file
-// for a maintained release that lacks a complete SBOM set for all flavors.
+// for a maintained release with zero published SBOMs.
 func (a *Accumulator) MissingSBOMSet(ctx context.Context, releaseVersion string) error {
-	slog.Warn("not all flavors of the release have an SBOM; "+
+	slog.Warn("SBOM inventory unavailable; "+
 		"falling back to the release InRelease file",
 		slog.String("release", releaseVersion))
 

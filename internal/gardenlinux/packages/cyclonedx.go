@@ -1,15 +1,12 @@
 package packages
 
 import (
-	"context"
 	"errors"
 	"fmt"
-	"net/url"
 	"strings"
 
 	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/debian"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbom"
 	"github.com/gardenlinux/glvd2/internal/purl"
 	"github.com/package-url/packageurl-go"
 )
@@ -20,15 +17,6 @@ const syftSourceProperty = "syft:metadata:source"
 
 // errNoComponents is returned when an SBOM contains no components.
 var errNoComponents = errors.New("sbom has no components")
-
-func GetPackageListFromCycloneDx(ctx context.Context, sbomURL *url.URL) ([]Package, error) {
-	bom, err := sbom.FetchCycloneDX(ctx, sbomURL)
-	if err != nil {
-		return nil, err
-	}
-
-	return PackageListFromSBOM(bom)
-}
 
 // PackageListFromSBOM projects a CycloneDX SBOM to its source-resolved deb packages.
 // Non-deb components are skipped; an unclassifiable component is an error to avoid potential coverage gaps.

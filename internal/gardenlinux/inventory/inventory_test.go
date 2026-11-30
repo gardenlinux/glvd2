@@ -5,11 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/gltest"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/inventory"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
-	"github.com/gardenlinux/glvd2/internal/purl"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -27,51 +25,32 @@ func contains(t *testing.T, set inventory.Set, canonicalPURL string) bool {
 func TestAccumulator_TwoInventoryItems(t *testing.T) {
 	t.Parallel()
 
-	sbomPkgs := []packages.Package{
-		{
-			Name:         "libc6",
-			Source:       "glibc",
-			Version:      "2.31-13",
-			Architecture: "amd64",
-			Namespace:    purl.NamespaceGardenLinux,
-		},
-		{
-			Name:         "libssl3",
-			Source:       "openssl",
-			Version:      "3.0.11-1",
-			Architecture: "amd64",
-			Namespace:    purl.NamespaceDebian,
-		},
-	}
-
 	s := inventory.NewAccumulator(inventory.WithMinPURLs(1))
-	require.NoError(t, s.AddSBOM("", "", gltest.BOMFromPackages(sbomPkgs...)))
+	err := s.AddAnalysis(sbomanalysis.Analysis{SourcePackages: []sbomanalysis.SourcePackage{
+		{Name: "glibc", Namespace: "gardenlinux", Version: "2.31-13"},
+		{Name: "openssl", Namespace: "debian", Version: "3.0.11-1"},
+	}})
+	require.NoError(t, err)
 
 	set, err := s.Result()
 	require.NoError(t, err)
 
 	assert.Equal(t, 2, set.Len())
-	// A gardenlinux-stored source still matches a debian-namespaced query, and vice-versa.
 	assert.True(t, contains(t, set, "pkg:deb/debian/glibc"), "debian query hits gardenlinux-stored source")
 	assert.True(t, contains(t, set, "pkg:deb/gardenlinux/glibc"), "gardenlinux query hits gardenlinux-stored source")
 	assert.True(t, contains(t, set, "pkg:deb/debian/openssl"), "debian query hits debian-stored source")
 	assert.True(t, contains(t, set, "pkg:deb/gardenlinux/openssl"), "gardenlinux query hits debian-stored source")
-	assert.False(t, contains(t, set, "pkg:deb/debian/wayland"), "unshipped source must be a miss (debian)")
-	assert.False(t, contains(t, set, "pkg:deb/gardenlinux/wayland"), "unshipped source must be a miss (gardenlinux)")
+	assert.False(t, contains(t, set, "pkg:deb/debian/wayland"), "unshipped source must be a miss")
+	assert.False(t, contains(t, set, "pkg:deb/gardenlinux/wayland"), "unshipped source must be a miss")
 }
 
 func TestContains_ContainsWithInvalidPURLReturnsError(t *testing.T) {
 	t.Parallel()
 
 	s := inventory.NewAccumulator(inventory.WithMinPURLs(1))
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			gltest.BOMFromPackages(packages.Package{Name: "libc6", Source: "glibc"}),
-		),
-	)
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{SourcePackages: []sbomanalysis.SourcePackage{
+		{Name: "glibc", Namespace: "debian", Version: "2.31-13"},
+	}}))
 	set, err := s.Result()
 	require.NoError(t, err)
 
@@ -80,17 +59,15 @@ func TestContains_ContainsWithInvalidPURLReturnsError(t *testing.T) {
 	assert.False(t, ok)
 }
 
-// A conversion failure (here, an unclassifiable component - a coverage gap)
-// aborts AddSBOM.
-func TestAccumulator_HardFailsOnSBOMConversionError(t *testing.T) {
+func TestAccumulator_HardFailsOnEmptyAnalysisSource(t *testing.T) {
 	t.Parallel()
 
-	// A package-like component without a PURL is unclassifiable.
-	components := []cdx.Component{{Type: cdx.ComponentTypeLibrary, Name: "mystery"}}
-
 	s := inventory.NewAccumulator(inventory.WithMinPURLs(1))
-	err := s.AddSBOM("", "", &cdx.BOM{Components: &components})
-	require.Error(t, err)
+	err := s.AddAnalysis(
+		sbomanalysis.Analysis{SourcePackages: []sbomanalysis.SourcePackage{{Namespace: "debian", Version: "1.0"}}},
+	)
+
+	require.ErrorIs(t, err, inventory.ErrEmptySource)
 }
 
 func TestAccumulator_FallsBackToInReleaseOnMissingSBOMSet(t *testing.T) {
@@ -104,12 +81,10 @@ func TestAccumulator_FallsBackToInReleaseOnMissingSBOMSet(t *testing.T) {
 	var gotVersion string
 	s := inventory.NewAccumulator(
 		inventory.WithMinPURLs(1),
-		inventory.WithInReleaseFetch(
-			func(_ context.Context, v string) ([]packages.Package, error) {
-				gotVersion = v
-
-				return inRelPkgs, nil
-			}),
+		inventory.WithInReleaseFetch(func(_ context.Context, v string) ([]packages.Package, error) {
+			gotVersion = v
+			return inRelPkgs, nil
+		}),
 	)
 	require.NoError(t, s.MissingSBOMSet(t.Context(), "1877.3"))
 
@@ -121,86 +96,66 @@ func TestAccumulator_FallsBackToInReleaseOnMissingSBOMSet(t *testing.T) {
 	assert.True(t, contains(t, set, "pkg:deb/debian/bash"))
 }
 
-func TestAccumulator_UnionsAcrossSBOMs(t *testing.T) {
+func TestAccumulator_UnionsAcrossAnalyses(t *testing.T) {
 	t.Parallel()
 
 	s := inventory.NewAccumulator(inventory.WithMinPURLs(1))
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			gltest.BOMFromPackages(packages.Package{Name: "libc6", Source: "glibc"}),
-		),
-	)
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			gltest.BOMFromPackages(packages.Package{Name: "libssl3", Source: "openssl"}),
-		),
-	)
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			gltest.BOMFromPackages(packages.Package{Name: "libc6", Source: "glibc"}),
-		),
-	) // duplicate
+	for _, a := range []sbomanalysis.Analysis{
+		{Release: "1877.3", Flavor: "kvm", SourcePackages: []sbomanalysis.SourcePackage{
+			{Name: "glibc", Namespace: "debian", Version: "2.31-13"},
+		}},
+		{Release: "1877.3", Flavor: "metal", SourcePackages: []sbomanalysis.SourcePackage{
+			{Name: "openssl", Namespace: "debian", Version: "3.0.11-1"},
+		}},
+		{Release: "2150.8.1", Flavor: "kvm", SourcePackages: []sbomanalysis.SourcePackage{
+			{Name: "glibc", Namespace: "debian", Version: "2.40-1"},
+		}},
+	} {
+		require.NoError(t, s.AddAnalysis(a))
+	}
 
 	set, err := s.Result()
 	require.NoError(t, err)
 
-	assert.Equal(t, 2, set.Len(), "duplicate sources dedupe")
+	assert.Equal(t, 2, set.Len(), "duplicate identities dedupe across flavors, releases, and versions")
 	assert.True(t, contains(t, set, "pkg:deb/debian/glibc"))
 	assert.True(t, contains(t, set, "pkg:deb/debian/openssl"))
 }
 
-// One release feeds an SBOM, another has none and falls back to InRelease;
-// both accumulators contribute to the merged set.
-func TestAccumulator_MixedSBOMAndInRelease(t *testing.T) {
+func TestAccumulator_MixedAnalysisAndInRelease(t *testing.T) {
 	t.Parallel()
 
 	s := inventory.NewAccumulator(
 		inventory.WithMinPURLs(1),
-		inventory.WithInReleaseFetch(
-			func(_ context.Context, _ string) ([]packages.Package, error) {
-				return []packages.Package{{Name: "bash", Source: "bash"}}, nil
-			}),
+		inventory.WithInReleaseFetch(func(context.Context, string) ([]packages.Package, error) {
+			return []packages.Package{{Name: "bash", Source: "bash"}}, nil
+		}),
 	)
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			gltest.BOMFromPackages(packages.Package{Name: "libc6", Source: "glibc"}),
-		),
-	)
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+		Release:        "1877.3",
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "debian", Version: "2.31-13"}},
+	}))
 	require.NoError(t, s.MissingSBOMSet(t.Context(), "1877.1"))
 
 	set, err := s.Result()
 	require.NoError(t, err)
 
 	assert.Equal(t, 2, set.Len())
-	assert.True(t, contains(t, set, "pkg:deb/debian/glibc"), "from SBOM release")
+	assert.True(t, contains(t, set, "pkg:deb/debian/glibc"), "from analyzed release")
 	assert.True(t, contains(t, set, "pkg:deb/debian/bash"), "from InRelease fallback")
 }
 
-// An empty source can only reach the set via the InRelease path;
-// SBOM conversion always resolves a non-empty source (falling back to the binary name).
-func TestAccumulator_HardFailsOnEmptySource(t *testing.T) {
+func TestAccumulator_HardFailsOnEmptyInReleaseSource(t *testing.T) {
 	t.Parallel()
 
 	s := inventory.NewAccumulator(
 		inventory.WithMinPURLs(1),
-		inventory.WithInReleaseFetch(
-			func(_ context.Context, _ string) ([]packages.Package, error) {
-				return []packages.Package{{Name: "libc6", Source: ""}}, nil
-			}),
+		inventory.WithInReleaseFetch(func(context.Context, string) ([]packages.Package, error) {
+			return []packages.Package{{Name: "libc6", Source: ""}}, nil
+		}),
 	)
 	err := s.MissingSBOMSet(t.Context(), "1877.0")
+
 	require.ErrorIs(t, err, inventory.ErrEmptySource)
 }
 
@@ -209,12 +164,12 @@ func TestAccumulator_HardFailsOnInReleaseFetchError(t *testing.T) {
 
 	fetchErr := errors.New("pool unreachable")
 	s := inventory.NewAccumulator(
-		inventory.WithInReleaseFetch(
-			func(_ context.Context, _ string) ([]packages.Package, error) {
-				return nil, fetchErr
-			}),
+		inventory.WithInReleaseFetch(func(context.Context, string) ([]packages.Package, error) {
+			return nil, fetchErr
+		}),
 	)
 	err := s.MissingSBOMSet(t.Context(), "1877.0")
+
 	require.ErrorIs(t, err, fetchErr)
 }
 
@@ -222,14 +177,9 @@ func TestAccumulator_HardFailsBelowThreshold(t *testing.T) {
 	t.Parallel()
 
 	s := inventory.NewAccumulator(inventory.WithMinPURLs(100))
-	require.NoError(
-		t,
-		s.AddSBOM(
-			"",
-			"",
-			gltest.BOMFromPackages(packages.Package{Name: "libc6", Source: "glibc"}),
-		),
-	)
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{SourcePackages: []sbomanalysis.SourcePackage{
+		{Name: "glibc", Namespace: "debian", Version: "2.31-13"},
+	}}))
 
 	_, err := s.Result()
 	require.ErrorIs(t, err, inventory.ErrBelowThreshold)

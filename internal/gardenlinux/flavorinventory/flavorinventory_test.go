@@ -4,35 +4,31 @@ import (
 	"encoding/json"
 	"testing"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/flavorinventory"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/gltest"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
-	"github.com/gardenlinux/glvd2/internal/purl"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-// gldeb builds a "Garden Linux"-namespaced deb component from a binary name and source.
-func gldeb(name, source string) cdx.Component {
-	return gltest.DebComponent(packages.Package{Name: name, Source: source, Namespace: purl.NamespaceGardenLinux})
+func analysis(release, flavor string, names ...string) sbomanalysis.Analysis {
+	a := sbomanalysis.Analysis{Release: release, Flavor: flavor}
+	for _, name := range names {
+		a.SourcePackages = append(
+			a.SourcePackages,
+			sbomanalysis.SourcePackage{Name: name, Namespace: "gardenlinux", Version: "1.0"},
+		)
+	}
+
+	return a
 }
 
-func TestRecord_PerFlavorSBOMs(t *testing.T) {
+func TestRecord_PerFlavorAnalyses(t *testing.T) {
 	t.Parallel()
 
 	rel := "1877.3"
 	s := flavorinventory.NewAccumulator()
-
-	// glibc is universal; openssl ships only in kvm; grub only in metal.
-	require.NoError(t, s.AddSBOM(rel, "kvm", gltest.BOM(
-		gldeb("libc6", "glibc"),
-		gldeb("libssl3", "openssl"),
-	)))
-	require.NoError(t, s.AddSBOM(rel, "metal", gltest.BOM(
-		gldeb("libc6", "glibc"),
-		gldeb("grub-common", "grub2"),
-	)))
+	require.NoError(t, s.AddAnalysis(analysis(rel, "kvm", "glibc", "openssl")))
+	require.NoError(t, s.AddAnalysis(analysis(rel, "metal", "glibc", "grub2")))
 
 	rec := s.Result().Record()
 
@@ -44,7 +40,7 @@ func TestRecord_PerFlavorSBOMs(t *testing.T) {
 	}, rec.Releases[0].Flavors)
 }
 
-func TestRecord_IncompleteSBOMSetRecordsNoRelease(t *testing.T) {
+func TestRecord_ZeroPublishedSBOMsRecordsNoRelease(t *testing.T) {
 	t.Parallel()
 
 	s := flavorinventory.NewAccumulator()
@@ -52,29 +48,26 @@ func TestRecord_IncompleteSBOMSetRecordsNoRelease(t *testing.T) {
 
 	rec := s.Result().Record()
 
-	assert.Empty(t, rec.Releases, "an incomplete SBOM set records no flavor membership")
+	assert.Empty(t, rec.Releases, "zero published SBOMs provide no flavor membership")
 }
 
 func TestRecord_NumericReleaseOrdering(t *testing.T) {
 	t.Parallel()
 
 	s := flavorinventory.NewAccumulator()
-	// Lexical order would put "1000.1" before "184.1" before "99.1"; numeric order differs.
 	for _, rel := range []string{"1000.1", "99.1", "184.1"} {
-		require.NoError(t, s.AddSBOM(rel, "kvm", gltest.BOM(gldeb("libc6", "glibc"))))
+		require.NoError(t, s.AddAnalysis(analysis(rel, "kvm", "glibc")))
 	}
 
 	rec := s.Result().Record()
-
 	got := make([]string, len(rec.Releases))
 	for i, r := range rec.Releases {
 		got[i] = r.Release
 	}
+
 	assert.Equal(t, []string{"99.1", "184.1", "1000.1"}, got)
 }
 
-// TestRecord_StableAcrossArrivalOrder verifies identical input in different arrival orders
-// serializes to identical bytes.
 func TestRecord_StableAcrossArrivalOrder(t *testing.T) {
 	t.Parallel()
 
@@ -82,23 +75,11 @@ func TestRecord_StableAcrossArrivalOrder(t *testing.T) {
 		s := flavorinventory.NewAccumulator()
 		rel := "1877.3"
 		if order == 0 {
-			require.NoError(t, s.AddSBOM(rel, "metal", gltest.BOM(
-				gldeb("grub-common", "grub2"),
-				gldeb("libc6", "glibc"),
-			)))
-			require.NoError(t, s.AddSBOM(rel, "kvm", gltest.BOM(
-				gldeb("libssl3", "openssl"),
-				gldeb("libc6", "glibc"),
-			)))
+			require.NoError(t, s.AddAnalysis(analysis(rel, "metal", "grub2", "glibc")))
+			require.NoError(t, s.AddAnalysis(analysis(rel, "kvm", "openssl", "glibc")))
 		} else {
-			require.NoError(t, s.AddSBOM(rel, "kvm", gltest.BOM(
-				gldeb("libc6", "glibc"),
-				gldeb("libssl3", "openssl"),
-			)))
-			require.NoError(t, s.AddSBOM(rel, "metal", gltest.BOM(
-				gldeb("libc6", "glibc"),
-				gldeb("grub-common", "grub2"),
-			)))
+			require.NoError(t, s.AddAnalysis(analysis(rel, "kvm", "glibc", "openssl")))
+			require.NoError(t, s.AddAnalysis(analysis(rel, "metal", "glibc", "grub2")))
 		}
 
 		return s.Result()
@@ -112,12 +93,12 @@ func TestRecord_StableAcrossArrivalOrder(t *testing.T) {
 	assert.Equal(t, string(first), string(second), "same input yields identical bytes regardless of feed order")
 }
 
-func TestAccumulator_HardFailsOnSBOMConversionError(t *testing.T) {
+func TestAccumulator_HardFailsOnInvalidSourceIdentity(t *testing.T) {
 	t.Parallel()
 
-	components := []cdx.Component{{Type: cdx.ComponentTypeLibrary, Name: "mystery"}}
 	s := flavorinventory.NewAccumulator()
-	err := s.AddSBOM("1877.3", "kvm", &cdx.BOM{Components: &components})
+	err := s.AddAnalysis(analysis("1877.3", "kvm", ""))
+
 	require.Error(t, err)
 }
 
@@ -125,12 +106,10 @@ func TestInventory_Accessors(t *testing.T) {
 	t.Parallel()
 
 	s := flavorinventory.NewAccumulator()
-	require.NoError(t, s.AddSBOM("1877.3", "zlast", gltest.BOM(gldeb("libc6", "glibc"))))
-	require.NoError(t, s.AddSBOM("1877.3", "metal", gltest.BOM(gldeb("libc6", "glibc"))))
-	require.NoError(t, s.AddSBOM("1877.3", "kvm", gltest.BOM(
-		gldeb("libc6", "glibc"),
-		gldeb("libssl3", "openssl"),
-	)))
+	require.NoError(t, s.AddAnalysis(analysis("1877.3", "zlast", "glibc")))
+	require.NoError(t, s.AddAnalysis(analysis("1877.3", "metal", "glibc")))
+	require.NoError(t, s.AddAnalysis(analysis("1877.3", "kvm", "glibc", "openssl")))
+
 	inv := s.Result()
 
 	assert.True(t, inv.HasFlavors("1877.3"))
@@ -144,10 +123,10 @@ func TestInventory_ContainsIsNamespaceTolerant(t *testing.T) {
 	t.Parallel()
 
 	s := flavorinventory.NewAccumulator()
-	require.NoError(t, s.AddSBOM("1877.3", "kvm", gltest.BOM(gldeb("libssl3", "openssl"))))
+	require.NoError(t, s.AddAnalysis(analysis("1877.3", "kvm", "openssl")))
+
 	inv := s.Result()
 
-	// Membership stores the gardenlinux namespace; the debian variant still matches.
 	found, err := inv.Contains("1877.3", "kvm", "pkg:deb/debian/openssl")
 	require.NoError(t, err)
 	assert.True(t, found)
@@ -156,7 +135,6 @@ func TestInventory_ContainsIsNamespaceTolerant(t *testing.T) {
 	require.NoError(t, err)
 	assert.False(t, absent)
 
-	// A release or flavor that is not covered contains nothing.
 	missing, err := inv.Contains("9999.0", "kvm", "pkg:deb/gardenlinux/openssl")
 	require.NoError(t, err)
 	assert.False(t, missing)

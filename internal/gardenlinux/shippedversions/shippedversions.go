@@ -9,9 +9,8 @@ import (
 	"log/slog"
 	"slices"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbom"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/purl"
 )
 
@@ -90,11 +89,13 @@ func (i Index) Releases() []string {
 // inReleaseFetchFunc fetches and parses the package list from the InRelease file.
 type inReleaseFetchFunc func(ctx context.Context, releaseVersion string) ([]packages.Package, error)
 
-// Accumulator accumulates the per-release versioned index across the shared SBOM pass.
-// It implements [sbom.Consumer]. The zero value is not usable; construct it via [NewAccumulator].
+// Accumulator builds the versioned index from SBOM analyses or InRelease fallback data.
+// It implements [sbomanalysis.Consumer]. Construct it via [NewAccumulator].
 type Accumulator struct {
-	minPerRelease  int
-	fetchInRelease inReleaseFetchFunc
+	minPerRelease     int
+	minSBOMPerRelease int
+	analyzedReleases  map[string]bool
+	fetchInRelease    inReleaseFetchFunc
 	// byRelease maps a release key to its source identity PURL -> versioned entry.
 	byRelease map[string]purl.VariantMap[entry]
 }
@@ -104,7 +105,7 @@ type entry struct {
 	sourceVersion string
 }
 
-var _ sbom.Consumer = (*Accumulator)(nil)
+var _ sbomanalysis.Consumer = (*Accumulator)(nil)
 
 // Option configures an Accumulator.
 type Option func(*Accumulator)
@@ -112,6 +113,11 @@ type Option func(*Accumulator)
 // WithMinPerRelease overrides the per-release sanity-threshold floor (useful for tests).
 func WithMinPerRelease(n int) Option {
 	return func(a *Accumulator) { a.minPerRelease = n }
+}
+
+// WithSBOMMinPerRelease sets the extracted-analysis floor without changing InRelease safeguards.
+func WithSBOMMinPerRelease(n int) Option {
+	return func(a *Accumulator) { a.minSBOMPerRelease = n }
 }
 
 // WithInReleaseFetch overrides InRelease fetching/parsing (useful for tests).
@@ -124,9 +130,11 @@ func WithInReleaseFetch(
 // NewAccumulator constructs a per-release versioned-index accumulator.
 func NewAccumulator(opts ...Option) *Accumulator {
 	a := &Accumulator{
-		minPerRelease:  defaultMinPerRelease,
-		fetchInRelease: packages.GetPackageListsFromInRelease,
-		byRelease:      make(map[string]purl.VariantMap[entry]),
+		minPerRelease:     defaultMinPerRelease,
+		minSBOMPerRelease: defaultMinPerRelease,
+		analyzedReleases:  make(map[string]bool),
+		fetchInRelease:    packages.GetPackageListsFromInRelease,
+		byRelease:         make(map[string]purl.VariantMap[entry]),
 	}
 	for _, opt := range opts {
 		opt(a)
@@ -135,21 +143,17 @@ func NewAccumulator(opts ...Option) *Accumulator {
 	return a
 }
 
-// AddSBOM folds one release-flavor SBOM into the release's versioned index.
-// flavor is unused, since every flavor draws from the same pool,
-// so a source has only one version per release regardless of flavor.
-func (a *Accumulator) AddSBOM(releaseVersion, _ string, bom *cdx.BOM) error {
-	pkgs, err := packages.PackageListFromSBOM(bom)
-	if err != nil {
-		return fmt.Errorf("converting SBOM: %w", err)
-	}
-
-	return a.addPackages(releaseVersion, pkgs)
+// AddAnalysis adds source package versions to the index for the analysis's release.
+// A source shared by multiple flavors must have the same version in each.
+// Result applies the configured SBOM minimum to this release rather than the InRelease minimum.
+func (a *Accumulator) AddAnalysis(analysis sbomanalysis.Analysis) error {
+	a.analyzedReleases[analysis.Release] = true
+	return a.addPackages(analysis.Release, analysis.Packages())
 }
 
-// MissingSBOMSet falls back to the release's InRelease pool.
+// MissingSBOMSet falls back to InRelease for a release with zero published SBOMs.
 func (a *Accumulator) MissingSBOMSet(ctx context.Context, releaseVersion string) error {
-	slog.Warn("not all flavors of the release have an SBOM; "+
+	slog.Warn("SBOM inventory unavailable; "+
 		"falling back to the release InRelease file for versioned index",
 		slog.String("release", releaseVersion))
 
@@ -165,10 +169,15 @@ func (a *Accumulator) MissingSBOMSet(ctx context.Context, releaseVersion string)
 func (a *Accumulator) Result() (Index, error) {
 	byRelease := make(map[string]purl.VariantMap[string], len(a.byRelease))
 	for rel, sources := range a.byRelease {
-		if len(sources) < a.minPerRelease {
+		minimum := a.minPerRelease
+		if a.analyzedReleases[rel] {
+			minimum = a.minSBOMPerRelease
+		}
+
+		if len(sources) < minimum {
 			return Index{}, fmt.Errorf(
 				"%w: release %s has %d sources, success threshold %d",
-				ErrBelowThreshold, rel, len(sources), a.minPerRelease,
+				ErrBelowThreshold, rel, len(sources), minimum,
 			)
 		}
 

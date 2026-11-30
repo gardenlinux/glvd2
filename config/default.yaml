@@ -6,6 +6,13 @@ assessments_dir: "./_data/assessments"
 
 pkgbuild_store_dir: "./_data/pkg-build"
 
+sbom_analysis_dir: "./_data/sbom-analysis"
+
+sbom_sanity_checks:
+  min_flavors: 50
+  min_source_packages_per_flavor: 50
+  min_source_packages_per_release: 100
+
 cve_list_v5_sub_repo_path: "./_submodules/cvelistV5"
 deb_sec_tracker_sub_repo_path: "./_submodules/debian-security-tracker"
 

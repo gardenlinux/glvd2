@@ -9,11 +9,9 @@ import (
 	"strconv"
 	"testing"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
 	"github.com/gardenlinux/glvd2/internal/assessment"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/flavorinventory"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/gltest"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/presentation"
 	"github.com/gardenlinux/glvd2/internal/purl"
 	"github.com/stretchr/testify/assert"
@@ -53,15 +51,6 @@ func debID(name string) string {
 	return "pkg:deb/debian/" + name
 }
 
-// gldeb builds a gardenlinux-namespaced deb component whose source is the given name.
-func gldeb(source string) cdx.Component {
-	return gltest.DebComponent(packages.Package{
-		Name:      source + "-bin",
-		Source:    source,
-		Namespace: purl.NamespaceGardenLinux,
-	})
-}
-
 // inventory builds a flavor inventory from release -> flavor -> source names through the real accumulator,
 // so membership is produced exactly as the pipeline produces it.
 func inventory(tb testing.TB, spec map[string]map[string][]string) flavorinventory.Inventory {
@@ -72,13 +61,14 @@ func inventory(tb testing.TB, spec map[string]map[string][]string) flavorinvento
 		flavors := spec[rel]
 
 		for _, fl := range slices.Sorted(maps.Keys(flavors)) {
-			comps := make([]cdx.Component, 0, len(flavors[fl]))
-
+			a := sbomanalysis.Analysis{Release: rel, Flavor: fl}
 			for _, src := range flavors[fl] {
-				comps = append(comps, gldeb(src))
+				a.SourcePackages = append(a.SourcePackages, sbomanalysis.SourcePackage{
+					Name: src, Namespace: purl.NamespaceGardenLinux, Version: "1.0",
+				})
 			}
 
-			require.NoError(tb, acc.AddSBOM(rel, fl, gltest.BOM(comps...)))
+			require.NoError(tb, acc.AddAnalysis(a))
 		}
 	}
 

@@ -5,38 +5,24 @@ import (
 	"errors"
 	"testing"
 
-	cdx "github.com/CycloneDX/cyclonedx-go"
-	"github.com/gardenlinux/glvd2/internal/gardenlinux/gltest"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/packages"
+	"github.com/gardenlinux/glvd2/internal/gardenlinux/sbomanalysis"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/shippedversions"
 	"github.com/gardenlinux/glvd2/internal/purl"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-// debComponent builds a deb component carrying the source name
-// and (when set) the source version via the upstream qualifier.
-func debComponent(name, source, binVer, srcVer, namespace, arch string) cdx.Component {
-	return gltest.DebComponent(packages.Package{
-		Name:          name,
-		Source:        source,
-		Version:       binVer,
-		SourceVersion: srcVer,
-		Namespace:     namespace,
-		Architecture:  arch,
-	})
-}
-
-func TestAccumulator_SBOMVersionedIndex(t *testing.T) {
+func TestAccumulator_AnalysisVersionedIndex(t *testing.T) {
 	t.Parallel()
 
-	s := shippedversions.NewAccumulator(shippedversions.WithMinPerRelease(1))
-	require.NoError(t, s.AddSBOM("1877.3", "kvm", gltest.BOM(
-		// Explicit source version from the upstream qualifier, differing from the binary version.
-		debComponent("libc6", "glibc", "2.31-13+b1", "2.31-13", purl.NamespaceGardenLinux, "amd64"),
-		// No explicit source version: binary version is the source version.
-		debComponent("openssl", "openssl", "3.0.11-1", "", purl.NamespaceDebian, "amd64"),
-	)))
+	s := shippedversions.NewAccumulator(shippedversions.WithSBOMMinPerRelease(1))
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+		Release: "1877.3", Flavor: "kvm", SourcePackages: []sbomanalysis.SourcePackage{
+			{Name: "glibc", Namespace: "gardenlinux", Version: "2.31-13"},
+			{Name: "openssl", Namespace: "debian", Version: "3.0.11-1"},
+		},
+	}))
 
 	idx, err := s.Result()
 	require.NoError(t, err)
@@ -44,26 +30,26 @@ func TestAccumulator_SBOMVersionedIndex(t *testing.T) {
 	versioned, shipped, err := idx.Lookup("1877.3", "pkg:deb/debian/glibc")
 	require.NoError(t, err)
 	assert.True(t, shipped)
-	assert.Equal(t, "pkg:deb/gardenlinux/glibc@2.31-13", versioned, "explicit source version kept")
+	assert.Equal(t, "pkg:deb/gardenlinux/glibc@2.31-13", versioned)
 
 	versioned, shipped, err = idx.Lookup("1877.3", "pkg:deb/debian/openssl")
 	require.NoError(t, err)
 	assert.True(t, shipped)
-	assert.Equal(t, "pkg:deb/debian/openssl@3.0.11-1", versioned, "binary version is the source version")
+	assert.Equal(t, "pkg:deb/debian/openssl@3.0.11-1", versioned)
 }
 
 func TestLookup_NamespaceVariantTolerant(t *testing.T) {
 	t.Parallel()
 
-	s := shippedversions.NewAccumulator(shippedversions.WithMinPerRelease(1))
-	require.NoError(t, s.AddSBOM("1877.3", "kvm", gltest.BOM(
-		debComponent("libc6", "glibc", "2.31-13", "", purl.NamespaceGardenLinux, "amd64"),
-	)))
+	s := shippedversions.NewAccumulator(shippedversions.WithSBOMMinPerRelease(1))
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+		Release:        "1877.3",
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "gardenlinux", Version: "2.31-13"}},
+	}))
 
 	idx, err := s.Result()
 	require.NoError(t, err)
 
-	// A gardenlinux-stored source matches a debian-namespaced query and vice-versa.
 	for _, q := range []string{"pkg:deb/debian/glibc", "pkg:deb/gardenlinux/glibc"} {
 		versioned, shipped, lookupErr := idx.Lookup("1877.3", q)
 		require.NoError(t, lookupErr)
@@ -75,10 +61,11 @@ func TestLookup_NamespaceVariantTolerant(t *testing.T) {
 func TestLookup_NotShipped(t *testing.T) {
 	t.Parallel()
 
-	s := shippedversions.NewAccumulator(shippedversions.WithMinPerRelease(1))
-	require.NoError(t, s.AddSBOM("1877.3", "kvm", gltest.BOM(
-		debComponent("libc6", "glibc", "2.31-13", "", purl.NamespaceDebian, "amd64"),
-	)))
+	s := shippedversions.NewAccumulator(shippedversions.WithSBOMMinPerRelease(1))
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+		Release:        "1877.3",
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "debian", Version: "2.31-13"}},
+	}))
 
 	idx, err := s.Result()
 	require.NoError(t, err)
@@ -92,14 +79,14 @@ func TestLookup_NotShipped(t *testing.T) {
 	assert.False(t, shipped, "absent release is not shipped")
 }
 
-// A semver release is keyed by its three-part GL version string.
 func TestAccumulator_SemverReleaseKey(t *testing.T) {
 	t.Parallel()
 
-	s := shippedversions.NewAccumulator(shippedversions.WithMinPerRelease(1))
-	require.NoError(t, s.AddSBOM("2150.8.1", "kvm", gltest.BOM(
-		debComponent("libc6", "glibc", "2.31-13", "", purl.NamespaceDebian, "amd64"),
-	)))
+	s := shippedversions.NewAccumulator(shippedversions.WithSBOMMinPerRelease(1))
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+		Release:        "2150.8.1",
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "debian", Version: "2.31-13"}},
+	}))
 
 	idx, err := s.Result()
 	require.NoError(t, err)
@@ -110,35 +97,36 @@ func TestAccumulator_SemverReleaseKey(t *testing.T) {
 	assert.True(t, shipped)
 }
 
-// Cross-architecture binNMU: the same source at the same source version from two
-// binaries collapses to one entry, not an anomaly.
-func TestAccumulator_BinNMUCollapsesToOneVersion(t *testing.T) {
+func TestAccumulator_DeduplicatesSourceVersionsAcrossFlavors(t *testing.T) {
 	t.Parallel()
 
-	s := shippedversions.NewAccumulator(shippedversions.WithMinPerRelease(1))
-	require.NoError(t, s.AddSBOM("1877.3", "kvm", gltest.BOM(
-		debComponent("libc6", "glibc", "2.31-13", "2.31-13", purl.NamespaceDebian, "amd64"),
-		debComponent("libc6", "glibc", "2.31-13+b1", "2.31-13", purl.NamespaceDebian, "arm64"),
-	)))
+	s := shippedversions.NewAccumulator(shippedversions.WithSBOMMinPerRelease(1))
+	for _, flavor := range []string{"kvm-amd64", "kvm-arm64"} {
+		require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+			Release: "1877.3", Flavor: flavor,
+			SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "debian", Version: "2.31-13"}},
+		}))
+	}
 
 	idx, err := s.Result()
 	require.NoError(t, err)
 
-	versioned, shipped, err := idx.Lookup("1877.3", "pkg:deb/debian/glibc")
-	require.NoError(t, err)
-	assert.True(t, shipped)
-	assert.Equal(t, "pkg:deb/debian/glibc@2.31-13", versioned)
+	assert.Equal(t, map[string][]string{"1877.3": {"pkg:deb/debian/glibc@2.31-13"}}, idx.AuditEntries())
 }
 
-// Two genuinely distinct source versions for one source in a release is a hard error.
 func TestAccumulator_MultipleSourceVersionsHardFails(t *testing.T) {
 	t.Parallel()
 
-	s := shippedversions.NewAccumulator(shippedversions.WithMinPerRelease(1))
-	err := s.AddSBOM("1877.3", "kvm", gltest.BOM(
-		debComponent("libc6", "glibc", "2.31-13", "2.31-13", purl.NamespaceDebian, "amd64"),
-		debComponent("libc-bin", "glibc", "2.31-14", "2.31-14", purl.NamespaceDebian, "amd64"),
-	))
+	s := shippedversions.NewAccumulator(shippedversions.WithSBOMMinPerRelease(1))
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+		Release: "1877.3", Flavor: "kvm-amd64",
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "debian", Version: "2.31-13"}},
+	}))
+
+	err := s.AddAnalysis(sbomanalysis.Analysis{
+		Release: "1877.3", Flavor: "kvm-arm64",
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "gardenlinux", Version: "2.31-14"}},
+	})
 	require.ErrorIs(t, err, shippedversions.ErrMultipleVersions)
 }
 
@@ -159,12 +147,10 @@ func TestAccumulator_FallsBackToInReleaseOnMissingSBOMSet(t *testing.T) {
 	var gotVersion string
 	s := shippedversions.NewAccumulator(
 		shippedversions.WithMinPerRelease(1),
-		shippedversions.WithInReleaseFetch(
-			func(_ context.Context, v string) ([]packages.Package, error) {
-				gotVersion = v
-
-				return inRelPkgs, nil
-			}),
+		shippedversions.WithInReleaseFetch(func(_ context.Context, v string) ([]packages.Package, error) {
+			gotVersion = v
+			return inRelPkgs, nil
+		}),
 	)
 	require.NoError(t, s.MissingSBOMSet(t.Context(), "1877.3"))
 
@@ -178,13 +164,14 @@ func TestAccumulator_FallsBackToInReleaseOnMissingSBOMSet(t *testing.T) {
 	assert.Equal(t, "pkg:deb/gardenlinux/glibc@2.31-13", versioned)
 }
 
-func TestResult_HardFailsBelowThreshold(t *testing.T) {
+func TestResult_HardFailsBelowAnalysisThreshold(t *testing.T) {
 	t.Parallel()
 
-	s := shippedversions.NewAccumulator(shippedversions.WithMinPerRelease(100))
-	require.NoError(t, s.AddSBOM("1877.3", "kvm", gltest.BOM(
-		debComponent("libc6", "glibc", "2.31-13", "", purl.NamespaceDebian, "amd64"),
-	)))
+	s := shippedversions.NewAccumulator(shippedversions.WithSBOMMinPerRelease(100))
+	require.NoError(t, s.AddAnalysis(sbomanalysis.Analysis{
+		Release:        "1877.3",
+		SourcePackages: []sbomanalysis.SourcePackage{{Name: "glibc", Namespace: "debian", Version: "2.31-13"}},
+	}))
 
 	_, err := s.Result()
 	require.ErrorIs(t, err, shippedversions.ErrBelowThreshold)
@@ -194,12 +181,12 @@ func TestAccumulator_HardFailsOnInReleaseFetchError(t *testing.T) {
 	t.Parallel()
 
 	fetchErr := errors.New("storage unreachable")
-	s := shippedversions.NewAccumulator(
-		shippedversions.WithInReleaseFetch(
-			func(_ context.Context, _ string) ([]packages.Package, error) {
-				return nil, fetchErr
-			}),
-	)
+	s := shippedversions.NewAccumulator(shippedversions.WithInReleaseFetch(
+		func(context.Context, string) ([]packages.Package, error) {
+			return nil, fetchErr
+		},
+	))
 	err := s.MissingSBOMSet(t.Context(), "1877.3")
+
 	require.ErrorIs(t, err, fetchErr)
 }
