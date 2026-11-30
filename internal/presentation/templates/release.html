@@ -2,11 +2,36 @@
 {{if .Flavors}}
 <section aria-labelledby="flavors-heading">
   <h2 id="flavors-heading">Flavors</h2>
-  <ul class="flavors">{{range .Flavors}}<li><a href="{{$.Link .URL}}">{{.Name}}</a></li>{{end}}</ul>
+  <div class="table-scroll" role="region" aria-label="Flavor results" tabindex="0">
+    <table class="datatable" data-page-length="10">
+      <thead>
+        <tr>
+          <th scope="col">Flavor</th>
+          <th scope="col" class="num">Affected</th>
+          <th scope="col" class="num">Fixed</th>
+          <th scope="col" class="num">Not affected</th>
+          <th scope="col" class="num">Unknown</th>
+          <th scope="col" class="num">Needs review</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Flavors}}
+        <tr>
+          <th scope="row"><a href="{{$.Link .URL}}">{{.Name}}</a></th>
+          <td class="num" data-order="{{.Affected}}">{{num .Affected}}</td>
+          <td class="num" data-order="{{.Fixed}}">{{num .Fixed}}</td>
+          <td class="num" data-order="{{.NotAffected}}">{{num .NotAffected}}</td>
+          <td class="num" data-order="{{.Unknown}}">{{num .Unknown}}</td>
+          <td class="num" data-order="{{.NeedsReview}}">{{num .NeedsReview}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
 </section>
 {{else}}<p>No per-flavor SBOM data is available for this release. Showing release-wide results only.</p>{{end}}
 <section aria-labelledby="cves-heading">
-  <h2 id="cves-heading">Relevant CVEs</h2>
+  <h2 id="cves-heading">Relevant CVEs for the release</h2>
   <p>{{num (len .CVEs)}} CVEs with recorded release results. Only CVEs relevant to Garden Linux are listed. Needs review is independent of release status.</p>
   {{if .CVEs}}
   {{template "scopeFilters" .}}

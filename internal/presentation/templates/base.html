@@ -100,7 +100,6 @@
         <th scope="col" class="num">Not affected</th>
         <th scope="col" class="num">Unknown</th>
         <th scope="col" class="num">Needs review</th>
-        <th scope="col">Flavor analysis</th>
       </tr>
     </thead>
     <tbody>
@@ -112,7 +111,6 @@
         <td class="num">{{num .NotAffected}}</td>
         <td class="num">{{num .Unknown}}</td>
         <td class="num">{{num .NeedsReview}}</td>
-        <td>{{if .FlavorsAvailable}}Available{{else}}Unavailable{{end}}</td>
       </tr>
       {{end}}
     </tbody>

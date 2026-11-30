@@ -40,7 +40,7 @@ func TestOverviewPage_ReleaseCountsIncludeUnknownAndOverlappingReview(t *testing
 
 		for field, want := range map[string]string{
 			"Release": version, "Affected": "2", "Fixed": "1",
-			"Not affected": "1", "Unknown": "1", "Needs review": "2", "Flavor analysis": "Available",
+			"Not affected": "1", "Unknown": "1", "Needs review": "2",
 		} {
 			assert.Equal(t, want, rows[0][field], "%s in %s", field, page)
 		}

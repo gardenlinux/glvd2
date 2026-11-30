@@ -22,6 +22,13 @@ func assertScopeResults(t *testing.T, outDir, page, statusColumn string, want ma
 	doc := parseHTML(t, readFile(t, filepath.Join(outDir, page)))
 
 	section := htmlElement(t, doc, "", "aria-labelledby", "cves-heading")
+	heading := htmlElement(t, section, "h2", "id", "cves-heading")
+	wantHeading := "Relevant CVEs"
+	if statusColumn == "Release status" {
+		wantHeading = "Relevant CVEs for the release"
+	}
+
+	assert.Equal(t, wantHeading, heading.content())
 
 	if len(want) == 0 {
 		for _, body := range section.all("tbody") {
@@ -159,7 +166,84 @@ func TestReleaseAndFlavorPages_ScopedDecisions(t *testing.T) {
 			}
 
 			assertScopeResults(t, res.OutDir, flavorPath("1877.26", "kvm"), "Flavor status", flavor)
+
+			rows := pageTableRecords(t, res.OutDir, releasePath("1877.26"), "Flavor", "Affected")
+			require.Len(t, rows, 1)
+
+			for _, column := range []string{"Affected", "Fixed", "Not affected", "Unknown", "Needs review"} {
+				want := "0"
+				if tc.flavor != nil &&
+					(tc.flavor.status == column || column == "Needs review" && tc.flavor.review == "Yes") {
+					want = "1"
+				}
+
+				assert.Equal(t, want, rows[0][column], column)
+			}
 		})
+	}
+}
+
+func TestReleasePage_FlavorCounts(t *testing.T) {
+	t.Parallel()
+
+	const version = "1877.26"
+	inv := inventory(t, map[string]map[string][]string{
+		version: {
+			"xen":   {"busybox"},
+			"metal": {"aws-cli"},
+			"kvm":   {"glibc", "openssl"},
+		},
+	})
+
+	reasons := []assessment.ReleaseStatusReason{
+		assessment.ReleaseReasonVersionVulnerable,
+		assessment.ReleaseReasonVersionFixed,
+		assessment.ReleaseReasonDeclaredNotAffected,
+		assessment.ReleaseReasonUnknownEscalated,
+		assessment.ReleaseReasonAffectedEscalated,
+	}
+
+	recs := make([]assessment.Record, 0, len(reasons)+3)
+	for i, reason := range reasons {
+		recs = append(recs, relevantRecord(idForSeq(i+1), map[string]assessment.ReleaseDecision{
+			version: autoDecision(map[string]assessment.PackageStatus{
+				glID("glibc"):   autoPkg(reason),
+				glID("openssl"): autoPkg(reason),
+			}),
+		}))
+	}
+
+	other := relevantRecord(idForSeq(6), map[string]assessment.ReleaseDecision{
+		version: autoDecision(map[string]assessment.PackageStatus{
+			glID("aws-cli"): autoPkg(assessment.ReleaseReasonVersionVulnerable),
+		}),
+	})
+	excluded := notRelevantRecord(idForSeq(7), recs[0].Releases)
+	undecided := assessment.Record{ID: idForSeq(8), Releases: recs[0].Releases}
+	recs = append(recs, other, excluded, undecided)
+
+	res := render(t, inv, []string{version}, recs...)
+
+	doc := parseHTML(t, readFile(t, filepath.Join(res.OutDir, releasePath(version))))
+	table := tableWithHeaders(t, doc, "Flavor", "Affected", "Fixed", "Not affected", "Unknown", "Needs review")
+	assert.Contains(t, strings.Fields(table.attrs["class"]), "datatable")
+	assert.Equal(t, "10", table.attrs["data-page-length"])
+	assert.Empty(t, table.attrs["data-scope-filter"])
+	assert.Equal(t, []map[string]string{
+		{"Flavor": "kvm", "Affected": "2", "Fixed": "1", "Not affected": "1", "Unknown": "1", "Needs review": "2"},
+		{"Flavor": "metal", "Affected": "1", "Fixed": "0", "Not affected": "0", "Unknown": "0", "Needs review": "0"},
+		{"Flavor": "xen", "Affected": "0", "Fixed": "0", "Not affected": "0", "Unknown": "0", "Needs review": "0"},
+	}, tableRecords(t, table))
+
+	for _, cell := range table.all("td") {
+		assert.Equal(t, "num", cell.attrs["class"])
+		assert.Equal(t, cell.content(), cell.attrs["data-order"])
+	}
+
+	for _, name := range []string{"kvm", "metal", "xen"} {
+		link := htmlElement(t, table, "a", "href", "flavors/"+name+"/index.html")
+		assert.Equal(t, name, link.content())
+		assertFileExists(t, filepath.Join(res.OutDir, flavorPath(version, name)))
 	}
 }
 
@@ -213,11 +297,14 @@ func TestReleasePage_WithoutFlavorMembership(t *testing.T) {
 	})
 
 	assertFileNotExists(t, filepath.Join(res.OutDir, "releases", "1877.26", "flavors"))
+	page := readFile(t, filepath.Join(res.OutDir, releasePath("1877.26")))
+	assert.Contains(t, page, "No per-flavor SBOM data is available")
+	assert.NotContains(t, page, `id="flavors-heading"`)
 
-	rows := pageTableRecords(t, res.OutDir, "index.html", "Release", "Flavor analysis")
-	require.Len(t, rows, 1)
-
-	assert.Equal(t, "Unavailable", rows[0]["Flavor analysis"])
+	for _, page := range []string{"index.html", "releases/index.html"} {
+		rows := pageTableRecords(t, res.OutDir, page, "Release", "Affected")
+		require.Len(t, rows, 1)
+	}
 }
 
 func TestReleaseAndFlavorPages_ExcludeNonRelevantCVEs(t *testing.T) {

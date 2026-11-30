@@ -1,7 +1,5 @@
 package presentation
 
-import "github.com/gardenlinux/glvd2/internal/assessment"
-
 type overviewData struct {
 	commonData
 
@@ -13,14 +11,10 @@ type overviewData struct {
 }
 
 type releaseRow struct {
-	Version          string
-	URL              string
-	FlavorsAvailable bool
-	Affected         int
-	Fixed            int
-	NotAffected      int
-	Unknown          int
-	NeedsReview      int
+	scopeCounts
+
+	Version string
+	URL     string
 }
 
 type releasesPageData struct {
@@ -79,28 +73,9 @@ func (rr *renderRun) writeOverviewPage(releases []Release) error {
 }
 
 func buildReleaseRow(rel Release, relURL string) releaseRow {
-	row := releaseRow{
-		Version:          rel.Version,
-		URL:              relURL,
-		FlavorsAvailable: len(rel.Flavors) > 0,
+	return releaseRow{
+		Version:     rel.Version,
+		URL:         relURL,
+		scopeCounts: countScopedCVEs(rel.CVEs),
 	}
-
-	for _, sc := range rel.CVEs {
-		if sc.NeedsReview {
-			row.NeedsReview++
-		}
-
-		switch sc.Affectedness {
-		case assessment.ReleaseStatusAffected:
-			row.Affected++
-		case assessment.ReleaseStatusFixed:
-			row.Fixed++
-		case assessment.ReleaseStatusNotAffected:
-			row.NotAffected++
-		case assessment.ReleaseStatusUnknown:
-			row.Unknown++
-		}
-	}
-
-	return row
 }

@@ -11,14 +11,47 @@ type releasePageData struct {
 	commonData
 
 	Version string
-	Flavors []flavorLink
+	Flavors []flavorRow
 	CVEs    []cveScopeRow
 	Filter  *scopeFilter
 }
 
-type flavorLink struct {
+type flavorRow struct {
+	scopeCounts
+
 	Name string
 	URL  string
+}
+
+type scopeCounts struct {
+	Affected    int
+	Fixed       int
+	NotAffected int
+	Unknown     int
+	NeedsReview int
+}
+
+func countScopedCVEs(cves []ScopedCVE) scopeCounts {
+	var counts scopeCounts
+
+	for _, sc := range cves {
+		if sc.NeedsReview {
+			counts.NeedsReview++
+		}
+
+		switch sc.Affectedness {
+		case assessment.ReleaseStatusAffected:
+			counts.Affected++
+		case assessment.ReleaseStatusFixed:
+			counts.Fixed++
+		case assessment.ReleaseStatusNotAffected:
+			counts.NotAffected++
+		case assessment.ReleaseStatusUnknown:
+			counts.Unknown++
+		}
+	}
+
+	return counts
 }
 
 type cveScopeRow struct {
@@ -153,14 +186,18 @@ func (rr *renderRun) writeReleasePage(ctx context.Context, rel Release) error {
 		return err
 	}
 
-	flavors := make([]flavorLink, 0, len(rel.Flavors))
+	flavors := make([]flavorRow, 0, len(rel.Flavors))
 	for _, fl := range rel.Flavors {
 		flURL, urlErr := rr.r.urls.Flavor(rel.Version, fl.Name)
 		if urlErr != nil {
 			return urlErr
 		}
 
-		flavors = append(flavors, flavorLink{Name: fl.Name, URL: flURL})
+		flavors = append(flavors, flavorRow{
+			Name:        fl.Name,
+			URL:         flURL,
+			scopeCounts: countScopedCVEs(fl.CVEs),
+		})
 	}
 
 	rows, err := rr.buildCVEScopeRows(rel.CVEs)
