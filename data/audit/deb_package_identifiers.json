@@ -6319,11 +6319,16 @@
     },
     "pkg:deb/debian/freediameter": {
         "VendorProductIDs": [
+            "\"freediameter\":\"freediameter\"",
             "\"n/a\":\"freediameter\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:freediameter:freediameter:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/freeDiameter/freeDiameter"
+        ]
     },
     "pkg:deb/debian/freedombox": {
         "VendorProductIDs": [
@@ -22438,7 +22443,6 @@
             "\"debian\":\"trixie\"",
             "\"go programming language\":\"golang\"",
             "\"google\":\"brotli\"",
-            "\"haskell programming language\":\"haskel\"",
             "\"haskell\":\"process_library\"",
             "\"n/a\":\"https://github.com/nodejs/node\"",
             "\"nghttp2\":\"nghttp2\"",
@@ -23455,7 +23459,9 @@
             "cpe:2.3:a:octoprint:octoprint:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/octoprint"
+        ]
     },
     "pkg:deb/debian/oddjob": {
         "VendorProductIDs": [
@@ -34083,6 +34089,16 @@
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"sssd\"",
             "\"https://sssd.io/\":\"sssd\""
+        ],
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/sstp-client": {
+        "VendorProductIDs": [
+            "\"sstp project\":\"sstp-client\""
+        ],
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://gitlab.com/sstp-project/sstp-client\":\"sstp-client\""
         ],
         "PackageURLs": null
     },

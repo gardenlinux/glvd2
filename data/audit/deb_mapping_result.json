@@ -2450,7 +2450,7 @@
             "pkg:deb/debian/axel": 1
         },
         "\"axios\":\"axios\"": {
-            "pkg:deb/debian/node-axios": 53
+            "pkg:deb/debian/node-axios": 54
         },
         "\"axios\":\"axios/axios\"": {
             "pkg:deb/debian/node-axios": 1
@@ -4654,7 +4654,7 @@
             "pkg:deb/debian/fontconfig": 1
         },
         "\"fontforge\":\"fontforge\"": {
-            "pkg:deb/debian/fontforge": 14
+            "pkg:deb/debian/fontforge": 15
         },
         "\"fonttools\":\"fonttools\"": {
             "pkg:deb/debian/fonttools": 2
@@ -4729,6 +4729,9 @@
         },
         "\"freedesktop.org\":\"spice-gtk\"": {
             "pkg:deb/debian/spice-gtk": 1
+        },
+        "\"freediameter\":\"freediameter\"": {
+            "pkg:deb/debian/freediameter": 1
         },
         "\"freeimage\":\"freeimage\"": {
             "pkg:deb/debian/freeimage": 1
@@ -5142,7 +5145,7 @@
             "pkg:deb/debian/glpi": 2
         },
         "\"glpi-project\":\"glpi\"": {
-            "pkg:deb/debian/glpi": 182
+            "pkg:deb/debian/glpi": 183
         },
         "\"glpi-project\":\"glpi-agent\"": {
             "pkg:deb/debian/glpi": 3
@@ -6708,9 +6711,6 @@
             "pkg:deb/debian/haskell-crypton-x509": 1,
             "pkg:deb/debian/haskell-crypton-x509-validation": 1
         },
-        "\"haskell programming language\":\"haskel\"": {
-            "pkg:deb/debian/nodejs": 1
-        },
         "\"haskell\":\"process_library\"": {
             "pkg:deb/debian/nodejs": 1
         },
@@ -8189,7 +8189,7 @@
             "pkg:deb/debian/libxmltok": 2
         },
         "\"libexpat\":\"libexpat\"": {
-            "pkg:deb/debian/expat": 12
+            "pkg:deb/debian/expat": 13
         },
         "\"libexpat_project\":\"libexpat\"": {
             "pkg:deb/debian/expat": 3,
@@ -8473,7 +8473,7 @@
             "pkg:deb/debian/linux": 43
         },
         "\"linux\":\"linux\"": {
-            "pkg:deb/debian/linux": 18772,
+            "pkg:deb/debian/linux": 20023,
             "pkg:deb/debian/xen": 4
         },
         "\"linux\":\"linux_kernel\"": {
@@ -11354,7 +11354,7 @@
             "pkg:deb/debian/open-vm-tools": 2
         },
         "\"n/a\":\"open5gs\"": {
-            "pkg:deb/debian/open5gs": 128
+            "pkg:deb/debian/open5gs": 130
         },
         "\"n/a\":\"open62541\"": {
             "pkg:deb/debian/open62541": 2
@@ -13313,7 +13313,7 @@
             "pkg:deb/debian/ruby-octokit": 1
         },
         "\"octoprint\":\"octoprint\"": {
-            "pkg:deb/debian/octoprint": 15
+            "pkg:deb/debian/octoprint": 16
         },
         "\"octoprint\":\"octoprint/octoprint\"": {
             "pkg:deb/debian/octoprint": 8
@@ -15034,7 +15034,7 @@
             "pkg:deb/debian/python-pip": 5
         },
         "\"python software foundation\":\"cpython\"": {
-            "pkg:deb/debian/jython": 16,
+            "pkg:deb/debian/jython": 15,
             "pkg:deb/debian/pypy3": 60,
             "pkg:deb/debian/python2.7": 47,
             "pkg:deb/debian/python3.10": 3,
@@ -18042,6 +18042,9 @@
         "\"sssd\":\"sssd\"": {
             "pkg:deb/debian/sssd": 2
         },
+        "\"sstp project\":\"sstp-client\"": {
+            "pkg:deb/debian/sstp-client": 1
+        },
         "\"stalwartlabs\":\"mail-server\"": {
             "pkg:deb/debian/stalwart": 2
         },
@@ -18597,7 +18600,7 @@
         },
         "\"the document foundation\":\"libreoffice\"": {
             "pkg:deb/debian/hsqldb1.8.0": 2,
-            "pkg:deb/debian/libreoffice": 72
+            "pkg:deb/debian/libreoffice": 76
         },
         "\"the document foundation\":\"libvisio\"": {
             "pkg:deb/debian/libvisio": 1
@@ -19262,7 +19265,7 @@
             "pkg:deb/debian/tuned": 2
         },
         "\"tuxera\":\"ntfs-3g\"": {
-            "pkg:deb/debian/ntfs-3g": 1
+            "pkg:deb/debian/ntfs-3g": 2
         },
         "\"tweedegolf\":\"ntpd-rs\"": {
             "pkg:deb/debian/rust-ntpd": 1
@@ -19714,7 +19717,7 @@
             "pkg:deb/debian/vllm": 2
         },
         "\"vllm-project\":\"vllm\"": {
-            "pkg:deb/debian/vllm": 134
+            "pkg:deb/debian/vllm": 135
         },
         "\"vllm-project\":\"vllm-project/vllm\"": {
             "pkg:deb/debian/vllm": 4
@@ -21030,7 +21033,7 @@
             "pkg:deb/debian/axel": 1
         },
         "cpe:2.3:a:axios:axios:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/node-axios": 12
+            "pkg:deb/debian/node-axios": 13
         },
         "cpe:2.3:a:b2evolution:b2evolution:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/b2evolution": 1
@@ -21669,6 +21672,9 @@
         "cpe:2.3:a:freedesktop:xdg-utils:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xdg-utils": 1
         },
+        "cpe:2.3:a:freediameter:freediameter:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/freediameter": 1
+        },
         "cpe:2.3:a:freeimage_project:freeimage:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/freeimage": 23
         },
@@ -21819,7 +21825,7 @@
             "pkg:deb/debian/gleam": 6
         },
         "cpe:2.3:a:glpi-project:glpi:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/glpi": 20
+            "pkg:deb/debian/glpi": 21
         },
         "cpe:2.3:a:glpi-project:glpi_agent:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/glpi": 1
@@ -22538,7 +22544,7 @@
             "pkg:deb/debian/libxmltok": 2
         },
         "cpe:2.3:a:libexpat_project:libexpat:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/expat": 40,
+            "pkg:deb/debian/expat": 41,
             "pkg:deb/debian/firefox": 1,
             "pkg:deb/debian/firefox-esr": 1,
             "pkg:deb/debian/libxmltok": 3,
@@ -23303,7 +23309,7 @@
             "pkg:deb/debian/ocsinventory-server": 1
         },
         "cpe:2.3:a:octoprint:octoprint:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/octoprint": 5
+            "pkg:deb/debian/octoprint": 6
         },
         "cpe:2.3:a:odoo:odoo_community:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/odoo": 3
@@ -23345,7 +23351,7 @@
             "pkg:deb/debian/dovecot": 1
         },
         "cpe:2.3:a:open5gs:open5gs:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/open5gs": 127
+            "pkg:deb/debian/open5gs": 129
         },
         "cpe:2.3:a:open62541:open62541:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/open62541": 6
@@ -24669,7 +24675,7 @@
             "pkg:deb/debian/xz-utils": 1
         },
         "cpe:2.3:a:tuxera:ntfs-3g:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ntfs-3g": 1
+            "pkg:deb/debian/ntfs-3g": 2
         },
         "cpe:2.3:a:tweedegolf:ntpd-rs:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/rust-ntpd": 1
@@ -24754,7 +24760,7 @@
             "pkg:deb/debian/cron": 1
         },
         "cpe:2.3:a:vllm-project:vllm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vllm": 9
+            "pkg:deb/debian/vllm": 10
         },
         "cpe:2.3:a:vllm:vllm:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/vllm": 56
@@ -25188,7 +25194,7 @@
             "pkg:deb/debian/linux": 6
         },
         "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/linux": 18764
+            "pkg:deb/debian/linux": 20015
         },
         "cpe:2.3:o:linux_mint:xreader:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xreader": 2
@@ -25644,10 +25650,10 @@
             "pkg:deb/debian/giflib": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"gimp\"": {
-            "pkg:deb/debian/gimp": 77
+            "pkg:deb/debian/gimp": 78
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"gimp:2.8\"": {
-            "pkg:deb/debian/gimp": 18
+            "pkg:deb/debian/gimp": 19
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"glib-networking\"": {
             "pkg:deb/debian/glib-networking": 4
@@ -28634,6 +28640,9 @@
         "\"https://gitlab.com/samba-team/samba\":\"samba\"": {
             "pkg:deb/debian/samba": 5
         },
+        "\"https://gitlab.com/sstp-project/sstp-client\":\"sstp-client\"": {
+            "pkg:deb/debian/sstp-client": 1
+        },
         "\"https://gitlab.freedesktop.org/gstreamer/gst-plugins-good\":\"gst-plugins-good\"": {
             "pkg:deb/debian/gst-plugins-good1.0": 5
         },
@@ -31452,7 +31461,10 @@
             "pkg:deb/debian/fluxbox": 2
         },
         "pkg:github/fontforge/fontforge": {
-            "pkg:deb/debian/fontforge": 1
+            "pkg:deb/debian/fontforge": 2
+        },
+        "pkg:github/freeDiameter/freeDiameter": {
+            "pkg:deb/debian/freediameter": 1
         },
         "pkg:github/freerdp/freerdp": {
             "pkg:deb/debian/freerdp2": 1,
@@ -31483,7 +31495,7 @@
             "pkg:deb/debian/gleam": 6
         },
         "pkg:github/glpi-project/glpi": {
-            "pkg:deb/debian/glpi": 2
+            "pkg:deb/debian/glpi": 3
         },
         "pkg:github/gnome/libxml2": {
             "pkg:deb/debian/libxml2": 4
@@ -31570,7 +31582,7 @@
             "pkg:deb/debian/liblas": 1
         },
         "pkg:github/libexpat/libexpat": {
-            "pkg:deb/debian/expat": 13
+            "pkg:deb/debian/expat": 14
         },
         "pkg:github/libgeos/geos": {
             "pkg:deb/debian/geos": 1
@@ -32366,7 +32378,7 @@
             "pkg:deb/debian/node-open": 1
         },
         "pkg:npm/axios": {
-            "pkg:deb/debian/node-axios": 10
+            "pkg:deb/debian/node-axios": 11
         },
         "pkg:npm/body-parser": {
             "pkg:deb/debian/node-body-parser": 2
@@ -32677,6 +32689,9 @@
         },
         "pkg:pypi/nltk": {
             "pkg:deb/debian/nltk": 40
+        },
+        "pkg:pypi/octoprint": {
+            "pkg:deb/debian/octoprint": 1
         },
         "pkg:pypi/offlineimap": {
             "pkg:deb/debian/offlineimap3": 1
