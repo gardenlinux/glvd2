@@ -1393,7 +1393,7 @@
             "pkg:deb/debian/airflow": 1
         },
         "\"apache software foundation\":\"apache airflow\"": {
-            "pkg:deb/debian/airflow": 162
+            "pkg:deb/debian/airflow": 163
         },
         "\"apache software foundation\":\"apache ant\"": {
             "pkg:deb/debian/ant": 3
@@ -1581,7 +1581,7 @@
             "pkg:deb/debian/apache-karaf": 1
         },
         "\"apache software foundation\":\"apache karaf\"": {
-            "pkg:deb/debian/apache-karaf": 18
+            "pkg:deb/debian/apache-karaf": 19
         },
         "\"apache software foundation\":\"apache log4cxx (brew)\"": {
             "pkg:deb/debian/log4cxx": 1
@@ -8219,7 +8219,7 @@
         },
         "\"libical\":\"libical\"": {
             "pkg:deb/debian/libical": 1,
-            "pkg:deb/debian/libical3": 2
+            "pkg:deb/debian/libical3": 3
         },
         "\"libimobiledevice\":\"usbmuxd\"": {
             "pkg:deb/debian/usbmuxd": 1
@@ -12642,7 +12642,7 @@
             "pkg:deb/debian/node-undici": 16
         },
         "\"nodemailer\":\"nodemailer\"": {
-            "pkg:deb/debian/node-nodemailer": 26
+            "pkg:deb/debian/node-nodemailer": 27
         },
         "\"noderedis\":\"node-redis\"": {
             "pkg:deb/debian/node-redis": 1
@@ -18541,7 +18541,7 @@
             "pkg:deb/debian/libjpeg-turbo": 1
         },
         "\"tencent\":\"rapidjson\"": {
-            "pkg:deb/debian/rapidjson": 4
+            "pkg:deb/debian/rapidjson": 5
         },
         "\"tensorflow\":\"keras\"": {
             "pkg:deb/debian/keras": 1
@@ -22569,7 +22569,7 @@
         },
         "cpe:2.3:a:libical_project:libical:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libical": 1,
-            "pkg:deb/debian/libical3": 2
+            "pkg:deb/debian/libical3": 3
         },
         "cpe:2.3:a:libimobiledevice:libimobiledevice:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libimobiledevice": 5
@@ -23047,10 +23047,10 @@
             "pkg:deb/debian/needrestart": 4
         },
         "cpe:2.3:a:neo4j:community_edition:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/neo4j-community": 2
+            "pkg:deb/debian/neo4j-community": 3
         },
         "cpe:2.3:a:neo4j:enterprise_edition:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/neo4j-community": 2
+            "pkg:deb/debian/neo4j-community": 3
         },
         "cpe:2.3:a:neovim:neovim:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/neovim": 1
@@ -23182,7 +23182,7 @@
             "pkg:deb/debian/node-undici": 4
         },
         "cpe:2.3:a:nodemailer:nodemailer:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/node-nodemailer": 24
+            "pkg:deb/debian/node-nodemailer": 25
         },
         "cpe:2.3:a:nokogiri:nokogiri:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ruby-nokogiri": 4
@@ -24547,7 +24547,7 @@
             "pkg:deb/debian/telegram-desktop": 2
         },
         "cpe:2.3:a:tencent:rapidjson:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/rapidjson": 3
+            "pkg:deb/debian/rapidjson": 4
         },
         "cpe:2.3:a:tensorflow:tensorflow:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/keras": 1
@@ -29780,10 +29780,10 @@
             "pkg:deb/debian/starlette": 1
         },
         "\"https://pypi.python.org\":\"apache-airflow\"": {
-            "pkg:deb/debian/airflow": 61
+            "pkg:deb/debian/airflow": 62
         },
         "\"https://pypi.python.org\":\"apache-airflow-core\"": {
-            "pkg:deb/debian/airflow": 83
+            "pkg:deb/debian/airflow": 84
         },
         "\"https://pypi.python.org\":\"apache-airflow-providers-cncf-kubernetes\"": {
             "pkg:deb/debian/airflow": 1
@@ -30094,6 +30094,9 @@
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.kafka:kafka_2.13\"": {
             "pkg:deb/debian/kafka": 1
+        },
+        "\"https://repo.maven.apache.org/maven2\":\"org.apache.karaf.config:org.apache.karaf.config.core\"": {
+            "pkg:deb/debian/apache-karaf": 1
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.karaf.decanter.collector:org.apache.karaf.decanter.collector.log.socket\"": {
             "pkg:deb/debian/apache-karaf": 1
@@ -31606,7 +31609,7 @@
         },
         "pkg:github/libical/libical": {
             "pkg:deb/debian/libical": 1,
-            "pkg:deb/debian/libical3": 2
+            "pkg:deb/debian/libical3": 3
         },
         "pkg:github/libjxl/libjxl": {
             "pkg:deb/debian/jpeg-xl": 1
@@ -32179,6 +32182,9 @@
         "pkg:maven/org.apache.kafka/kafka_2.13": {
             "pkg:deb/debian/kafka": 1
         },
+        "pkg:maven/org.apache.karaf.config/org.apache.karaf.config.core": {
+            "pkg:deb/debian/apache-karaf": 1
+        },
         "pkg:maven/org.apache.karaf.shell/org.apache.karaf.shell.ssh": {
             "pkg:deb/debian/apache-karaf": 1
         },
@@ -32468,7 +32474,7 @@
             "pkg:deb/debian/node-node-forge": 1
         },
         "pkg:npm/nodemailer": {
-            "pkg:deb/debian/node-nodemailer": 24
+            "pkg:deb/debian/node-nodemailer": 25
         },
         "pkg:npm/open": {
             "pkg:deb/debian/node-open": 1
@@ -32636,10 +32642,10 @@
             "pkg:deb/debian/python-ansi2html": 1
         },
         "pkg:pypi/apache-airflow": {
-            "pkg:deb/debian/airflow": 39
+            "pkg:deb/debian/airflow": 40
         },
         "pkg:pypi/apache-airflow-core": {
-            "pkg:deb/debian/airflow": 83
+            "pkg:deb/debian/airflow": 84
         },
         "pkg:pypi/apache-airflow-task-sdk": {
             "pkg:deb/debian/airflow": 1

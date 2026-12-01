@@ -876,12 +876,14 @@
             "cpe:2.3:a:apache:karaf_cave:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": [
+            "\"https://repo.maven.apache.org/maven2\":\"org.apache.karaf.config:org.apache.karaf.config.core\"",
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.karaf.decanter.collector:org.apache.karaf.decanter.collector.log.socket\"",
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.karaf.shell:org.apache.karaf.shell.ssh\"",
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.karaf:apache-karaf\"",
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.karaf:cave\""
         ],
         "PackageURLs": [
+            "pkg:maven/org.apache.karaf.config/org.apache.karaf.config.core",
             "pkg:maven/org.apache.karaf.shell/org.apache.karaf.shell.ssh",
             "pkg:maven/org.apache.karaf/apache-karaf"
         ]
