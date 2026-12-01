@@ -330,7 +330,8 @@
             "pkg:deb/debian/rust-actix-web": 1
         },
         "\"actix\":\"actix-web\"": {
-            "pkg:deb/debian/rust-actix-http": 1,
+            "pkg:deb/debian/rust-actix-http": 2,
+            "pkg:deb/debian/rust-actix-multipart": 1,
             "pkg:deb/debian/rust-actix-web": 1
         },
         "\"adaltas\":\"node-csv\"": {
@@ -4895,7 +4896,7 @@
         },
         "\"ggml-org\":\"llama.cpp\"": {
             "pkg:deb/debian/ggml": 1,
-            "pkg:deb/debian/llama.cpp": 38
+            "pkg:deb/debian/llama.cpp": 41
         },
         "\"ggml-org\":\"whisper.cpp\"": {
             "pkg:deb/debian/whisper.cpp": 5
@@ -6272,7 +6273,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "\"gpac\":\"gpac\"": {
-            "pkg:deb/debian/gpac": 118
+            "pkg:deb/debian/gpac": 119
         },
         "\"gpac\":\"gpac/gpac\"": {
             "pkg:deb/debian/gpac": 47
@@ -8473,7 +8474,7 @@
             "pkg:deb/debian/linux": 43
         },
         "\"linux\":\"linux\"": {
-            "pkg:deb/debian/linux": 20023,
+            "pkg:deb/debian/linux": 20022,
             "pkg:deb/debian/xen": 4
         },
         "\"linux\":\"linux_kernel\"": {
@@ -8543,7 +8544,7 @@
             "pkg:deb/debian/node-traverse": 1
         },
         "\"llama.cpp\":\"llama.cpp\"": {
-            "pkg:deb/debian/llama.cpp": 5
+            "pkg:deb/debian/llama.cpp": 8
         },
         "\"lldpd\":\"lldpd\"": {
             "pkg:deb/debian/lldpd": 1
@@ -8829,7 +8830,7 @@
             "pkg:deb/debian/python-mechanicalsoup": 1
         },
         "\"mediaarea\":\"mediainfolib\"": {
-            "pkg:deb/debian/libmediainfo": 11
+            "pkg:deb/debian/libmediainfo": 12
         },
         "\"mediaarea\":\"zenlib\"": {
             "pkg:deb/debian/libzen": 1
@@ -9947,7 +9948,7 @@
             "pkg:deb/debian/cacti": 1
         },
         "\"n/a\":\"ccextractor\"": {
-            "pkg:deb/debian/ccextractor": 2
+            "pkg:deb/debian/ccextractor": 4
         },
         "\"n/a\":\"celery\"": {
             "pkg:deb/debian/celery": 1
@@ -11799,7 +11800,7 @@
             "pkg:deb/debian/rabbitmq-server": 2
         },
         "\"n/a\":\"racktables\"": {
-            "pkg:deb/debian/racktables": 1
+            "pkg:deb/debian/racktables": 2
         },
         "\"n/a\":\"radare2\"": {
             "pkg:deb/debian/radare2": 16
@@ -19702,10 +19703,10 @@
             "pkg:deb/debian/webmin": 1
         },
         "\"vitejs\":\"vite\"": {
-            "pkg:deb/debian/node-vite": 22
+            "pkg:deb/debian/node-vite": 24
         },
         "\"vitejs\":\"vite-plus\"": {
-            "pkg:deb/debian/node-vite": 6
+            "pkg:deb/debian/node-vite": 7
         },
         "\"vixie\":\"cron\"": {
             "pkg:deb/debian/cron": 1
@@ -20636,7 +20637,8 @@
             "pkg:deb/debian/rust-actix-web": 1
         },
         "cpe:2.3:a:actix:actix-web:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/rust-actix-http": 1,
+            "pkg:deb/debian/rust-actix-http": 2,
+            "pkg:deb/debian/rust-actix-multipart": 1,
             "pkg:deb/debian/rust-actix-web": 1
         },
         "cpe:2.3:a:adminer:adminer:*:*:*:*:*:*:*:*": {
@@ -21192,6 +21194,9 @@
         "cpe:2.3:a:canonical:snapd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/snapd": 3
         },
+        "cpe:2.3:a:ccextractor:ccextractor:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/ccextractor": 2
+        },
         "cpe:2.3:a:cesanta:mongoose:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mongoose": 12,
             "pkg:deb/debian/swupdate": 8
@@ -21742,13 +21747,13 @@
             "pkg:deb/debian/llama.cpp": 9
         },
         "cpe:2.3:a:ggml-org:llama.cpp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/llama.cpp": 9
+            "pkg:deb/debian/llama.cpp": 11
         },
         "cpe:2.3:a:ggml-org:whisper.cpp:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/whisper.cpp": 4
         },
         "cpe:2.3:a:ggml:llama.cpp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/llama.cpp": 21
+            "pkg:deb/debian/llama.cpp": 22
         },
         "cpe:2.3:a:ghost:ghost:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ghost": 38
@@ -22056,7 +22061,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "cpe:2.3:a:gpac:gpac:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/gpac": 171
+            "pkg:deb/debian/gpac": 172
         },
         "cpe:2.3:a:gpsd_project:gpsd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gpsd": 2
@@ -22761,6 +22766,9 @@
         },
         "cpe:2.3:a:mechanicalsoup_project:mechanicalsoup:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/python-mechanicalsoup": 1
+        },
+        "cpe:2.3:a:mediaarea:mediainfolib:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/libmediainfo": 1
         },
         "cpe:2.3:a:mediawiki:mediawiki:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mediawiki": 4
@@ -24053,7 +24061,7 @@
             "pkg:deb/debian/ruby-rack": 3
         },
         "cpe:2.3:a:racktables:racktables:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/racktables": 1
+            "pkg:deb/debian/racktables": 2
         },
         "cpe:2.3:a:radare:radare2:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/radare2": 10
@@ -25194,7 +25202,7 @@
             "pkg:deb/debian/linux": 6
         },
         "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/linux": 20015
+            "pkg:deb/debian/linux": 20014
         },
         "cpe:2.3:o:linux_mint:xreader:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xreader": 2
@@ -27498,6 +27506,9 @@
         },
         "\"https://catalog.redhat.com/software/containers/\":\"p11-kit-main\"": {
             "pkg:deb/debian/p11-kit": 2
+        },
+        "\"https://catalog.redhat.com/software/containers/\":\"pam-main\"": {
+            "pkg:deb/debian/pam": 1
         },
         "\"https://catalog.redhat.com/software/containers/\":\"podman-main\"": {
             "pkg:deb/debian/podman": 2
@@ -30786,8 +30797,11 @@
             "pkg:deb/debian/rust-actix-files": 3
         },
         "pkg:cargo/actix-http": {
-            "pkg:deb/debian/rust-actix-http": 4,
+            "pkg:deb/debian/rust-actix-http": 5,
             "pkg:deb/debian/rust-actix-web": 1
+        },
+        "pkg:cargo/actix-multipart": {
+            "pkg:deb/debian/rust-actix-multipart": 1
         },
         "pkg:cargo/actix-web": {
             "pkg:deb/debian/rust-actix-http": 1,
@@ -31486,7 +31500,7 @@
             "pkg:deb/debian/zziplib": 2
         },
         "pkg:github/ggml-org/llama.cpp": {
-            "pkg:deb/debian/llama.cpp": 11
+            "pkg:deb/debian/llama.cpp": 12
         },
         "pkg:github/giuspen/cherrytree": {
             "pkg:deb/debian/cherrytree": 2
@@ -31501,7 +31515,7 @@
             "pkg:deb/debian/libxml2": 4
         },
         "pkg:github/gpac/gpac": {
-            "pkg:deb/debian/gpac": 94
+            "pkg:deb/debian/gpac": 95
         },
         "pkg:github/gphoto/libgphoto2": {
             "pkg:deb/debian/libgphoto2": 1

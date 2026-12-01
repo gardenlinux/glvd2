@@ -2618,7 +2618,9 @@
             "\"n/a\":\"ccextractor\"",
             "\"n/a\":\"gpac\\\"\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:ccextractor:ccextractor:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": null
     },
@@ -15337,7 +15339,9 @@
         "VendorProductIDs": [
             "\"mediaarea\":\"mediainfolib\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:mediaarea:mediainfolib:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": [
             "pkg:github/mediaarea/mediainfolib"
@@ -25073,6 +25077,7 @@
         "CPEs": null,
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"pam\"",
+            "\"https://catalog.redhat.com/software/containers/\":\"pam-main\"",
             "\"https://github.com/linux-pam/linux-pam\":\"linux-pam\"",
             "\"https://github.com/linux-pam/linux-pam\":\"pam\"",
             "\"https://github.com/linux-pam/linux-pam/\":\"pam\"",
@@ -31743,6 +31748,18 @@
         "PackageURLs": [
             "pkg:cargo/actix-http",
             "pkg:cargo/actix-web"
+        ]
+    },
+    "pkg:deb/debian/rust-actix-multipart": {
+        "VendorProductIDs": [
+            "\"actix\":\"actix-web\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:actix:actix-web:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:cargo/actix-multipart"
         ]
     },
     "pkg:deb/debian/rust-actix-web": {
