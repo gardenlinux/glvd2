@@ -16092,6 +16092,14 @@
             "pkg:cpan/Protocol-HTTP2"
         ]
     },
+    "pkg:deb/debian/libproxy": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"libproxy\""
+        ],
+        "PackageURLs": null
+    },
     "pkg:deb/debian/libquazip": {
         "VendorProductIDs": [
             "\"quazip\":\"quazip\""
@@ -22336,11 +22344,21 @@
     },
     "pkg:deb/debian/node-websocket-driver": {
         "VendorProductIDs": [
-            "\"faye\":\"websocket-driver-node\""
+            "\"faye\":\"permessage-deflate\"",
+            "\"faye\":\"websocket-driver\"",
+            "\"faye\":\"websocket-driver-node\"",
+            "\"faye\":\"websocket-extensions\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:faye:websocket-driver:*:*:*:*:*:*:*:*",
+            "cpe:2.3:a:websocket-extensions_project:websocket-extensions:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:npm/permessage-deflate",
+            "pkg:npm/websocket-driver",
+            "pkg:npm/websocket-extensions"
+        ]
     },
     "pkg:deb/debian/node-ws": {
         "VendorProductIDs": [
@@ -28905,6 +28923,14 @@
         "CPEs": [
             "cpe:2.3:a:scrapy:scrapy:*:*:*:*:*:*:*:*"
         ],
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/python-semver": {
+        "VendorProductIDs": [
+            "\"python-semver\":\"python-semver\""
+        ],
+        "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
     },

@@ -2790,7 +2790,7 @@
             "pkg:deb/debian/rust-rustix": 1
         },
         "\"bytecodealliance\":\"wasmtime\"": {
-            "pkg:deb/debian/rust-wasmtime": 79
+            "pkg:deb/debian/rust-wasmtime": 87
         },
         "\"byvoid\":\"opencc\"": {
             "pkg:deb/debian/opencc": 1
@@ -4360,7 +4360,7 @@
             "pkg:deb/debian/libimage-exiftool-perl": 1
         },
         "\"exim\":\"exim\"": {
-            "pkg:deb/debian/exim4": 23
+            "pkg:deb/debian/exim4": 24
         },
         "\"exim\":\"libspf2\"": {
             "pkg:deb/debian/libspf2": 1
@@ -4497,11 +4497,20 @@
         "\"faye\":\"faye-websocket\"": {
             "pkg:deb/debian/ruby-faye-websocket": 1
         },
+        "\"faye\":\"permessage-deflate\"": {
+            "pkg:deb/debian/node-websocket-driver": 1
+        },
+        "\"faye\":\"websocket-driver\"": {
+            "pkg:deb/debian/node-websocket-driver": 1
+        },
         "\"faye\":\"websocket-driver-node\"": {
             "pkg:deb/debian/node-websocket-driver": 2
         },
         "\"faye\":\"websocket-driver-ruby\"": {
-            "pkg:deb/debian/ruby-websocket-driver": 4
+            "pkg:deb/debian/ruby-websocket-driver": 6
+        },
+        "\"faye\":\"websocket-extensions\"": {
+            "pkg:deb/debian/node-websocket-driver": 1
         },
         "\"fb55\":\"fb55/nth-check\"": {
             "pkg:deb/debian/node-nth-check": 1
@@ -6276,7 +6285,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "\"gpac\":\"gpac\"": {
-            "pkg:deb/debian/gpac": 119
+            "pkg:deb/debian/gpac": 121
         },
         "\"gpac\":\"gpac/gpac\"": {
             "pkg:deb/debian/gpac": 47
@@ -7286,7 +7295,7 @@
             "pkg:deb/debian/node-brace-expansion": 1
         },
         "\"isaacs\":\"minimatch\"": {
-            "pkg:deb/debian/node-minimatch": 4
+            "pkg:deb/debian/node-minimatch": 8
         },
         "\"isaacs\":\"node-glob\"": {
             "pkg:deb/debian/node-glob": 2
@@ -8193,7 +8202,7 @@
             "pkg:deb/debian/libxmltok": 2
         },
         "\"libexpat\":\"libexpat\"": {
-            "pkg:deb/debian/expat": 13
+            "pkg:deb/debian/expat": 15
         },
         "\"libexpat_project\":\"libexpat\"": {
             "pkg:deb/debian/expat": 3,
@@ -15132,6 +15141,9 @@
             "pkg:deb/debian/poetry": 2,
             "pkg:deb/debian/poetry-core": 2
         },
+        "\"python-semver\":\"python-semver\"": {
+            "pkg:deb/debian/python-semver": 1
+        },
         "\"python-social-auth\":\"social-app-django\"": {
             "pkg:deb/debian/python-social-auth": 1,
             "pkg:deb/debian/social-auth-app-django": 2
@@ -16054,7 +16066,7 @@
             "pkg:deb/debian/ruby3.3": 1
         },
         "\"ruby\":\"json\"": {
-            "pkg:deb/debian/ruby-json": 4
+            "pkg:deb/debian/ruby-json": 5
         },
         "\"ruby\":\"net-imap\"": {
             "pkg:deb/debian/ruby2.7": 8,
@@ -16308,7 +16320,7 @@
         "\"samba\":\"samba\"": {
             "pkg:deb/debian/cifs-utils": 1,
             "pkg:deb/debian/heimdal": 2,
-            "pkg:deb/debian/samba": 20
+            "pkg:deb/debian/samba": 22
         },
         "\"samboy\":\"maradns\"": {
             "pkg:deb/debian/maradns": 1
@@ -19246,7 +19258,7 @@
             "pkg:deb/debian/arm-trusted-firmware": 1
         },
         "\"tryghost\":\"ghost\"": {
-            "pkg:deb/debian/ghost": 84
+            "pkg:deb/debian/ghost": 95
         },
         "\"tryton\":\"sao\"": {
             "pkg:deb/debian/tryton-sao": 2
@@ -21162,7 +21174,7 @@
             "pkg:deb/debian/rust-rustix": 1
         },
         "cpe:2.3:a:bytecodealliance:wasmtime:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/rust-wasmtime": 32
+            "pkg:deb/debian/rust-wasmtime": 40
         },
         "cpe:2.3:a:c-ares:c-ares:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/c-ares": 1
@@ -21573,7 +21585,7 @@
             "pkg:deb/debian/elixir-ex-aws": 1
         },
         "cpe:2.3:a:exim:exim:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/exim4": 21
+            "pkg:deb/debian/exim4": 22
         },
         "cpe:2.3:a:exim:libspf2:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libspf2": 1
@@ -21610,6 +21622,9 @@
         },
         "cpe:2.3:a:fasterxml:jackson-databind:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/jackson-databind": 12
+        },
+        "cpe:2.3:a:faye:websocket-driver:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/node-websocket-driver": 1
         },
         "cpe:2.3:a:fedoraproject:extra_packages_for_enterprise_linux:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/graphicsmagick": 1
@@ -21763,7 +21778,7 @@
             "pkg:deb/debian/llama.cpp": 22
         },
         "cpe:2.3:a:ghost:ghost:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ghost": 38
+            "pkg:deb/debian/ghost": 49
         },
         "cpe:2.3:a:ghostscript:ghostscript:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ghostscript": 1
@@ -22068,7 +22083,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "cpe:2.3:a:gpac:gpac:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/gpac": 172
+            "pkg:deb/debian/gpac": 174
         },
         "cpe:2.3:a:gpsd_project:gpsd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gpsd": 2
@@ -22556,7 +22571,7 @@
             "pkg:deb/debian/libxmltok": 2
         },
         "cpe:2.3:a:libexpat_project:libexpat:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/expat": 41,
+            "pkg:deb/debian/expat": 43,
             "pkg:deb/debian/firefox": 1,
             "pkg:deb/debian/firefox-esr": 1,
             "pkg:deb/debian/libxmltok": 3,
@@ -24837,6 +24852,9 @@
         "cpe:2.3:a:webpack:webpack:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/node-webpack": 1
         },
+        "cpe:2.3:a:websocket-extensions_project:websocket-extensions:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/node-websocket-driver": 1
+        },
         "cpe:2.3:a:websockets:ws:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/node-ws": 1
         },
@@ -25239,7 +25257,7 @@
             "pkg:deb/debian/libcap2": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"389-ds-base\"": {
-            "pkg:deb/debian/389-ds-base": 42
+            "pkg:deb/debian/389-ds-base": 43
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ImageMagick\"": {
             "pkg:deb/debian/imagemagick": 21
@@ -25312,7 +25330,7 @@
             "pkg:deb/debian/bind9": 7
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"binutils\"": {
-            "pkg:deb/debian/binutils": 13
+            "pkg:deb/debian/binutils": 14
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"binutils-main\"": {
             "pkg:deb/debian/binutils": 1
@@ -25630,10 +25648,10 @@
             "pkg:deb/debian/binutils": 9
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"gcc-toolset-15-binutils\"": {
-            "pkg:deb/debian/binutils": 9
+            "pkg:deb/debian/binutils": 10
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"gcc-toolset-16-binutils\"": {
-            "pkg:deb/debian/binutils": 3
+            "pkg:deb/debian/binutils": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"gdb\"": {
             "pkg:deb/debian/gdb": 1
@@ -25855,13 +25873,16 @@
             "pkg:deb/debian/libkcapi": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"libmodulemd\"": {
-            "pkg:deb/debian/libmodulemd": 3
+            "pkg:deb/debian/libmodulemd": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"libnbd\"": {
             "pkg:deb/debian/libnbd": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"libndp\"": {
             "pkg:deb/debian/libndp": 1
+        },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"libproxy\"": {
+            "pkg:deb/debian/libproxy": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"libraw1394\"": {
             "pkg:deb/debian/libraw": 4
@@ -25923,7 +25944,7 @@
             "pkg:deb/debian/libtpms": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"libvirt\"": {
-            "pkg:deb/debian/libvirt": 13
+            "pkg:deb/debian/libvirt": 14
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"libvpx\"": {
             "pkg:deb/debian/libvpx": 1
@@ -25995,7 +26016,7 @@
             "pkg:deb/debian/memcached": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"mingw-binutils\"": {
-            "pkg:deb/debian/binutils": 9
+            "pkg:deb/debian/binutils": 10
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"mingw-expat\"": {
             "pkg:deb/debian/expat": 2
@@ -26617,13 +26638,13 @@
             "pkg:deb/debian/rust-sequoia-sq": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba\"": {
-            "pkg:deb/debian/samba": 31
+            "pkg:deb/debian/samba": 33
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba-winbind\"": {
             "pkg:deb/debian/samba": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba4\"": {
-            "pkg:deb/debian/samba": 29
+            "pkg:deb/debian/samba": 31
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sbc\"": {
             "pkg:deb/debian/sbc": 1
@@ -28666,7 +28687,7 @@
             "pkg:deb/debian/samba": 1
         },
         "\"https://gitlab.com/samba-team/samba\":\"samba\"": {
-            "pkg:deb/debian/samba": 5
+            "pkg:deb/debian/samba": 7
         },
         "\"https://gitlab.com/sstp-project/sstp-client\":\"sstp-client\"": {
             "pkg:deb/debian/sstp-client": 1
@@ -30942,13 +30963,13 @@
             "pkg:deb/debian/uv": 1
         },
         "pkg:cargo/wasmtime": {
-            "pkg:deb/debian/rust-wasmtime": 23
+            "pkg:deb/debian/rust-wasmtime": 29
         },
         "pkg:cargo/wasmtime-wasi": {
-            "pkg:deb/debian/rust-wasmtime": 6
+            "pkg:deb/debian/rust-wasmtime": 7
         },
         "pkg:cargo/wasmtime-wasi-http": {
-            "pkg:deb/debian/rust-wasmtime": 3
+            "pkg:deb/debian/rust-wasmtime": 4
         },
         "pkg:composer/apache/thrift": {
             "pkg:deb/debian/thrift": 10
@@ -31535,7 +31556,7 @@
             "pkg:deb/debian/libxml2": 4
         },
         "pkg:github/gpac/gpac": {
-            "pkg:deb/debian/gpac": 95
+            "pkg:deb/debian/gpac": 97
         },
         "pkg:github/gphoto/libgphoto2": {
             "pkg:deb/debian/libgphoto2": 1
@@ -31616,7 +31637,7 @@
             "pkg:deb/debian/liblas": 1
         },
         "pkg:github/libexpat/libexpat": {
-            "pkg:deb/debian/expat": 14
+            "pkg:deb/debian/expat": 16
         },
         "pkg:github/libgeos/geos": {
             "pkg:deb/debian/geos": 1
@@ -32442,7 +32463,7 @@
             "pkg:deb/debian/node-ajv": 17
         },
         "pkg:npm/ghost": {
-            "pkg:deb/debian/ghost": 34
+            "pkg:deb/debian/ghost": 45
         },
         "pkg:npm/http-cache-semantics": {
             "pkg:deb/debian/node-got": 2
@@ -32511,6 +32532,9 @@
         "pkg:npm/path-to-regexp": {
             "pkg:deb/debian/node-path-to-regexp": 3
         },
+        "pkg:npm/permessage-deflate": {
+            "pkg:deb/debian/node-websocket-driver": 1
+        },
         "pkg:npm/picomatch": {
             "pkg:deb/debian/node-anymatch": 2
         },
@@ -32540,6 +32564,12 @@
         },
         "pkg:npm/uuid": {
             "pkg:deb/debian/node-uuid": 1
+        },
+        "pkg:npm/websocket-driver": {
+            "pkg:deb/debian/node-websocket-driver": 1
+        },
+        "pkg:npm/websocket-extensions": {
+            "pkg:deb/debian/node-websocket-driver": 1
         },
         "pkg:npm/yauzl": {
             "pkg:deb/debian/node-yauzl": 1
