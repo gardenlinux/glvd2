@@ -3742,7 +3742,7 @@
         },
         "\"digitalbazaar\":\"forge\"": {
             "pkg:deb/debian/-node-node-forge": 2,
-            "pkg:deb/debian/node-node-forge": 29
+            "pkg:deb/debian/node-node-forge": 30
         },
         "\"digitaldruid\":\"hoteldruid\"": {
             "pkg:deb/debian/hoteldruid": 1
@@ -5241,6 +5241,9 @@
         },
         "\"gnome\":\"malcontent\"": {
             "pkg:deb/debian/malcontent": 1
+        },
+        "\"gnome\":\"networkmanager\"": {
+            "pkg:deb/debian/network-manager": 1
         },
         "\"gnome\":\"networkmanager-fortisslvpn\"": {
             "pkg:deb/debian/network-manager-fortisslvpn": 1
@@ -11974,7 +11977,8 @@
             "pkg:deb/debian/sox": 5
         },
         "\"n/a\":\"sox_ng\"": {
-            "pkg:deb/debian/sox": 1
+            "pkg:deb/debian/sox": 1,
+            "pkg:deb/debian/sox-ng": 1
         },
         "\"n/a\":\"spdlog\"": {
             "pkg:deb/debian/spdlog": 1
@@ -13415,7 +13419,7 @@
             "pkg:deb/debian/assimp": 52
         },
         "\"open babel\":\"open babel\"": {
-            "pkg:deb/debian/openbabel": 14
+            "pkg:deb/debian/openbabel": 15
         },
         "\"open build service\":\"open build service\"": {
             "pkg:deb/debian/osc": 1
@@ -13698,7 +13702,7 @@
         "\"openssl\":\"openssl\"": {
             "pkg:deb/debian/edk2": 1,
             "pkg:deb/debian/libtomcrypt": 1,
-            "pkg:deb/debian/openssl": 155,
+            "pkg:deb/debian/openssl": 159,
             "pkg:deb/debian/openssl1.0": 30
         },
         "\"openstack foundation\":\"openstack-cinder\"": {
@@ -16291,6 +16295,9 @@
         },
         "\"samba\":\"cifs-utils\"": {
             "pkg:deb/debian/cifs-utils": 1
+        },
+        "\"samba\":\"libldb\"": {
+            "pkg:deb/debian/samba": 1
         },
         "\"samba\":\"ppp\"": {
             "pkg:deb/debian/ppp": 1
@@ -23377,7 +23384,7 @@
             "pkg:deb/debian/liboqs": 3
         },
         "cpe:2.3:a:openbabel:open_babel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/openbabel": 5
+            "pkg:deb/debian/openbabel": 6
         },
         "cpe:2.3:a:openbao:openbao:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/openbao": 16
@@ -24425,7 +24432,8 @@
             "pkg:deb/debian/ruby-protocol-http1": 1
         },
         "cpe:2.3:a:sox_ng:sox_ng:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/sox": 1
+            "pkg:deb/debian/sox": 1,
+            "pkg:deb/debian/sox-ng": 1
         },
         "cpe:2.3:a:spip:saisies:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/spip": 2
@@ -26605,8 +26613,11 @@
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rust-rpm-sequoia\"": {
             "pkg:deb/debian/rust-rpm-sequoia": 1
         },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"rust-sequoia-sq\"": {
+            "pkg:deb/debian/rust-sequoia-sq": 2
+        },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba\"": {
-            "pkg:deb/debian/samba": 30
+            "pkg:deb/debian/samba": 31
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba-winbind\"": {
             "pkg:deb/debian/samba": 1
@@ -26618,7 +26629,7 @@
             "pkg:deb/debian/sbc": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shadow-utils\"": {
-            "pkg:deb/debian/shadow": 1
+            "pkg:deb/debian/shadow": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shim\"": {
             "pkg:deb/debian/shim": 6
@@ -27533,6 +27544,9 @@
         },
         "\"https://catalog.redhat.com/software/containers/\":\"rust-rpm-sequoia-main\"": {
             "pkg:deb/debian/rust-rpm-sequoia": 1
+        },
+        "\"https://catalog.redhat.com/software/containers/\":\"shadow-utils-main\"": {
+            "pkg:deb/debian/shadow": 1
         },
         "\"https://catalog.redhat.com/software/containers/\":\"sudo-main\"": {
             "pkg:deb/debian/sudo": 1
@@ -28647,6 +28661,9 @@
         },
         "\"https://gitlab.com/qemu-project/qemu/\":\"net\"": {
             "pkg:deb/debian/qemu": 1
+        },
+        "\"https://gitlab.com/samba-team/samba\":\"libldb\"": {
+            "pkg:deb/debian/samba": 1
         },
         "\"https://gitlab.com/samba-team/samba\":\"samba\"": {
             "pkg:deb/debian/samba": 5
@@ -31751,6 +31768,9 @@
         },
         "pkg:github/open62541/open62541": {
             "pkg:deb/debian/open62541": 1
+        },
+        "pkg:github/openbabel/openbabel": {
+            "pkg:deb/debian/openbabel": 1
         },
         "pkg:github/opencv/opencv": {
             "pkg:deb/debian/opencv": 1

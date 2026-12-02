@@ -20395,6 +20395,7 @@
     "pkg:deb/debian/network-manager": {
         "VendorProductIDs": [
             "\"[red hat]\":\"networkmanager\"",
+            "\"gnome\":\"networkmanager\"",
             "\"n/a\":\"networkmanager\"",
             "\"network-manager\":\"network-manager\"",
             "\"systemd\":\"systemd\""
@@ -23783,7 +23784,9 @@
             "cpe:2.3:a:openbabel:open_babel:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/openbabel/openbabel"
+        ]
     },
     "pkg:deb/debian/openbao": {
         "VendorProductIDs": [
@@ -32609,6 +32612,14 @@
             "pkg:cargo/sequoia-openpgp"
         ]
     },
+    "pkg:deb/debian/rust-sequoia-sq": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"rust-sequoia-sq\""
+        ],
+        "PackageURLs": null
+    },
     "pkg:deb/debian/rust-sevenz-rust2": {
         "VendorProductIDs": [
             "\"hasenbanck\":\"sevenz-rust2\""
@@ -32878,6 +32889,7 @@
             "\"n/a\":\"samba\"",
             "\"red hat\":\"samba\"",
             "\"redhat\":\"storage\"",
+            "\"samba\":\"libldb\"",
             "\"samba\":\"samba\"",
             "\"the samba project\":\"samba\"",
             "\"the samba team\":\"samba\""
@@ -32891,6 +32903,7 @@
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba4\"",
             "\"https://git.samba.org/samba.git\":\"samba\"",
             "\"https://github.com/samba-team/samba\":\"samba\"",
+            "\"https://gitlab.com/samba-team/samba\":\"libldb\"",
             "\"https://gitlab.com/samba-team/samba\":\"samba\"",
             "\"https://packages.fedoraproject.org/\":\"samba\"",
             "\"https://www.samba.org/\":\"samba\""
@@ -33225,6 +33238,7 @@
         ],
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"shadow-utils\"",
+            "\"https://catalog.redhat.com/software/containers/\":\"shadow-utils-main\"",
             "\"https://github.com/shadow-maint/shadow\":\"shadow-utils\""
         ],
         "PackageURLs": null
@@ -33850,6 +33864,16 @@
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"sox\"",
             "\"https://packages.fedoraproject.org/\":\"sox\""
         ],
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/sox-ng": {
+        "VendorProductIDs": [
+            "\"n/a\":\"sox_ng\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:sox_ng:sox_ng:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
         "PackageURLs": null
     },
     "pkg:deb/debian/spamassassin": {
