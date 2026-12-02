@@ -32,11 +32,13 @@ import (
 	"github.com/gardenlinux/glvd2/internal/releasestatus"
 	"github.com/gardenlinux/glvd2/internal/repository"
 	"github.com/gardenlinux/glvd2/internal/screening"
+	"github.com/gardenlinux/glvd2/internal/siteresult"
 )
 
 type pipelineFlags struct {
 	SkipSubmoduleUpdate bool
 	SkipSiteGeneration  bool
+	SiteResultFile      string
 	PublishLevel        publish.Level
 }
 
@@ -194,9 +196,16 @@ func runPipeline(ctx context.Context, cfg *config.AppConfig, flags pipelineFlags
 	}
 
 	if !flags.SkipSiteGeneration {
-		if err = renderSite(ctx, cfg, assessmentStore, flavorInventory, releaseVersions, buildinfo.SHA()); err != nil {
-			slog.Error("site generation failed after assessments were published", slog.Any("error", err))
-			return err
+		result, renderErr := renderSite(ctx, cfg, assessmentStore, flavorInventory, releaseVersions, buildinfo.SHA())
+		if renderErr != nil {
+			slog.Error("site generation failed after assessments were published", slog.Any("error", renderErr))
+			return renderErr
+		}
+
+		if flags.SiteResultFile != "" {
+			if err = siteresult.Write(ctx, flags.SiteResultFile, result); err != nil {
+				return fmt.Errorf("writing site result after assessments were published: %w", err)
+			}
 		}
 	}
 
@@ -457,21 +466,21 @@ func renderSite(
 	flavorInv flavorinventory.Inventory,
 	releaseVersions []string,
 	buildSHA string,
-) error {
+) (presentation.Result, error) {
 	renderer, err := presentation.NewRenderer(presentation.RenderConfig{
 		OutDir:   cfg.SiteOutDir,
 		BuildSHA: buildSHA,
 	})
 	if err != nil {
-		return fmt.Errorf("creating renderer: %w", err)
+		return presentation.Result{}, fmt.Errorf("creating renderer: %w", err)
 	}
 
 	result, err := renderer.Render(ctx, src, flavorInv, releaseVersions)
 	if err != nil {
-		return fmt.Errorf("rendering site under %q: %w", cfg.SiteOutDir, err)
+		return presentation.Result{}, fmt.Errorf("rendering site under %q: %w", cfg.SiteOutDir, err)
 	}
 
 	slog.Info("site generated", slog.String("outDir", result.OutDir))
 
-	return nil
+	return result, nil
 }
