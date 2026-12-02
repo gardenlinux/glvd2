@@ -23,7 +23,7 @@ jobs:
   run:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     environment: site
     defaults:
       run:
@@ -84,7 +84,7 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
           role-to-assume: ${{ vars.SITE_AWS_ROLE_ARN }}
           allowed-account-ids: ${{ vars.SITE_AWS_ACCOUNT_ID }}
-          role-duration-seconds: 3600
+          role-duration-seconds: 10800
           role-session-name: glvd2-${{ github.run_id }}-${{ github.run_attempt }}
           unset-current-credentials: true
 
@@ -108,10 +108,14 @@ jobs:
           rclone sync "$site_dir" "site:${SITE_BUCKET}/site" \
             --config /dev/null \
             --fast-list --checksum --no-update-modtime \
+            --transfers 32 \
             --delete-after \
             --s3-no-check-bucket \
             --header-upload 'Cache-Control: public, max-age=900, s-maxage=86400' \
-            --max-duration 45m
+            --stats 1m \
+            --stats-one-line \
+            --stats-log-level NOTICE \
+            --max-duration 2h
 
           invalidation_id=$(aws cloudfront create-invalidation \
             --distribution-id "$SITE_DISTRIBUTION_ID" \
