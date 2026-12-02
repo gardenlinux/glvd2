@@ -53,6 +53,14 @@ run "deployment_disabled_by_default" {
   }
 
   assert {
+    condition = alltrue([
+      for origin in aws_cloudfront_distribution.site.origin :
+      length(origin.s3_origin_config) == 0
+    ])
+    error_message = "OAC origins must omit the empty legacy S3 origin block to avoid recurring provider diffs."
+  }
+
+  assert {
     condition = (
       aws_s3_bucket_public_access_block.site.block_public_acls &&
       aws_s3_bucket_public_access_block.site.block_public_policy &&
