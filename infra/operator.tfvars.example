@@ -1,0 +1,10 @@
+# Replace the dummy identifiers with the existing deployment's values.
+deployment = {
+  aws_account_id    = "123456789012" # replace
+  aws_region        = "eu-central-1"
+  state_bucket_name = "bucket_name_tf"  # adjust
+  site_bucket_name  = "bucket_name_www" # adjust
+  github_repository = "gardenlinux/glvd2"
+
+  deployment_enabled = true
+}

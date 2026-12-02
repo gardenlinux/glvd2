@@ -12,6 +12,8 @@ permissions:
   contents: write
   # calling `gh cache delete`
   actions: write
+  # oidc access
+  id-token: write
 
 concurrency:
   group: run
@@ -19,10 +21,16 @@ concurrency:
 
 jobs:
   run:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: site
+    defaults:
+      run:
+        shell: bash
     env:
       # TEMPORARY: disposable evaluation branch; becomes main for production.
-      BRANCH: experiment/screening
+      BRANCH: experiment/poc
       # Single static key, refreshed each run via delete-then-save.
       CACHE_KEY: submodule-git-objects
     steps:
@@ -56,17 +64,71 @@ jobs:
       - name: Build
         run: make build
 
-      - name: Run publish pipeline
-        run: ./bin/glvd2 --publish-level=push --log-level=info
+      - name: Run glvd2 pipeline
+        id: pipeline
+        run: ./bin/glvd2 --publish-level=push --log-level=info --site-result-file="$RUNNER_TEMP/glvd2-site-result.json"
         env:
           GH_TOKEN: ${{ github.token }}
 
+      - name: Set up rclone
+        if: vars.SITE_DEPLOY_ENABLED == 'true'
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          install_args: aqua:rclone/rclone
+          cache: false
+
+      - name: Obtain deployment credentials
+        if: vars.SITE_DEPLOY_ENABLED == 'true'
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.SITE_AWS_ROLE_ARN }}
+          allowed-account-ids: ${{ vars.SITE_AWS_ACCOUNT_ID }}
+          role-duration-seconds: 3600
+          role-session-name: glvd2-${{ github.run_id }}-${{ github.run_attempt }}
+          unset-current-credentials: true
+
+      - name: Deploy site
+        if: vars.SITE_DEPLOY_ENABLED == 'true'
+        env:
+          SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+          SITE_DISTRIBUTION_ID: ${{ vars.SITE_DISTRIBUTION_ID }}
+          SITE_PUBLIC_URL: ${{ vars.SITE_PUBLIC_URL }}
+          RCLONE_CONFIG_SITE_TYPE: s3
+          RCLONE_CONFIG_SITE_PROVIDER: AWS
+          RCLONE_CONFIG_SITE_ENV_AUTH: "true"
+          RCLONE_CONFIG_SITE_REGION: ${{ vars.AWS_REGION }}
+          AWS_PAGER: ""
+        run: |
+          site_dir=$(jq -er '.out_dir | strings | select(length > 0)' "$RUNNER_TEMP/glvd2-site-result.json")
+          [[ -d $site_dir && -f $site_dir/index.html && -s $site_dir/index.html ]]
+          : "${SITE_BUCKET:?SITE_BUCKET must be configured}" \
+            "${SITE_DISTRIBUTION_ID:?SITE_DISTRIBUTION_ID must be configured}"
+
+          rclone sync "$site_dir" "site:${SITE_BUCKET}/site" \
+            --config /dev/null \
+            --fast-list --checksum --no-update-modtime \
+            --delete-after \
+            --s3-no-check-bucket \
+            --header-upload 'Cache-Control: public, max-age=900, s-maxage=86400' \
+            --max-duration 45m
+
+          invalidation_id=$(aws cloudfront create-invalidation \
+            --distribution-id "$SITE_DISTRIBUTION_ID" \
+            --paths '/*' --query 'Invalidation.Id' --output text)
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$SITE_DISTRIBUTION_ID" --id "$invalidation_id"
+
+          printf '### Site deployed\n\n%s\n' "$SITE_PUBLIC_URL" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Delete previous submodule cache entry
+        if: always() && steps.pipeline.outcome == 'success'
         run: gh cache delete "$CACHE_KEY" --repo "$GITHUB_REPOSITORY" || true
         env:
           GH_TOKEN: ${{ github.token }}
 
       - name: Save submodule object stores
+        if: always() && steps.pipeline.outcome == 'success'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .git/modules/submodules

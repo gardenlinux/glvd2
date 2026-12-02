@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/gardenlinux/glvd2/internal/config"
@@ -50,9 +51,19 @@ func newRootCmd(cfg *config.AppConfig) *cobra.Command {
 				return err
 			}
 
+			siteResultFile, err := cmd.Flags().GetString("site-result-file")
+			if err != nil {
+				return err
+			}
+
+			if skipSiteGeneration && siteResultFile != "" {
+				return errors.New("--site-result-file cannot be used with --skip-site-generation")
+			}
+
 			flags := pipelineFlags{
 				SkipSubmoduleUpdate: skipSubmoduleUpdates,
 				SkipSiteGeneration:  skipSiteGeneration,
+				SiteResultFile:      siteResultFile,
 				PublishLevel:        level,
 			}
 			err = runPipeline(cmd.Context(), cfg, flags)
@@ -67,6 +78,8 @@ func newRootCmd(cfg *config.AppConfig) *cobra.Command {
 		String("publish-level", "none", "artifact publishing level: none | commit | push")
 	rootCmd.Flags().
 		Bool("skip-site-generation", false, "skip generating the static site output")
+	rootCmd.Flags().
+		String("site-result-file", "", "write successful site output path and metrics as JSON to a new file")
 
 	return rootCmd
 }

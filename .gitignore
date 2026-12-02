@@ -30,3 +30,14 @@ coverage.html
 
 # dump output files
 tmp_output*
+
+# OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.backend.hcl
+crash.log
+crash.*.log
