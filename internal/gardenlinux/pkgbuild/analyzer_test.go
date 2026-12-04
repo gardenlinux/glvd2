@@ -59,9 +59,8 @@ func (f *fakeFetcher) File(_ context.Context, repo, path, ref string) (string, e
 
 func newAnalyzer(t *testing.T, f pkgbuild.Fetcher) *pkgbuild.Analyzer {
 	t.Helper()
-	cfg := &config.AppConfig{PkgBuildStoreDir: t.TempDir()}
 
-	return pkgbuild.NewAnalyzer(pkgbuild.NewStore(cfg), f)
+	return pkgbuild.NewAnalyzer(newStore(t), f)
 }
 
 type analyzeCase struct {
@@ -165,6 +164,73 @@ func TestAnalyze_DedupWithinRun(t *testing.T) {
 	assert.Equal(t, 1, f.fileCalls["package-openssl@sha:prepare_source"])
 }
 
+func TestAnalyze_PreparationRemovesStaleAnalyses(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct {
+		name        string
+		packagesDir string
+		marker      string
+	}{
+		{name: "legacy", packagesDir: "."},
+		{name: "missing metadata", packagesDir: "packages"},
+		{name: "mismatched", packagesDir: "packages", marker: `{"version": 999999}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			dir := t.TempDir()
+			packageDir := filepath.Join(dir, tc.packagesDir)
+			require.NoError(t, os.MkdirAll(packageDir, 0o755))
+
+			stale := struct {
+				Versions map[string]pkgbuild.Analysis `json:"versions"`
+			}{Versions: map[string]pkgbuild.Analysis{
+				"1-1gl1": {
+					PkgName:    "openssl",
+					Version:    "1-1gl1",
+					Provenance: pkgbuild.ProvenanceUnknown,
+				},
+				"0-1gl1": {PkgName: "openssl", Version: "0-1gl1"},
+			}}
+
+			data, err := json.Marshal(stale)
+			require.NoError(t, err)
+
+			require.NoError(t, os.WriteFile(filepath.Join(packageDir, "openssl.json"), data, 0o644))
+			if tc.marker != "" {
+				require.NoError(t, os.WriteFile(filepath.Join(dir, "version.json"), []byte(tc.marker), 0o644))
+			}
+
+			store := pkgbuild.NewStore(&config.AppConfig{PkgBuildStoreDir: dir})
+			require.NoError(t, store.Prepare(t.Context()))
+
+			_, err = store.Lookup("openssl", "1-1gl1")
+			require.ErrorIs(t, err, pkgbuild.ErrNotFound)
+
+			f := newFakeFetcher()
+			f.tags["package-openssl@1-1gl1"] = "sha"
+			f.files["package-openssl@sha:prepare_source"] = "apt_src openssl\n"
+			s := pkgbuild.NewAnalyzer(store, f)
+			got, err := s.Analyze(t.Context(), "openssl", "1-1gl1")
+			require.NoError(t, err)
+
+			assert.Equal(t, pkgbuild.ProvenanceTakenFromTesting, got.Provenance)
+			assert.Equal(t, "sha", got.TagCommit)
+			assert.Equal(t, 1, f.fileCalls["package-openssl@sha:prepare_source"])
+
+			persisted, err := store.Lookup("openssl", "1-1gl1")
+			require.NoError(t, err)
+			assert.Equal(t, got, persisted)
+
+			_, err = store.Lookup("openssl", "0-1gl1")
+			require.ErrorIs(t, err, pkgbuild.ErrNotFound)
+			assert.NoFileExists(t, filepath.Join(dir, "openssl.json"))
+			assert.FileExists(t, filepath.Join(dir, "packages", "openssl.json"))
+		})
+	}
+}
+
 func TestAnalyze_DedupAcrossRunsViaStore(t *testing.T) {
 	t.Parallel()
 
@@ -174,13 +240,18 @@ func TestAnalyze_DedupAcrossRunsViaStore(t *testing.T) {
 
 	cfg := &config.AppConfig{PkgBuildStoreDir: t.TempDir()}
 	store := pkgbuild.NewStore(cfg)
+	require.NoError(t, store.Prepare(t.Context()))
 
 	_, err := pkgbuild.NewAnalyzer(store, f).Analyze(t.Context(), "openssl", "1-1gl1")
 	require.NoError(t, err)
 
-	// A fresh analyzer (new run) sharing the store must not refetch.
+	// A fresh store and analyzer must reuse entries without fetching recipes.
+	store = pkgbuild.NewStore(cfg)
+	require.NoError(t, store.Prepare(t.Context()))
+
 	_, err = pkgbuild.NewAnalyzer(store, f).Analyze(t.Context(), "openssl", "1-1gl1")
 	require.NoError(t, err)
 
 	assert.Equal(t, 1, f.commitCalls["package-openssl@1-1gl1"])
+	assert.Equal(t, 1, f.fileCalls["package-openssl@sha:prepare_source"])
 }
