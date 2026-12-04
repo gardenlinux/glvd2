@@ -26,14 +26,35 @@ const (
 
 // Analysis is the per-pkg-build decision record.
 type Analysis struct {
-	PkgName    string       `json:"pkg_name"`
-	Version    string       `json:"version"`
-	PURL       string       `json:"purl"`
-	Repo       string       `json:"repo,omitempty"`
-	TagCommit  string       `json:"commit,omitempty"`
-	Provenance Provenance   `json:"provenance"`
-	FixedCVEs  []FixedCVE   `json:"fixed_cves,omitempty"`
-	Signals    BuildSignals `json:"signals"`
+	PkgName   string `json:"pkg_name"`
+	Version   string `json:"version"`
+	PURL      string `json:"purl"`
+	Repo      string `json:"repo,omitempty"`
+	TagCommit string `json:"commit,omitempty"`
+	// Provenance is the effective classification used by the resolver.
+	Provenance Provenance `json:"provenance"`
+	// ProvenanceOverride is nil when no configuration rule was applied.
+	ProvenanceOverride *ProvenanceOverride `json:"provenance_override,omitempty"`
+	FixedCVEs          []FixedCVE          `json:"fixed_cves,omitempty"`
+	Signals            BuildSignals        `json:"signals"`
+}
+
+// ProvenanceOverride records the automatic classification and the applied rule.
+type ProvenanceOverride struct {
+	Automatic  AutomaticProvenanceDecision  `json:"automatic"`
+	Configured ConfiguredProvenanceOverride `json:"configured"`
+}
+
+// AutomaticProvenanceDecision is the recipe analyzer's classification.
+type AutomaticProvenanceDecision struct {
+	Provenance Provenance `json:"provenance"`
+}
+
+// ConfiguredProvenanceOverride is the provenance selected by a configuration rule.
+type ConfiguredProvenanceOverride struct {
+	Provenance Provenance `json:"provenance"`
+	// Reason is the configured justification for selecting this provenance.
+	Reason string `json:"reason"`
 }
 
 // EvidenceKind identifies how a CVE was detected as fixed by a build.

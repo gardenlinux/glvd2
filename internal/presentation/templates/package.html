@@ -44,7 +44,7 @@
           <td class="col-value">{{.ShippedVersion}}</td>
           <td class="col-value">{{.VulnerableRange}}</td>
           <td class="col-text">{{.Authority}}</td>
-          <td class="col-text">{{.Provenance}}</td>
+          <td class="col-text">{{template "provenance" .Provenance}}</td>
           <td class="col-value">{{if .Vendored}}{{if .Component}}{{.Component}}{{else}}Vendored (component unavailable){{end}}{{end}}</td>
           <td class="col-prose">{{.Justification}}</td>
         </tr>

@@ -1,0 +1,6 @@
+# Any rule addition, removal, semantic change, or reason edit requires a matching
+# algorithmVersion bump in internal/gardenlinux/pkgbuild/store.go.
+# Cached analyses remain unchanged without that bump.
+[linux]
+provenance = "built-from-upstream"
+reason = "Assess kernel versions using upstream applicability and branch-specific affectedness."

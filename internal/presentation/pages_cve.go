@@ -65,7 +65,7 @@ type packageRow struct {
 	ShippedVersion  string
 	VulnerableRange string
 	Authority       string
-	Provenance      string
+	Provenance      provenanceView
 	Vendored        bool
 	Component       string
 	Justification   string
@@ -244,7 +244,7 @@ func buildPackageRows(rd assessment.ReleaseDecision) []packageRow {
 			ShippedVersion:  ps.ShippedVersion,
 			VulnerableRange: ps.VulnerableRange,
 			Authority:       ps.Authority,
-			Provenance:      ps.Provenance,
+			Provenance:      buildProvenanceView(ps),
 			Vendored:        ps.Vendored,
 			Component:       ps.Component,
 		})
