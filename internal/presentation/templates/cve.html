@@ -116,7 +116,7 @@
             <td class="col-compact">{{if .IsManual}}Manual{{else}}Automated{{end}}</td>
             <td class="col-compact">{{template "affectedness" .Status}}</td>
             <td class="col-text">{{if .Reason}}{{explain .Reason}} <small class="evidence-identity">{{.Reason}}</small>{{end}}</td>
-            <td class="col-text">{{if .Basis}}{{explainBasis .Basis}} <small class="evidence-identity">{{.Basis}}</small>{{end}}</td>
+            <td class="col-text">{{if .Basis}}{{explainBasis .Basis .Authority}} <small class="evidence-identity">{{.Basis}}</small>{{end}}</td>
             <td class="col-prose">{{.BasisWhy}}</td>
             <td class="col-value">{{.ShippedVersion}}</td>
             <td class="col-value">{{.VulnerableRange}}</td>
