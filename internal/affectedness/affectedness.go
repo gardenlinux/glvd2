@@ -51,7 +51,7 @@ const (
 	BasisFixEvidence Basis = "fix-evidence"
 	// BasisConcreteFixVersion - a Debian fixed version bounded the range.
 	BasisConcreteFixVersion Basis = "concrete-fix-version"
-	// BasisNotAffected - a Debian not-affected decision.
+	// BasisNotAffected records an authority's not-affected decision.
 	BasisNotAffected Basis = "not-affected"
 	// BasisDebianUnfixed - a version-less Debian action (no-dsa / unfixed / end-of-life).
 	BasisDebianUnfixed Basis = "debian-unfixed"
@@ -80,6 +80,17 @@ type Result struct {
 	Provenance pkgbuild.Provenance
 	// Why is a short human-readable explanation of the decision.
 	Why string
+}
+
+// undecided builds the fallback result with its context.
+func undecided(analysis pkgbuild.Analysis, why string) Result {
+	return Result{
+		Outcome:    OutcomeUndecided,
+		Authority:  AuthorityNone,
+		Basis:      BasisNoAuthority,
+		Provenance: analysis.Provenance,
+		Why:        why,
+	}
 }
 
 // BuildAnalyzer resolves the per-build analysis for a shipped source package version.
@@ -138,16 +149,20 @@ func (r *Resolver) Resolve(ctx context.Context, req Request) (Result, error) {
 		return undecided(analysis, "build lineage is unknown; no authority can be trusted"), nil
 	}
 
-	result, debianErr := r.resolveDebianCase(req, analysis)
-	switch {
-	case errors.Is(debianErr, errDebianUndecided):
-		// Upstream authority is deferred; escalate instead of guessing.
-		return undecided(analysis, "no usable Debian verdict; upstream authority deferred, escalating"), nil
-	case debianErr != nil:
-		return Result{}, debianErr
+	if isDebianLineage(analysis.Provenance) {
+		result, debianErr := r.resolveDebianCase(req, analysis)
+		// Only errDebianUndecided falls through to the upstream path.
+		if !errors.Is(debianErr, errDebianUndecided) {
+			return result, debianErr
+		}
 	}
 
-	return result, nil
+	return r.resolveUpstreamCase(req, analysis), nil
+}
+
+// isDebianLineage reports whether the build lineage is deb-versioned and comparable against Debian's verdict.
+func isDebianLineage(p pkgbuild.Provenance) bool {
+	return p == pkgbuild.ProvenanceTakenFromTesting || p == pkgbuild.ProvenancePatchedFromDebian
 }
 
 // fixedByBuild reports whether the build's fix-evidence records the CVE as fixed.
@@ -159,15 +174,4 @@ func fixedByBuild(a pkgbuild.Analysis, cveID string) bool {
 	}
 
 	return false
-}
-
-// undecided builds the fallback result with its context.
-func undecided(analysis pkgbuild.Analysis, why string) Result {
-	return Result{
-		Outcome:    OutcomeUndecided,
-		Authority:  AuthorityNone,
-		Basis:      BasisNoAuthority,
-		Provenance: analysis.Provenance,
-		Why:        why,
-	}
 }

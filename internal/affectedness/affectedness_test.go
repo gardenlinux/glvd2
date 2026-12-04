@@ -29,18 +29,23 @@ func (f fakeBuilds) Analyze(_ context.Context, name, version string) (pkgbuild.A
 
 // fakeVerdicts is a stubbed DebianVerdicts returning a single fixed verdict.
 type fakeVerdicts struct {
-	verdict debsectracker.Verdict
-	err     error
+	verdict      debsectracker.Verdict
+	err          error
+	packageCount int
 }
 
 func (f fakeVerdicts) Lookup(_, _ string) (debsectracker.Verdict, error) {
 	return f.verdict, f.err
 }
 
+func (f fakeVerdicts) AssignedPackageCount(_ string) int {
+	return f.packageCount
+}
+
 const (
 	testCVE     = "CVE-2024-1234"
 	testSource  = "pkg:deb/debian/openssl"
-	testVersion = "1.1.1k-1"
+	testVersion = "1.4.2-1"
 )
 
 var errStub = errors.New("stub failure")
@@ -93,7 +98,7 @@ func TestResolveFixEvidenceAbsentFallsThrough(t *testing.T) {
 	// Fix-evidence for a different CVE must not clear this one.
 	res := resolve(t,
 		analysis(pkgbuild.ProvenanceTakenFromTesting, "CVE-2000-0001"),
-		debsectracker.Verdict{Reason: debsectracker.ReasonFixed, FixedVersion: "1.1.1n-1"},
+		debsectracker.Verdict{Reason: debsectracker.ReasonFixed, FixedVersion: "1.5.0-1"},
 		nil,
 	)
 

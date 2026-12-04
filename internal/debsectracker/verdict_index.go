@@ -61,3 +61,9 @@ func (i *VerdictIndex) Lookup(cveID, sourcePURL string) (Verdict, error) {
 
 	return Verdict{Reason: ReasonNoEntry}, nil
 }
+
+// AssignedPackageCount reports how many distinct Debian source packages
+// the Security Tracker maps to the CVE.
+func (i *VerdictIndex) AssignedPackageCount(cveID string) int {
+	return len(i.verdicts[cveID])
+}

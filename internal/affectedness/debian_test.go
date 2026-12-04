@@ -6,7 +6,6 @@ import (
 	"github.com/gardenlinux/glvd2/internal/affectedness"
 	"github.com/gardenlinux/glvd2/internal/debsectracker"
 	"github.com/gardenlinux/glvd2/internal/gardenlinux/pkgbuild"
-	"github.com/gardenlinux/glvd2/internal/model/cve_v5"
 	"github.com/git-pkgs/vers"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -19,7 +18,6 @@ func TestResolveDebian(t *testing.T) {
 		name      string
 		analysis  pkgbuild.Analysis
 		verdict   debsectracker.Verdict
-		cve       *cve_v5.CVEV5
 		outcome   affectedness.Outcome
 		authority affectedness.Authority
 		basis     affectedness.Basis
@@ -28,14 +26,14 @@ func TestResolveDebian(t *testing.T) {
 		{
 			name:      "fixed",
 			analysis:  analysis(pkgbuild.ProvenancePatchedFromDebian),
-			verdict:   debsectracker.Verdict{Reason: debsectracker.ReasonFixed, FixedVersion: "1.1.1n-1"},
+			verdict:   debsectracker.Verdict{Reason: debsectracker.ReasonFixed, FixedVersion: "1.5.0-1"},
 			outcome:   affectedness.OutcomeVersionRange,
 			authority: affectedness.AuthorityDebian,
 			basis:     affectedness.BasisConcreteFixVersion,
 			extra: func(t *testing.T, res affectedness.Result) {
 				t.Helper()
 				require.NotNil(t, res.Range)
-				assert.Equal(t, "vers:deb/<1.1.1n-1", vers.ToVersString(res.Range, "deb"))
+				assert.Equal(t, "vers:deb/<1.5.0-1", vers.ToVersString(res.Range, "deb"))
 				assert.Equal(t, testVersion, res.CompareVersion)
 				// Below the fix is vulnerable; at/above is fixed.
 				assert.Equal(t, "deb", res.Range.Scheme)
@@ -68,22 +66,13 @@ func TestResolveDebian(t *testing.T) {
 			basis:     affectedness.BasisDebianUnfixed,
 			extra:     func(t *testing.T, res affectedness.Result) { t.Helper(); assert.Nil(t, res.Range) },
 		},
-		{
-			// Debian undecided -> upstream authority is deferred, so escalate.
-			name:      "undecided escalates while upstream is deferred",
-			analysis:  analysis(pkgbuild.ProvenanceTakenFromTesting),
-			verdict:   debsectracker.Verdict{Reason: debsectracker.ReasonUndetermined},
-			outcome:   affectedness.OutcomeUndecided,
-			authority: affectedness.AuthorityNone,
-			basis:     affectedness.BasisNoAuthority,
-		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			res := resolve(t, tt.analysis, tt.verdict, tt.cve)
+			res := resolve(t, tt.analysis, tt.verdict, nil)
 
 			assert.Equal(t, tt.outcome, res.Outcome)
 			assert.Equal(t, tt.authority, res.Authority)
@@ -95,21 +84,37 @@ func TestResolveDebian(t *testing.T) {
 	}
 }
 
-func TestResolveBuiltFromUpstreamEscalates(t *testing.T) {
+func TestResolveDebianUndecidedFallsThrough(t *testing.T) {
+	t.Parallel()
+
+	// When Debian returns undecided, resolution falls through to the upstream path.
+	// The result carries upstream authority, not Debian's.
+	res := resolve(t,
+		analysis(pkgbuild.ProvenanceTakenFromTesting),
+		debsectracker.Verdict{Reason: debsectracker.ReasonUndetermined},
+		cpeApplicabilityCVE("", "2.0"),
+	)
+
+	assert.Equal(t, affectedness.OutcomeVersionRange, res.Outcome)
+	assert.Equal(t, affectedness.AuthorityUpstream, res.Authority)
+	assert.Equal(t, affectedness.BasisUpstreamDerived, res.Basis)
+}
+
+func TestResolveBuiltFromUpstreamSkipsDebian(t *testing.T) {
 	t.Parallel()
 
 	a := analysis(pkgbuild.ProvenanceBuiltFromUpstream)
 	a.Signals.UpstreamVersion = "1.9.0"
 
-	// A self-built source ignores Debian; with upstream deferred it escalates.
+	// Debian would say fixed, but a self-built source ignores Debian and uses upstream.
 	res := resolve(t, a,
-		debsectracker.Verdict{Reason: debsectracker.ReasonFixed, FixedVersion: "9.9-9"},
-		nil)
+		debsectracker.Verdict{Reason: debsectracker.ReasonFixed, FixedVersion: "1.9-9"},
+		cpeApplicabilityCVE("", "2.0"))
 
-	assert.Equal(t, affectedness.OutcomeUndecided, res.Outcome)
-	assert.Equal(t, affectedness.AuthorityNone, res.Authority)
-	assert.Equal(t, affectedness.BasisNoAuthority, res.Basis)
-	assert.Nil(t, res.Range)
+	assert.Equal(t, affectedness.OutcomeVersionRange, res.Outcome)
+	assert.Equal(t, affectedness.AuthorityUpstream, res.Authority)
+	assert.Equal(t, "1.9.0", res.CompareVersion)
+	assert.Equal(t, "generic", res.Range.Scheme)
 }
 
 func TestResolveVerdictLookupErrors(t *testing.T) {
