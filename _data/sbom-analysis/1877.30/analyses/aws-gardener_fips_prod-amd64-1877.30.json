@@ -1,0 +1,13 @@
+{
+  "skip_reason": "fips-flavor-temporarily-excluded",
+  "release": "1877.30",
+  "asset": {
+    "id": 796041587,
+    "name": "aws-gardener_fips_prod-amd64-1877.30-2c13d3c6.sbom",
+    "browser_download_url": "https://github.com/gardenlinux/gardenlinux/releases/download/1877.30/aws-gardener_fips_prod-amd64-1877.30-2c13d3c6.sbom",
+    "size": 7508167,
+    "digest": "sha256:3b3a0e336fe45c53bdf2d0a80d19aead121d8188e62afd74ed1ad98cc474be3a"
+  },
+  "flavor": "aws-gardener_fips_prod-amd64-1877.30",
+  "source_packages": null
+}

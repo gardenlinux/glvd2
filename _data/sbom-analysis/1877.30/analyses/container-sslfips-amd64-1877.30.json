@@ -1,0 +1,13 @@
+{
+  "skip_reason": "fips-flavor-temporarily-excluded",
+  "release": "1877.30",
+  "asset": {
+    "id": 796049173,
+    "name": "container-sslfips-amd64-1877.30-2c13d3c6.sbom",
+    "browser_download_url": "https://github.com/gardenlinux/gardenlinux/releases/download/1877.30/container-sslfips-amd64-1877.30-2c13d3c6.sbom",
+    "size": 1454385,
+    "digest": "sha256:9be5b18ad4e2e9e6016626f282ab54fc5f02c183efcf9f2eb01bcad940ae7c74"
+  },
+  "flavor": "container-sslfips-amd64-1877.30",
+  "source_packages": null
+}

@@ -1,0 +1,13 @@
+{
+  "skip_reason": "fips-flavor-temporarily-excluded",
+  "release": "1877.30",
+  "asset": {
+    "id": 796064952,
+    "name": "gcp-gardener_fips_prod_usi-amd64-1877.30-2c13d3c6.sbom",
+    "browser_download_url": "https://github.com/gardenlinux/gardenlinux/releases/download/1877.30/gcp-gardener_fips_prod_usi-amd64-1877.30-2c13d3c6.sbom",
+    "size": 6786877,
+    "digest": "sha256:f85d5c0987fc955244a4828f325f3a3548e3e6f7df19bc4c92f6480b382aece1"
+  },
+  "flavor": "gcp-gardener_fips_prod_usi-amd64-1877.30",
+  "source_packages": null
+}

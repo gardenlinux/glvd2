@@ -1,0 +1,299 @@
+{
+  "release": "1877.30",
+  "release_id": 459450571,
+  "discovered_at": "2026-12-04T18:21:52.133459593Z",
+  "analyses": [
+    {
+      "file": "analyses/ali-gardener_prod-amd64-1877.30.json",
+      "sha256": "fe63b51d69312e6be8559d260898fcae1b3785c929016abc88b3e78285489525"
+    },
+    {
+      "file": "analyses/aws-gardener_fips_prod-amd64-1877.30.json",
+      "sha256": "eb51eeb26a2e4e4b0c45234e6c155cabe54a1464c926c891890e3a441f27704b"
+    },
+    {
+      "file": "analyses/aws-gardener_fips_prod-arm64-1877.30.json",
+      "sha256": "dc7cf30c2b9afb4f6f9d9f87f2a8eb9628df65fee3e31e329ecbe28623475fc0"
+    },
+    {
+      "file": "analyses/aws-gardener_fips_prod_usi-amd64-1877.30.json",
+      "sha256": "6b45fe57ac1eafeb865c660a9e68f8015c4b8710fc9b1654ab5769b4412f2752"
+    },
+    {
+      "file": "analyses/aws-gardener_fips_prod_usi-arm64-1877.30.json",
+      "sha256": "0c29d5598230cf189b6a4a3f6ae721b05b157feebc10570b614c2f7ed2dae071"
+    },
+    {
+      "file": "analyses/aws-gardener_prod-amd64-1877.30.json",
+      "sha256": "c774242e9325910b219f2fda1c4d7d26f130dfa7455ec4858d25d842518e1e6a"
+    },
+    {
+      "file": "analyses/aws-gardener_prod-arm64-1877.30.json",
+      "sha256": "8a6bc7426f6e049f92803b6e703bf4aa1ca531284976f54af1d9668eac4180ae"
+    },
+    {
+      "file": "analyses/aws-gardener_prod_tpm2_trustedboot-amd64-1877.30.json",
+      "sha256": "8557c975e6efdb90846fd3c5d09753d9a433764d6649a24b82fe3249c39eb383"
+    },
+    {
+      "file": "analyses/aws-gardener_prod_tpm2_trustedboot-arm64-1877.30.json",
+      "sha256": "922ed3b1176698edfe9346f59f094c3821d83d285ce04e45bb561c48b05f7915"
+    },
+    {
+      "file": "analyses/aws-gardener_prod_usi-amd64-1877.30.json",
+      "sha256": "22a15768ce27d1d8a2b1cfbf3ae4885e78fb653643626553bdab3fe45741e3d5"
+    },
+    {
+      "file": "analyses/aws-gardener_prod_usi-arm64-1877.30.json",
+      "sha256": "0387a78355c102d741b9f67e3b2109df9c8fce7eaadf94b3d4a247792cd75499"
+    },
+    {
+      "file": "analyses/azure-gardener_fips_prod-amd64-1877.30.json",
+      "sha256": "de2b39abdf732a9653e11ed222cacbb7021d6ef0042a54e080fdd626f976e779"
+    },
+    {
+      "file": "analyses/azure-gardener_fips_prod-arm64-1877.30.json",
+      "sha256": "6a98120a1cb8f6d9ca297c554d44d64ae6e66dfdb2b3a95ba8df805af3c93cf6"
+    },
+    {
+      "file": "analyses/azure-gardener_fips_prod_usi-amd64-1877.30.json",
+      "sha256": "c06c2f23a4ac2b681a08126cb9902d5bc5d9b342f412a3034c5985272a23c453"
+    },
+    {
+      "file": "analyses/azure-gardener_fips_prod_usi-arm64-1877.30.json",
+      "sha256": "88f1fa7e531007361bdff5484fa45248218db6b921dd5689a0c0e7b472123ca4"
+    },
+    {
+      "file": "analyses/azure-gardener_prod-amd64-1877.30.json",
+      "sha256": "961bbe1a9b455792c7064559a57707eeaf08c830d05d64e6678b4bd5bcada87a"
+    },
+    {
+      "file": "analyses/azure-gardener_prod-arm64-1877.30.json",
+      "sha256": "25eee6cc99c62aea821664bfe1659f7907a5ba4cac05844f07a87d4c1dc0805b"
+    },
+    {
+      "file": "analyses/azure-gardener_prod_tpm2_trustedboot-amd64-1877.30.json",
+      "sha256": "faad5a793d257e2c66e0584a13b8de8c80890a55607a5e921edc2567992ffb7e"
+    },
+    {
+      "file": "analyses/azure-gardener_prod_tpm2_trustedboot-arm64-1877.30.json",
+      "sha256": "eeee68d10d5f32ce94cbf773c4acc69e7829987d1fd4554174b0968d5cac8466"
+    },
+    {
+      "file": "analyses/azure-gardener_prod_usi-amd64-1877.30.json",
+      "sha256": "c9e7b5c50b324b213a13cadf4d8c4befd1156362913b3eb782be487861f681b8"
+    },
+    {
+      "file": "analyses/azure-gardener_prod_usi-arm64-1877.30.json",
+      "sha256": "34a5c1bca242d390e84d93956f779c86e0d1378aaa6253b950e4f630bb67b54c"
+    },
+    {
+      "file": "analyses/container-amd64-1877.30.json",
+      "sha256": "5fe28c741863a38eddf645a485a0b68bb5e909f729ed35d40323acad2d1cf752"
+    },
+    {
+      "file": "analyses/container-arm64-1877.30.json",
+      "sha256": "dae946d52633575f91943642b5196918f905a8462cd0aea72f87f5203167175f"
+    },
+    {
+      "file": "analyses/container-pythonDev-amd64-1877.30.json",
+      "sha256": "a9e093857ed9967442e76675af35a84108768150c08c6b5a77df60dfc3773cd7"
+    },
+    {
+      "file": "analyses/container-pythonDev-arm64-1877.30.json",
+      "sha256": "e219402bf3cfe2ce485bb58c91a4da19970398c7c37a7961ca750d9061ae2558"
+    },
+    {
+      "file": "analyses/container-sslfips-amd64-1877.30.json",
+      "sha256": "197b8fd5373574215cc68983b26f237e9fb9e5de581b6f87f030d76266234db9"
+    },
+    {
+      "file": "analyses/container-sslfips-arm64-1877.30.json",
+      "sha256": "7d1330815fb573b3343917f254cc994b9d4b49963e685bda7e293fb3d0064d0b"
+    },
+    {
+      "file": "analyses/gcp-gardener_fips_prod-amd64-1877.30.json",
+      "sha256": "c220b7871b48bff3235b0208751c7c7b437184692328d98cefeec36d947e8706"
+    },
+    {
+      "file": "analyses/gcp-gardener_fips_prod-arm64-1877.30.json",
+      "sha256": "ee710c0ab9b03af1a5c3d2a4248987f33abc15a2e06b213778bf390dabee4f79"
+    },
+    {
+      "file": "analyses/gcp-gardener_fips_prod_usi-amd64-1877.30.json",
+      "sha256": "e2b21972384f7ac47ace29fbf701126a3f92893fa3c4396cf1bbac248e130a8c"
+    },
+    {
+      "file": "analyses/gcp-gardener_fips_prod_usi-arm64-1877.30.json",
+      "sha256": "411d22cb1daab316a9d4722db3355fb898e6d2517df32f10961972bfbb221845"
+    },
+    {
+      "file": "analyses/gcp-gardener_prod-amd64-1877.30.json",
+      "sha256": "9fc77231ea6624dcc067796ee6bc8748fb0f614c9cc80b3643d5ee6260de097b"
+    },
+    {
+      "file": "analyses/gcp-gardener_prod-arm64-1877.30.json",
+      "sha256": "9a5c69ecf4def7a78b31330595b65f2469676779f11c1066fe58d84a26bc6915"
+    },
+    {
+      "file": "analyses/gcp-gardener_prod_tpm2_trustedboot-amd64-1877.30.json",
+      "sha256": "ff18bb4247dbac5c2c0b178c291281689557796d2b531d97413d1dc5a7b61f0d"
+    },
+    {
+      "file": "analyses/gcp-gardener_prod_tpm2_trustedboot-arm64-1877.30.json",
+      "sha256": "20d42cb66a854b4c271bd21ed38f35c7b0de877428cdb1e639df2553bf47f1cc"
+    },
+    {
+      "file": "analyses/gcp-gardener_prod_usi-amd64-1877.30.json",
+      "sha256": "b2ae4c11562cf1920343d2b4a84eb7c1e8131734b06a92433a1bf63daa6e505d"
+    },
+    {
+      "file": "analyses/gcp-gardener_prod_usi-arm64-1877.30.json",
+      "sha256": "47cf9744927778101fa85e8bfa8c11963cd8f285855e72ea77d3cd1ea666cf48"
+    },
+    {
+      "file": "analyses/gdch-gardener_prod-amd64-1877.30.json",
+      "sha256": "313e1cb1a05c099474038803b5db35b375a9af616fea878f5a7d67f0a93b93c5"
+    },
+    {
+      "file": "analyses/gdch-gardener_prod-arm64-1877.30.json",
+      "sha256": "5304cf3c60507d671facdb135df47d2da44aecc3de6ab0022d771a8567e8b93d"
+    },
+    {
+      "file": "analyses/kvm-gardener_prod-amd64-1877.30.json",
+      "sha256": "43f87ef5bf5d136e56a4f737f41bdeae395cdd10742ed8e39c23091f0a48709a"
+    },
+    {
+      "file": "analyses/kvm-gardener_prod-arm64-1877.30.json",
+      "sha256": "b033b3de15bf60e87b422ab3eda1c9a6284ef903671e024c471ee757f6400530"
+    },
+    {
+      "file": "analyses/kvm-gardener_prod_tpm2_trustedboot-amd64-1877.30.json",
+      "sha256": "113ef27dbccfa60132aa9408744c05a841a050982fbf10084fdde8dba22f1a8b"
+    },
+    {
+      "file": "analyses/kvm-gardener_prod_tpm2_trustedboot-arm64-1877.30.json",
+      "sha256": "08232949de532e9603de6273cca9f22379fa47bb63c10683ae405fac1d16b3a7"
+    },
+    {
+      "file": "analyses/kvm-gardener_prod_usi-amd64-1877.30.json",
+      "sha256": "1d788ad23e9bd645320b4cae2b8c071fa71f0d3581bd2ee833fc50295da52edb"
+    },
+    {
+      "file": "analyses/kvm-gardener_prod_usi-arm64-1877.30.json",
+      "sha256": "cedac6f15178a6de3b68b19dbc045b111e758c83a2348c595669581e5340f69a"
+    },
+    {
+      "file": "analyses/lima-amd64-1877.30.json",
+      "sha256": "35b6597a7f1cb29b4f455e566c4f50f109dad93e4df6dad520d611a7a6e4d879"
+    },
+    {
+      "file": "analyses/lima-arm64-1877.30.json",
+      "sha256": "ea94b23c24c546f52144f8d430ce34b90ff29748bfc2a20af217855a5ee2df3d"
+    },
+    {
+      "file": "analyses/metal-capi-amd64-1877.30.json",
+      "sha256": "255697005a1793fd574ef85d75689ece927f928cde3e5df65fe8f147421c3cd4"
+    },
+    {
+      "file": "analyses/metal-capi-arm64-1877.30.json",
+      "sha256": "4f52ad7a9ec88ccb7476831b2e7c8e36b1d1fa0d4bb8b586cf1a8d638afd25d0"
+    },
+    {
+      "file": "analyses/metal-gardener_prod-amd64-1877.30.json",
+      "sha256": "60724c96c4f26de529964d504539d3cb2446a9d5e1df2858f4bc41982d7081bd"
+    },
+    {
+      "file": "analyses/metal-gardener_prod-arm64-1877.30.json",
+      "sha256": "2bc3533e66029cb975628146de8ce4146041a406bb402c3688319c50036a47f9"
+    },
+    {
+      "file": "analyses/metal-gardener_prod_tpm2_trustedboot-amd64-1877.30.json",
+      "sha256": "17b609b99f12061cab1dd929f334b84f712c232b1786f8c137374f2f84f4d858"
+    },
+    {
+      "file": "analyses/metal-gardener_prod_tpm2_trustedboot-arm64-1877.30.json",
+      "sha256": "69d96e5254a03db7466fcadef37b7c4fdc716ace7de2e84cc459092eeb442bd3"
+    },
+    {
+      "file": "analyses/metal-gardener_prod_usi-amd64-1877.30.json",
+      "sha256": "d002e010645ec5161d346e466bdf6996abc52f8018be6c2e48d8742fca6f2a46"
+    },
+    {
+      "file": "analyses/metal-gardener_prod_usi-arm64-1877.30.json",
+      "sha256": "19eeef53384446464bdb142bf9da2cdb1322fbc148c46f927dd4ac58801adf27"
+    },
+    {
+      "file": "analyses/metal-gardener_pxe-amd64-1877.30.json",
+      "sha256": "fec8d287ddfd670c0696eb29c32a9385b97e34673cd078affbd79f532e3870ad"
+    },
+    {
+      "file": "analyses/metal-gardener_pxe-arm64-1877.30.json",
+      "sha256": "be157ea417adfb673bb35f67e0646c06d8ae21821d18be121a739a58e55b0163"
+    },
+    {
+      "file": "analyses/metal-vhost-amd64-1877.30.json",
+      "sha256": "08f1662a776b1c3317ed2e2a83f03c7bb812dae15a2325e6c06cf5b3445b1ae9"
+    },
+    {
+      "file": "analyses/metal-vhost-arm64-1877.30.json",
+      "sha256": "21be063fc9f64ca96e4cacd68cc5f03b073241adbda26625c72c9eb8c57bc50a"
+    },
+    {
+      "file": "analyses/metal_pxe-amd64-1877.30.json",
+      "sha256": "7ee56b370956eac7b92134a44b98e29596519045b98c860935268cd731ec6cc4"
+    },
+    {
+      "file": "analyses/metal_pxe-arm64-1877.30.json",
+      "sha256": "cc5e3402b5cb80a300c0b8f22245df95940bdf8f26d9529c5b4bac52cfb02c20"
+    },
+    {
+      "file": "analyses/openstack-gardener_fips_prod-amd64-1877.30.json",
+      "sha256": "eb7348175e90f2749e3c4426a371604eef15241cf154d7164ec528ca7296ba62"
+    },
+    {
+      "file": "analyses/openstack-gardener_fips_prod_usi-amd64-1877.30.json",
+      "sha256": "b3ba9c5ec4affb330b784f5d2cda353bf3c09e541763cd026b6300d3e418b673"
+    },
+    {
+      "file": "analyses/openstack-gardener_prod-amd64-1877.30.json",
+      "sha256": "7229a84ef38c4a5e8929a7ce8fca0b4e5830814c8e391e71fd7b9c292344f220"
+    },
+    {
+      "file": "analyses/openstack-gardener_prod-arm64-1877.30.json",
+      "sha256": "9073afd3ee703c8d3fd2e97ed60174cec970cb4cae6a46c1e98c83452932aa85"
+    },
+    {
+      "file": "analyses/openstack-gardener_prod_tpm2_trustedboot-amd64-1877.30.json",
+      "sha256": "731f8441dc517bf1188bf728751672ca121260f1e324d4e9b1d73dcec4c6a44e"
+    },
+    {
+      "file": "analyses/openstack-gardener_prod_tpm2_trustedboot-arm64-1877.30.json",
+      "sha256": "685939fe4191f32780cf023203d38ca28b38b2d7381fc7661068277af51bec01"
+    },
+    {
+      "file": "analyses/openstack-gardener_prod_usi-amd64-1877.30.json",
+      "sha256": "1a1bb1f766bc5a70de82a1cd471b536c477ebc47bbdde1d3c7a6d31edce65d5d"
+    },
+    {
+      "file": "analyses/openstack-gardener_prod_usi-arm64-1877.30.json",
+      "sha256": "85aa0cfb68097d420724d840dd7c8ba46150ab523bf9cdb4522cb5f00339279d"
+    },
+    {
+      "file": "analyses/openstackbaremetal-gardener_prod-amd64-1877.30.json",
+      "sha256": "42a74eb19a1a6efd1df8ae3030c5cdd73224bf40fc76c74ab3f4c5806d496bf7"
+    },
+    {
+      "file": "analyses/openstackbaremetal-gardener_prod-arm64-1877.30.json",
+      "sha256": "ccbca46474171a9c1df355d00dcd3bfe66f08775060328759aeb13cf89d30a16"
+    },
+    {
+      "file": "analyses/vmware-gardener_prod-amd64-1877.30.json",
+      "sha256": "b61d0458dfa8bd677d81173fdb8835bbb1e7951c9aa992d8ed77225f74c50e51"
+    },
+    {
+      "file": "analyses/vmware-gardener_prod-arm64-1877.30.json",
+      "sha256": "021825f559e5d86df448a4c9e17d48cc519b63e4649e61b6128aa6f60dc377df"
+    }
+  ]
+}
