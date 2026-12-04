@@ -1,6 +1,7 @@
 package pkgbuild
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -10,8 +11,13 @@ import (
 
 	"github.com/gardenlinux/glvd2/internal/config"
 	"github.com/gardenlinux/glvd2/internal/debian"
+	"github.com/gardenlinux/glvd2/internal/versioneddir"
 	packageurl "github.com/package-url/packageurl-go"
 )
+
+// Increment when analysis format, scanning, classification, or override rules change
+// to trigger a recompute of all package analyses.
+const algorithmVersion = 1
 
 const (
 	dirPermissions  = 0o755
@@ -24,7 +30,8 @@ type storeFile struct {
 }
 
 // Store is the committed per-package analysis store,
-// which contains one JSON file for each source package name.
+// which contains one JSON file per source package name under packages/.
+// Call Prepare before using the store.
 type Store struct {
 	baseDir string
 }
@@ -34,8 +41,14 @@ func NewStore(cfg *config.AppConfig) *Store {
 	return &Store{baseDir: cfg.PkgBuildStoreDir}
 }
 
+// Prepare initializes the store for the current analysis algorithm.
+// Call once before constructing an analyzer, never while one retains cached data.
+func (s *Store) Prepare(ctx context.Context) error {
+	return versioneddir.Prepare(ctx, s.baseDir, algorithmVersion)
+}
+
 func (s *Store) path(pkgName string) string {
-	return filepath.Join(s.baseDir, pkgName+".json")
+	return filepath.Join(s.baseDir, "packages", pkgName+".json")
 }
 
 // Lookup returns the stored analysis for a (pkgName, shipped version)
@@ -124,8 +137,9 @@ func (s *Store) write(pkgName string, file storeFile) error {
 		return err
 	}
 
-	if err := os.MkdirAll(s.baseDir, dirPermissions); err != nil {
-		return fmt.Errorf("creating store dir: %w", err)
+	dir := filepath.Join(s.baseDir, "packages")
+	if err := os.MkdirAll(dir, dirPermissions); err != nil {
+		return fmt.Errorf("creating store dir %q: %w", dir, err)
 	}
 
 	data, err := json.MarshalIndent(file, "", "  ")

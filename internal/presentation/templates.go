@@ -30,7 +30,7 @@ func loadTemplates() (map[string]*template.Template, error) {
 			"explainBasis": explainBasis,
 			"num":          formatInteger,
 			"inlineAsset":  inlineAsset,
-		}).ParseFS(templateFS, "templates/base.html", "templates/"+page+".html")
+		}).ParseFS(templateFS, "templates/base.html", "templates/provenance.html", "templates/"+page+".html")
 		if err != nil {
 			return nil, fmt.Errorf("parsing %s template: %w", page, err)
 		}

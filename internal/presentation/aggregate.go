@@ -125,7 +125,7 @@ func (a *aggregator) addPackages(cveID, version string, rd assessment.ReleaseDec
 			ShippedVersion:  ps.ShippedVersion,
 			VulnerableRange: ps.VulnerableRange,
 			Authority:       ps.Authority,
-			Provenance:      ps.Provenance,
+			Provenance:      buildProvenanceView(ps),
 			Basis:           ps.Basis,
 			BasisWhy:        ps.BasisWhy,
 			Vendored:        ps.Vendored,

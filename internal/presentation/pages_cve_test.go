@@ -333,6 +333,64 @@ func TestCVE_ScreeningDecisionsRemainSeparateFromAffectedness(t *testing.T) {
 	}
 }
 
+func TestCVE_NotAffectedEvidenceUsesAuthority(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name      string
+		authority string
+		wantBasis string
+	}{
+		{
+			name: "Debian", authority: "debian",
+			wantBasis: "Debian has declared the package not affected.",
+		},
+		{
+			name: "upstream", authority: "upstream",
+			wantBasis: "Upstream version evidence indicates that the shipped version is not affected.",
+		},
+		{
+			name:      "missing authority",
+			wantBasis: "The package is assessed as not affected.",
+		},
+		{
+			name: "unrecognized authority", authority: "<script>future-authority</script>",
+			wantBasis: "The package is assessed as not affected.",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			pkg := assessment.PackageStatus{
+				Reason:    assessment.ReleaseReasonDeclaredNotAffected,
+				Basis:     "not-affected",
+				BasisWhy:  "Not affected according to <script>evidence</script>.",
+				Authority: tt.authority,
+			}
+			rec := relevantRecord("CVE-2024-0001", map[string]assessment.ReleaseDecision{
+				"1877.26": autoDecision(map[string]assessment.PackageStatus{glID("glibc"): pkg}),
+			})
+
+			res := render(t, inventory(t, nil), []string{"1877.26"}, rec)
+
+			doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+
+			table := tableWithHeaders(t, doc, "Source package", "Evidence basis")
+			rows := tableRecords(t, table)
+			require.Len(t, rows, 1)
+
+			assert.Equal(t, "Not affected", rows[0]["Status"])
+			assert.Equal(t, tt.wantBasis+" "+pkg.Basis, rows[0]["Evidence basis"])
+			assert.Equal(t, tt.authority, rows[0]["Authority"])
+			assert.Equal(t, pkg.BasisWhy, rows[0]["Explanation"])
+
+			assertNoInjectedMarkup(t, table)
+		})
+	}
+}
+
 func TestCVE_PackageEvidencePreservesEscalationContext(t *testing.T) {
 	t.Parallel()
 

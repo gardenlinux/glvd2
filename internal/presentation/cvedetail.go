@@ -168,14 +168,21 @@ func releaseExplanation(rd assessment.ReleaseDecision) string {
 	return explainTerm(string(rd.CompositeReason()))
 }
 
-func explainBasis(basis string) string {
+func explainBasis(basis, authority string) string {
 	switch basis {
 	case "fix-evidence":
 		return "A patch naming this CVE is included in the build."
 	case "concrete-fix-version":
 		return "A fixed version from Debian bounds the vulnerable range."
 	case "not-affected":
-		return "Debian has declared the package not affected."
+		switch authority {
+		case "debian":
+			return "Debian has declared the package not affected."
+		case "upstream":
+			return "Upstream version evidence indicates that the shipped version is not affected."
+		default:
+			return "The package is assessed as not affected."
+		}
 	case "debian-unfixed":
 		return "Debian records the issue without a fixed version."
 	case "upstream-unfixed":

@@ -1,6 +1,8 @@
 package pkgbuild_test
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/gardenlinux/glvd2/internal/config"
@@ -12,7 +14,40 @@ import (
 func newStore(t *testing.T) *pkgbuild.Store {
 	t.Helper()
 
-	return pkgbuild.NewStore(&config.AppConfig{PkgBuildStoreDir: t.TempDir()})
+	s := pkgbuild.NewStore(&config.AppConfig{PkgBuildStoreDir: t.TempDir()})
+	require.NoError(t, s.Prepare(t.Context()))
+
+	return s
+}
+
+// Check that a package named version does not collide with the version.json file used as marker.
+func TestStore_PackageNamedVersionDoesNotCollideWithMetadata(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	s := pkgbuild.NewStore(&config.AppConfig{PkgBuildStoreDir: dir})
+	require.NoError(t, s.Prepare(t.Context()))
+
+	marker, err := os.ReadFile(filepath.Join(dir, "version.json")) //nolint:gosec // reads a temporary test store
+	require.NoError(t, err)
+
+	a := pkgbuild.Analysis{
+		PkgName:    "version",
+		Version:    "1-1",
+		Provenance: pkgbuild.ProvenanceTakenFromTesting,
+	}
+	require.NoError(t, s.Save(a))
+
+	got, err := s.Lookup("version", "1-1")
+	require.NoError(t, err)
+
+	assert.Equal(t, a, got)
+	assert.FileExists(t, filepath.Join(dir, "packages", "version.json"))
+
+	after, err := os.ReadFile(filepath.Join(dir, "version.json")) //nolint:gosec // reads a temporary test store
+	require.NoError(t, err)
+
+	assert.Equal(t, marker, after)
 }
 
 func TestStore_SaveAndLookup(t *testing.T) {

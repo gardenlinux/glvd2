@@ -9,23 +9,20 @@ import (
 	"github.com/git-pkgs/vers"
 )
 
-// errDebianUndecided signals that Debian did not yield a verdict.
-var errDebianUndecided = errors.New("debian did not decide")
+// errDebianUndecided signals that Debian was consulted but returned no usable verdict.
+var errDebianUndecided = errors.New("debian returned no verdict")
 
-// DebianVerdicts looks up the Debian verdict for a (CVE, source package) pair.
+// DebianVerdicts looks up the Debian verdict for a (CVE, source package) pair
+// and reports how many source packages the Security Tracker maps to a CVE.
 type DebianVerdicts interface {
 	Lookup(cveID, sourcePURL string) (debsectracker.Verdict, error)
+	AssignedPackageCount(cveID string) int
 }
 
-// resolveDebianCase consults the Debian verdict when the build lineage comes from Debian.
-// It returns [errDebianUndecided] when Debian did not decide.
+// resolveDebianCase consults the Debian verdict for a deb-comparable lineage.
+// It must only be called when isDebianLineage(analysis.Provenance) is true.
+// It returns [errDebianUndecided] when Debian returned no usable verdict.
 func (r *Resolver) resolveDebianCase(req Request, analysis pkgbuild.Analysis) (Result, error) {
-	// Debian is consulted only when the lineage comes from Debian.
-	if analysis.Provenance != pkgbuild.ProvenanceTakenFromTesting &&
-		analysis.Provenance != pkgbuild.ProvenancePatchedFromDebian {
-		return Result{}, errDebianUndecided
-	}
-
 	verdict, err := r.verdicts.Lookup(req.CVEID, req.SourcePURL)
 	if err != nil {
 		return Result{}, fmt.Errorf(

@@ -251,7 +251,21 @@ func buildReleaseStatusAssessor(
 	if err != nil {
 		return nil, fmt.Errorf("building GitHub fetcher: %w", err)
 	}
-	analyzer := pkgbuild.NewAnalyzer(pkgbuild.NewStore(cfg), fetcher)
+
+	provenanceOverrides, err := pkgbuild.LoadProvenanceOverrides(
+		ctx,
+		configpath.DefaultPkgBuildProvenanceOverridesConfigPath,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("loading pkg-build provenance overrides: %w", err)
+	}
+
+	pkgBuildStore := pkgbuild.NewStore(cfg)
+	if prepareErr := pkgBuildStore.Prepare(ctx); prepareErr != nil {
+		return nil, fmt.Errorf("preparing pkg-build store: %w", prepareErr)
+	}
+
+	analyzer := pkgbuild.NewAnalyzerWithOverrides(pkgBuildStore, fetcher, provenanceOverrides)
 
 	verdicts, err := dst.NewVerdictIndex(ctx)
 	if err != nil {

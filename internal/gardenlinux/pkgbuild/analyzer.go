@@ -25,17 +25,26 @@ type Fetcher interface {
 
 // Analyzer resolves and persists per-pkg-build analyses.
 type Analyzer struct {
-	store   *Store
-	fetcher Fetcher
-	run     map[string]Analysis
+	store     *Store
+	fetcher   Fetcher
+	overrides ProvenanceOverrides
+	run       map[string]Analysis
 }
 
 // NewAnalyzer builds an [Analyzer] over a store and fetcher.
+// The caller must successfully prepare the store before constructing the analyzer.
 func NewAnalyzer(store *Store, fetcher Fetcher) *Analyzer {
+	return NewAnalyzerWithOverrides(store, fetcher, ProvenanceOverrides{})
+}
+
+// NewAnalyzerWithOverrides builds an analyzer with validated source-package rules.
+// The caller must successfully prepare the store before constructing the analyzer.
+func NewAnalyzerWithOverrides(store *Store, fetcher Fetcher, overrides ProvenanceOverrides) *Analyzer {
 	return &Analyzer{
-		store:   store,
-		fetcher: fetcher,
-		run:     map[string]Analysis{},
+		store:     store,
+		fetcher:   fetcher,
+		overrides: overrides,
+		run:       map[string]Analysis{},
 	}
 }
 
@@ -60,6 +69,8 @@ func (a *Analyzer) Analyze(ctx context.Context, pkgName, version string) (Analys
 	if err != nil {
 		return Analysis{}, err
 	}
+
+	a.overrides.apply(&analysis)
 
 	if saveErr := a.store.Save(analysis); saveErr != nil {
 		return Analysis{}, saveErr
