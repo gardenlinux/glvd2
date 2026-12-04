@@ -78,6 +78,8 @@ type Result struct {
 	CompareVersion string
 	// Provenance is the build lineage, retained as context.
 	Provenance pkgbuild.Provenance
+	// ProvenanceOverride is nil when no configuration rule was applied.
+	ProvenanceOverride *pkgbuild.ProvenanceOverride
 	// Why is a short human-readable explanation of the decision.
 	Why string
 }
@@ -133,6 +135,17 @@ func (r *Resolver) Resolve(ctx context.Context, req Request) (Result, error) {
 		return Result{}, fmt.Errorf("analyzing pkg-build %s@%s: %w", name, req.ShippedVersion, err)
 	}
 
+	result, err := r.resolveAnalysis(req, analysis)
+	if err != nil {
+		return Result{}, err
+	}
+
+	result.ProvenanceOverride = analysis.ProvenanceOverride
+
+	return result, nil
+}
+
+func (r *Resolver) resolveAnalysis(req Request, analysis pkgbuild.Analysis) (Result, error) {
 	// Fix-evidence wins regardless of provenance.
 	if fixedByBuild(analysis, req.CVEID) {
 		return Result{

@@ -64,7 +64,7 @@ type PackageCVE struct {
 	ShippedVersion  string
 	VulnerableRange string
 	Authority       string
-	Provenance      string
+	Provenance      provenanceView
 	Basis           string
 	BasisWhy        string
 	Vendored        bool

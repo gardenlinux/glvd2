@@ -45,7 +45,7 @@ type packageCVERow struct {
 	ShippedVersion    string
 	VulnerableRange   string
 	Authority         string
-	Provenance        string
+	Provenance        provenanceView
 	Vendored          bool
 	Component         string
 	Justification     string

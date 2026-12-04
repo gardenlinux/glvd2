@@ -82,6 +82,18 @@ func packageStatus(pkg PackageInput) assessment.PackageStatus {
 		BasisWhy:       a.Why,
 	}
 
+	if override := a.ProvenanceOverride; override != nil {
+		ps.ProvenanceOverride = &assessment.ProvenanceOverride{
+			Automatic: assessment.AutomaticProvenanceDecision{
+				Provenance: string(override.Automatic.Provenance),
+			},
+			Configured: assessment.ConfiguredProvenanceOverride{
+				Provenance: string(override.Configured.Provenance),
+				Reason:     override.Configured.Reason,
+			},
+		}
+	}
+
 	switch a.Outcome {
 	case affectedness.OutcomeFixed:
 		ps.Reason = assessment.ReleaseReasonVersionFixed

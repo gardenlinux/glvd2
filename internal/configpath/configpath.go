@@ -8,8 +8,9 @@ package configpath
 type SafePath string
 
 const (
-	DefaultPackageIDFilterConfigPath     SafePath = "./config/package_id_filter.toml"
-	DefaultCPEFilterConfigPath           SafePath = "./config/cpe_filter.toml"
-	DefaultVendorProductFilterConfigPath SafePath = "./config/vendor_product_filter.toml"
-	DefaultGLSpecificMappingConfigPath   SafePath = "./config/gl_specific_packages.toml"
+	DefaultPkgBuildProvenanceOverridesConfigPath SafePath = "./config/pkgbuild_provenance_overrides.toml"
+	DefaultPackageIDFilterConfigPath             SafePath = "./config/package_id_filter.toml"
+	DefaultCPEFilterConfigPath                   SafePath = "./config/cpe_filter.toml"
+	DefaultVendorProductFilterConfigPath         SafePath = "./config/vendor_product_filter.toml"
+	DefaultGLSpecificMappingConfigPath           SafePath = "./config/gl_specific_packages.toml"
 )

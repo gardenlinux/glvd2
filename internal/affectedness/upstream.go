@@ -163,7 +163,7 @@ func (r *Resolver) resolveUpstreamCase(req Request, analysis pkgbuild.Analysis) 
 		return undecided(analysis, res.why)
 
 	case signalNone:
-		return undecided(analysis, "no usable authority: no Debian verdict and no upstream version signal")
+		return undecided(analysis, "no usable authority: no upstream version signal")
 	}
 
 	return undecided(analysis, "no usable authority")

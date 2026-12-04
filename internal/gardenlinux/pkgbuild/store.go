@@ -15,7 +15,8 @@ import (
 	packageurl "github.com/package-url/packageurl-go"
 )
 
-// Increment when scanning or classification changes require recomputing all analyses.
+// Increment when analysis format, scanning, classification, or override rules change
+// to trigger a recompute of all package analyses.
 const algorithmVersion = 1
 
 const (

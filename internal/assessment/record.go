@@ -210,6 +210,24 @@ func (r ReleaseStatusReason) NeedsEscalation() bool {
 	return r == ReleaseReasonAffectedEscalated || r == ReleaseReasonUnknownEscalated
 }
 
+// ProvenanceOverride records the automatic classification and the applied rule.
+type ProvenanceOverride struct {
+	Automatic  AutomaticProvenanceDecision  `json:"automatic"`
+	Configured ConfiguredProvenanceOverride `json:"configured"`
+}
+
+// AutomaticProvenanceDecision is the recipe analyzer's classification.
+type AutomaticProvenanceDecision struct {
+	Provenance string `json:"provenance"`
+}
+
+// ConfiguredProvenanceOverride is the provenance selected by a configuration rule.
+type ConfiguredProvenanceOverride struct {
+	Provenance string `json:"provenance"`
+	// Reason is the configured justification for selecting this provenance.
+	Reason string `json:"reason"`
+}
+
 // PackageStatus is the per-package release decision for one shipped matched package.
 // The package is a source package name: the map key is its source identity PURL and
 // ShippedVersion is the source version compared against the vulnerable range.
@@ -218,9 +236,12 @@ type PackageStatus struct {
 	ShippedVersion  string              `json:"shipped_version,omitempty"`
 	VulnerableRange string              `json:"vulnerable_range,omitempty"`
 	Authority       string              `json:"authority,omitempty"`
-	Provenance      string              `json:"provenance,omitempty"`
-	Basis           string              `json:"basis,omitempty"`
-	BasisWhy        string              `json:"basis_why,omitempty"`
+	// Provenance is the effective classification used by the resolver.
+	Provenance string `json:"provenance,omitempty"`
+	// ProvenanceOverride is nil when no configuration rule was applied.
+	ProvenanceOverride *ProvenanceOverride `json:"provenance_override,omitempty"`
+	Basis              string              `json:"basis,omitempty"`
+	BasisWhy           string              `json:"basis_why,omitempty"`
 	// Vendored flags that the CVE concerns a component embedded in this package, not the package itself.
 	// Component and ComponentVersion name that dependency.
 	Vendored         bool   `json:"vendored,omitempty"`

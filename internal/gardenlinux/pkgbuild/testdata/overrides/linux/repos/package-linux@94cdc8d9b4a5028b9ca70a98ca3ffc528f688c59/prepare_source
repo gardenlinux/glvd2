@@ -1,0 +1,32 @@
+pkg=linux
+
+version_orig=6.18.65
+version="$version_orig-1"
+
+(
+	debian_repo=https://salsa.debian.org/kernel-team/linux.git
+	debian_ref="debian/6.18.15-1"
+
+	tmp_dir="$(mktemp -d)"
+	trap 'cd / && rm -rf "$tmp_dir"' EXIT
+	cd "$tmp_dir"
+
+	git clone --depth 1 --branch "$debian_ref" "$debian_repo" linux
+	cd linux
+
+	apt-get install --no-install-recommends -y gpgv # needed for uscan
+	apt-get remove --purge sqopv -y
+	uscan -v --download-version="$version_orig"
+
+	git clean -fdx
+
+	auto_decompress ../*.orig.tar.* | tee "$dir/orig.tar" | tar --extract --strip-components 1 --directory "$dir/src"
+	cp -r debian "$dir/src/"
+)
+
+rm -rf "$dir/src/debian/config"
+cp -r config "$dir/src/debian/"
+
+apply_patches fixes_debian
+import_upstream_patches
+version_suffix=gl0~bp2150

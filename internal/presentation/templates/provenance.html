@@ -1,0 +1,1 @@
+{{define "provenance"}}{{.Effective}}{{if .Overridden}}<small class="evidence-identity">Configured override<br>Automatic provenance: {{.Automatic}}<br>Override reason: {{.OverrideReason}}</small>{{end}}{{end}}
