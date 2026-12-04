@@ -108,7 +108,8 @@ jobs:
           rclone sync "$site_dir" "site:${SITE_BUCKET}/site" \
             --config /dev/null \
             --fast-list --checksum --no-update-modtime \
-            --transfers 32 \
+            --transfers 256 \
+            --checkers 64 \
             --delete-after \
             --s3-no-check-bucket \
             --header-upload 'Cache-Control: public, max-age=900, s-maxage=86400' \
