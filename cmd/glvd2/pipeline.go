@@ -251,7 +251,13 @@ func buildReleaseStatusAssessor(
 	if err != nil {
 		return nil, fmt.Errorf("building GitHub fetcher: %w", err)
 	}
-	analyzer := pkgbuild.NewAnalyzer(pkgbuild.NewStore(cfg), fetcher)
+
+	pkgBuildStore := pkgbuild.NewStore(cfg)
+	if prepareErr := pkgBuildStore.Prepare(ctx); prepareErr != nil {
+		return nil, fmt.Errorf("preparing pkg-build store: %w", prepareErr)
+	}
+
+	analyzer := pkgbuild.NewAnalyzer(pkgBuildStore, fetcher)
 
 	verdicts, err := dst.NewVerdictIndex(ctx)
 	if err != nil {

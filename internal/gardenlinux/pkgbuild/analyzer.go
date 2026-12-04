@@ -31,6 +31,7 @@ type Analyzer struct {
 }
 
 // NewAnalyzer builds an [Analyzer] over a store and fetcher.
+// The caller must successfully prepare the store before constructing the analyzer.
 func NewAnalyzer(store *Store, fetcher Fetcher) *Analyzer {
 	return &Analyzer{
 		store:   store,
