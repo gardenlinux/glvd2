@@ -1065,6 +1065,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/appstream": {
+        "VendorProductIDs": [
+            "\"ximion\":\"appstream\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/ximion/appstream"
+        ]
+    },
     "pkg:deb/debian/apptainer": {
         "VendorProductIDs": [
             "\"apptainer\":\"apptainer\""
@@ -3638,6 +3648,7 @@
         "CPEs": null,
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"crun\"",
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"crun-wasm\"",
             "\"https://catalog.redhat.com/software/containers/\":\"crun-main\"",
             "\"https://github.com/containers/crun\":\"crun\""
         ],
@@ -6106,6 +6117,18 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/fltk1.1": {
+        "VendorProductIDs": [
+            "\"fltk\":\"fltk\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:fltk_project:fltk:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/fltk/fltk"
+        ]
     },
     "pkg:deb/debian/fltk1.3": {
         "VendorProductIDs": [
@@ -11988,6 +12011,7 @@
     },
     "pkg:deb/debian/janus": {
         "VendorProductIDs": [
+            "\"meetecho\":\"janus webrtc server\"",
             "\"meetecho\":\"janus-gateway\"",
             "\"meetecho\":\"meetecho/janus-gateway\""
         ],
@@ -18760,7 +18784,8 @@
             "\"arm\":\"mbed_tls\"",
             "\"mbed\":\"mbedcrypto\"",
             "\"mbed\":\"mbedtls\"",
-            "\"trustedfirmware\":\"mbed tls\""
+            "\"trustedfirmware\":\"mbed tls\"",
+            "\"trustedfirmware\":\"tf-psa-crypto\""
         ],
         "CPEs": [
             "cpe:2.3:a:arm:mbed_tls:*:*:*:*:*:*:*:*",
@@ -20388,6 +20413,7 @@
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"eap8-netty-transport-native-epoll\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec\"",
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-base\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-classes-quic\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-dns\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-haproxy\"",
@@ -20402,7 +20428,9 @@
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-mqtt\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-redis\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-smtp\"",
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-socks\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-stomp\"",
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-xml\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler-proxy\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler-ssl-ocsp\"",
@@ -20411,6 +20439,8 @@
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk11-openshift-rhel8\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk17-openshift-rhel8\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk8-openshift-rhel8\"",
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec\"",
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-dns\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-haproxy\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-http\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-http2\"",
@@ -20418,7 +20448,9 @@
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-mqtt\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-redis\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-smtp\"",
-            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-stomp\""
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-socks\"",
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-stomp\"",
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-handler\""
         ],
         "PackageURLs": [
             "pkg:maven/io.netty/netty-codec-classes-quic",
@@ -28076,12 +28108,17 @@
     },
     "pkg:deb/debian/python-bleach": {
         "VendorProductIDs": [
+            "\"mozilla\":\"bleach\"",
             "\"mozilla\":\"mozilla bleach\"",
             "\"n/a\":\"mozilla bleach\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:mozilla:bleach:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/bleach"
+        ]
     },
     "pkg:deb/debian/python-bokeh": {
         "VendorProductIDs": [
@@ -28276,6 +28313,18 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/python-docutils": {
+        "VendorProductIDs": [
+            "\"docutils\":\"docutils\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:python-docutils_project:python-docutils:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/docutils"
+        ]
     },
     "pkg:deb/debian/python-dotenv": {
         "VendorProductIDs": [
@@ -36377,6 +36426,7 @@
     "pkg:deb/debian/vllm": {
         "VendorProductIDs": [
             "\"n/a\":\"vllm\"",
+            "\"vllm project\":\"vllm\"",
             "\"vllm\":\"vllm\"",
             "\"vllm-project\":\"vllm\"",
             "\"vllm-project\":\"vllm-project/vllm\""

@@ -3864,6 +3864,9 @@
         "\"document foundation\":\"libreoffice\"": {
             "pkg:deb/debian/libreoffice": 9
         },
+        "\"docutils\":\"docutils\"": {
+            "pkg:deb/debian/python-docutils": 3
+        },
         "\"dogecoin\":\"node\"": {
             "pkg:deb/debian/dogecoin": 1
         },
@@ -4561,7 +4564,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 258
+            "pkg:deb/debian/ffmpeg": 260
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -4656,6 +4659,7 @@
             "pkg:deb/debian/ruby-fugit": 1
         },
         "\"fltk\":\"fltk\"": {
+            "pkg:deb/debian/fltk1.1": 3,
             "pkg:deb/debian/fltk1.3": 3,
             "pkg:deb/debian/fltk1.4": 3
         },
@@ -4777,8 +4781,8 @@
         },
         "\"freerdp\":\"freerdp\"": {
             "pkg:deb/debian/freerdp": 41,
-            "pkg:deb/debian/freerdp2": 330,
-            "pkg:deb/debian/freerdp3": 269
+            "pkg:deb/debian/freerdp2": 339,
+            "pkg:deb/debian/freerdp3": 278
         },
         "\"freeswitch\":\"sofia-sip\"": {
             "pkg:deb/debian/sofia-sip": 6
@@ -6413,7 +6417,7 @@
             "pkg:deb/debian/grocy": 2
         },
         "\"grokability\":\"snipe-it\"": {
-            "pkg:deb/debian/snipe-it": 90
+            "pkg:deb/debian/snipe-it": 93
         },
         "\"grokability, inc.\":\"snipe-it\"": {
             "pkg:deb/debian/snipe-it": 1
@@ -6495,7 +6499,7 @@
             "pkg:deb/debian/wordpress": 1
         },
         "\"guzzle\":\"guzzle\"": {
-            "pkg:deb/debian/guzzle": 14,
+            "pkg:deb/debian/guzzle": 16,
             "pkg:deb/debian/mediawiki": 5
         },
         "\"guzzle\":\"psr7\"": {
@@ -8507,7 +8511,7 @@
             "pkg:deb/debian/linux": 43
         },
         "\"linux\":\"linux\"": {
-            "pkg:deb/debian/linux": 20646,
+            "pkg:deb/debian/linux": 20709,
             "pkg:deb/debian/xen": 4
         },
         "\"linux\":\"linux_kernel\"": {
@@ -8894,6 +8898,9 @@
         },
         "\"medinria\":\"medinria\"": {
             "pkg:deb/debian/gdcm": 1
+        },
+        "\"meetecho\":\"janus webrtc server\"": {
+            "pkg:deb/debian/janus": 1
         },
         "\"meetecho\":\"janus-gateway\"": {
             "pkg:deb/debian/janus": 3
@@ -9543,6 +9550,9 @@
         },
         "\"moritz bunkus\":\"mkvtoolnix\"": {
             "pkg:deb/debian/mkvtoolnix": 1
+        },
+        "\"mozilla\":\"bleach\"": {
+            "pkg:deb/debian/python-bleach": 2
         },
         "\"mozilla\":\"bugzilla\"": {
             "pkg:deb/debian/bugzilla": 1,
@@ -14975,8 +14985,8 @@
             "pkg:deb/debian/fpdf2": 2
         },
         "\"py-pdf\":\"pypdf\"": {
-            "pkg:deb/debian/pypdf": 73,
-            "pkg:deb/debian/pypdf2": 72
+            "pkg:deb/debian/pypdf": 78,
+            "pkg:deb/debian/pypdf2": 77
         },
         "\"py-pdf\":\"pypdf2\"": {
             "pkg:deb/debian/pypdf2": 1
@@ -15414,7 +15424,7 @@
             "pkg:deb/debian/radare2": 4
         },
         "\"radareorg\":\"radare2\"": {
-            "pkg:deb/debian/radare2": 28
+            "pkg:deb/debian/radare2": 29
         },
         "\"radareorg\":\"radareorg/radare2\"": {
             "pkg:deb/debian/radare2": 42
@@ -19291,6 +19301,9 @@
             "pkg:deb/debian/opendmarc": 10
         },
         "\"trustedfirmware\":\"mbed tls\"": {
+            "pkg:deb/debian/mbedtls": 10
+        },
+        "\"trustedfirmware\":\"tf-psa-crypto\"": {
             "pkg:deb/debian/mbedtls": 2
         },
         "\"trustedfirmware\":\"trusted firmware-m\"": {
@@ -19778,11 +19791,14 @@
         "\"vlang\":\"v\"": {
             "pkg:deb/debian/vlang": 2
         },
+        "\"vllm project\":\"vllm\"": {
+            "pkg:deb/debian/vllm": 1
+        },
         "\"vllm\":\"vllm\"": {
             "pkg:deb/debian/vllm": 2
         },
         "\"vllm-project\":\"vllm\"": {
-            "pkg:deb/debian/vllm": 135
+            "pkg:deb/debian/vllm": 137
         },
         "\"vllm-project\":\"vllm-project/vllm\"": {
             "pkg:deb/debian/vllm": 4
@@ -20319,6 +20335,9 @@
         },
         "\"xhtml2pdf\":\"xhtml2pdf\"": {
             "pkg:deb/debian/xhtml2pdf": 2
+        },
+        "\"ximion\":\"appstream\"": {
+            "pkg:deb/debian/appstream": 2
         },
         "\"xiph\":\"speex\"": {
             "pkg:deb/debian/speex": 1
@@ -21708,6 +21727,7 @@
             "pkg:deb/debian/ruby-fugit": 1
         },
         "cpe:2.3:a:fltk_project:fltk:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/fltk1.1": 3,
             "pkg:deb/debian/fltk1.3": 3,
             "pkg:deb/debian/fltk1.4": 3
         },
@@ -21757,8 +21777,8 @@
             "pkg:deb/debian/freeradius": 1
         },
         "cpe:2.3:a:freerdp:freerdp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/freerdp2": 187,
-            "pkg:deb/debian/freerdp3": 187
+            "pkg:deb/debian/freerdp2": 196,
+            "pkg:deb/debian/freerdp3": 196
         },
         "cpe:2.3:a:frontaccounting:frontaccounting:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/frontaccounting": 6
@@ -22199,7 +22219,7 @@
             "pkg:deb/debian/gunicorn": 2
         },
         "cpe:2.3:a:guzzlephp:guzzle:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/guzzle": 4
+            "pkg:deb/debian/guzzle": 6
         },
         "cpe:2.3:a:h2o_project:picotls:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/picotls": 1
@@ -23008,6 +23028,9 @@
         },
         "cpe:2.3:a:mopidy:mopidy:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mopidy": 1
+        },
+        "cpe:2.3:a:mozilla:bleach:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/python-bleach": 2
         },
         "cpe:2.3:a:mozilla:firefox:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/firefox": 113,
@@ -23950,8 +23973,8 @@
             "pkg:deb/debian/putty": 6
         },
         "cpe:2.3:a:py-pdf:pypdf:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/pypdf": 4,
-            "pkg:deb/debian/pypdf2": 4
+            "pkg:deb/debian/pypdf": 9,
+            "pkg:deb/debian/pypdf2": 9
         },
         "cpe:2.3:a:pydantic_project:pydantic:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/pydantic": 1
@@ -23973,6 +23996,9 @@
         },
         "cpe:2.3:a:pypdf_project:pypdf:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/pypdf2": 1
+        },
+        "cpe:2.3:a:python-docutils_project:python-docutils:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/python-docutils": 3
         },
         "cpe:2.3:a:python-jose_project:python-jose:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/python-jose": 4
@@ -24140,7 +24166,7 @@
             "pkg:deb/debian/racktables": 2
         },
         "cpe:2.3:a:radare:radare2:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/radare2": 10
+            "pkg:deb/debian/radare2": 11
         },
         "cpe:2.3:a:radareorg:radare2:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/radare2": 10
@@ -24492,7 +24518,7 @@
             "pkg:deb/debian/libretro-snes9x": 1
         },
         "cpe:2.3:a:snipeitapp:snipe-it:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/snipe-it": 60
+            "pkg:deb/debian/snipe-it": 63
         },
         "cpe:2.3:a:sniproxy_project:sniproxy:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/sniproxy": 1
@@ -24845,10 +24871,10 @@
             "pkg:deb/debian/cron": 1
         },
         "cpe:2.3:a:vllm-project:vllm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vllm": 10
+            "pkg:deb/debian/vllm": 11
         },
         "cpe:2.3:a:vllm:vllm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vllm": 56
+            "pkg:deb/debian/vllm": 58
         },
         "cpe:2.3:a:vmware:spring:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libspring-java": 1
@@ -25282,7 +25308,7 @@
             "pkg:deb/debian/linux": 6
         },
         "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/linux": 20638
+            "pkg:deb/debian/linux": 20701
         },
         "cpe:2.3:o:linux_mint:xreader:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xreader": 2
@@ -25311,7 +25337,7 @@
             "pkg:deb/debian/libcap2": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"389-ds-base\"": {
-            "pkg:deb/debian/389-ds-base": 43
+            "pkg:deb/debian/389-ds-base": 48
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ImageMagick\"": {
             "pkg:deb/debian/imagemagick": 21
@@ -25477,7 +25503,10 @@
             "pkg:deb/debian/criu": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"crun\"": {
-            "pkg:deb/debian/crun": 4
+            "pkg:deb/debian/crun": 6
+        },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"crun-wasm\"": {
+            "pkg:deb/debian/crun": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"cups\"": {
             "pkg:deb/debian/cups": 4
@@ -25777,7 +25806,7 @@
             "pkg:deb/debian/grafana": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"grub2\"": {
-            "pkg:deb/debian/grub2": 32
+            "pkg:deb/debian/grub2": 33
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"gssproxy\"": {
             "pkg:deb/debian/gssproxy": 1
@@ -26130,19 +26159,22 @@
             "pkg:deb/debian/netty": 18
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec\"": {
+            "pkg:deb/debian/netty": 2
+        },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-base\"": {
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-classes-quic\"": {
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-dns\"": {
-            "pkg:deb/debian/netty": 1
+            "pkg:deb/debian/netty": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-haproxy\"": {
-            "pkg:deb/debian/netty": 3
+            "pkg:deb/debian/netty": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http\"": {
-            "pkg:deb/debian/netty": 13
+            "pkg:deb/debian/netty": 18
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http-4.1.100.Final.jar\"": {
             "pkg:deb/debian/netty": 1
@@ -26151,7 +26183,7 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http2\"": {
-            "pkg:deb/debian/netty": 8
+            "pkg:deb/debian/netty": 9
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http2-4.1.100.Final.jar\"": {
             "pkg:deb/debian/netty": 1
@@ -26174,11 +26206,17 @@
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-smtp\"": {
             "pkg:deb/debian/netty": 2
         },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-socks\"": {
+            "pkg:deb/debian/netty": 1
+        },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-stomp\"": {
             "pkg:deb/debian/netty": 2
         },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-xml\"": {
+            "pkg:deb/debian/netty": 1
+        },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler\"": {
-            "pkg:deb/debian/netty": 3
+            "pkg:deb/debian/netty": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler-proxy\"": {
             "pkg:deb/debian/netty": 1
@@ -27119,11 +27157,17 @@
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"mod_proxy_cluster\"": {
             "pkg:deb/debian/libapache2-mod-cluster": 2
         },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec\"": {
+            "pkg:deb/debian/netty": 1
+        },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-dns\"": {
+            "pkg:deb/debian/netty": 1
+        },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-haproxy\"": {
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-http\"": {
-            "pkg:deb/debian/netty": 8
+            "pkg:deb/debian/netty": 13
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-http2\"": {
             "pkg:deb/debian/netty": 5
@@ -27140,7 +27184,13 @@
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-smtp\"": {
             "pkg:deb/debian/netty": 2
         },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-socks\"": {
+            "pkg:deb/debian/netty": 1
+        },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-stomp\"": {
+            "pkg:deb/debian/netty": 2
+        },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-handler\"": {
             "pkg:deb/debian/netty": 2
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"networkmanager\"": {
@@ -31076,7 +31126,7 @@
             "pkg:deb/debian/smarty4": 1
         },
         "pkg:composer/snipe/snipe-it": {
-            "pkg:deb/debian/snipe-it": 2
+            "pkg:deb/debian/snipe-it": 4
         },
         "pkg:composer/twig/twig": {
             "pkg:deb/debian/php-twig": 1
@@ -31579,6 +31629,7 @@
             "pkg:deb/debian/ffmpeg": 182
         },
         "pkg:github/fltk/fltk": {
+            "pkg:deb/debian/fltk1.1": 3,
             "pkg:deb/debian/fltk1.3": 3,
             "pkg:deb/debian/fltk1.4": 3
         },
@@ -31774,7 +31825,7 @@
             "pkg:deb/debian/libmediainfo": 9
         },
         "pkg:github/meetecho/janus-gateway": {
-            "pkg:deb/debian/janus": 1
+            "pkg:deb/debian/janus": 2
         },
         "pkg:github/merbanan/rtl_433": {
             "pkg:deb/debian/rtl-433": 2
@@ -31906,7 +31957,7 @@
             "pkg:deb/debian/quickjs-ng": 3
         },
         "pkg:github/radareorg/radare2": {
-            "pkg:deb/debian/radare2": 1
+            "pkg:deb/debian/radare2": 2
         },
         "pkg:github/rdesktop/rdesktop": {
             "pkg:deb/debian/rdesktop": 3
@@ -32027,6 +32078,9 @@
         },
         "pkg:github/wummel/patool": {
             "pkg:deb/debian/patool": 1
+        },
+        "pkg:github/ximion/appstream": {
+            "pkg:deb/debian/appstream": 2
         },
         "pkg:github/xiph/flac": {
             "pkg:deb/debian/flac": 1
@@ -32782,8 +32836,14 @@
         "pkg:pypi/biopython": {
             "pkg:deb/debian/python-biopython": 1
         },
+        "pkg:pypi/bleach": {
+            "pkg:deb/debian/python-bleach": 2
+        },
         "pkg:pypi/django-allauth": {
             "pkg:deb/debian/django-allauth": 2
+        },
+        "pkg:pypi/docutils": {
+            "pkg:deb/debian/python-docutils": 3
         },
         "pkg:pypi/dulwich": {
             "pkg:deb/debian/dulwich": 5
@@ -32861,8 +32921,8 @@
             "pkg:deb/debian/pymupdf": 1
         },
         "pkg:pypi/pypdf": {
-            "pkg:deb/debian/pypdf": 4,
-            "pkg:deb/debian/pypdf2": 4
+            "pkg:deb/debian/pypdf": 9,
+            "pkg:deb/debian/pypdf2": 9
         },
         "pkg:pypi/pytest": {
             "pkg:deb/debian/pytest": 1
@@ -32901,7 +32961,7 @@
             "pkg:deb/debian/uv": 3
         },
         "pkg:pypi/vllm": {
-            "pkg:deb/debian/vllm": 55
+            "pkg:deb/debian/vllm": 56
         },
         "pkg:pypi/wcmatch": {
             "pkg:deb/debian/python-wcmatch": 1
