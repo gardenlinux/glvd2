@@ -3695,12 +3695,14 @@
             "\"openprinting\":\"cups\"",
             "\"openprinting\":\"cups-browsed\"",
             "\"openprinting\":\"cups-filters\"",
-            "\"openprinting\":\"libcupsfilters\""
+            "\"openprinting\":\"libcupsfilters\"",
+            "\"openprinting\":\"libppd\""
         ],
         "CPEs": [
             "cpe:2.3:a:cups:cups:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:openprinting:cups:*:*:*:*:*:*:*:*",
-            "cpe:2.3:a:openprinting:libcupsfilters:*:*:*:*:*:*:*:*"
+            "cpe:2.3:a:openprinting:libcupsfilters:*:*:*:*:*:*:*:*",
+            "cpe:2.3:a:openprinting:libppd:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"cups-filters\""

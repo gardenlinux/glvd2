@@ -13693,6 +13693,7 @@
         },
         "\"openprinting\":\"libppd\"": {
             "pkg:deb/debian/cups": 2,
+            "pkg:deb/debian/cups-filters": 1,
             "pkg:deb/debian/libppd": 2
         },
         "\"openrazer\":\"openrazer\"": {
@@ -23532,6 +23533,7 @@
         },
         "cpe:2.3:a:openprinting:libppd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/cups": 1,
+            "pkg:deb/debian/cups-filters": 1,
             "pkg:deb/debian/libppd": 1
         },
         "cpe:2.3:a:openrefine:openrefine:*:*:*:*:*:*:*:*": {
