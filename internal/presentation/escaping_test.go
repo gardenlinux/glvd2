@@ -21,9 +21,8 @@ func TestCVE_UntrustedTextRemainsText(t *testing.T) {
 	}{
 		{"upstream description", func(rec *assessment.Record) { rec.Upstream.Description = payload }},
 		{"upstream CWE", func(rec *assessment.Record) { rec.Upstream.CWEs = []string{payload} }},
-		{"manual notes", func(rec *assessment.Record) { rec.Manual.Notes = payload }},
 		{"manual relevance justification", func(rec *assessment.Record) {
-			rec.Manual.ManualTriage = assessment.ManualTriage{Status: assessment.StatusRelevant, Justification: payload}
+			rec.Screening.Manual = assessment.ManualScreening{Status: assessment.RelevanceRelevant, Justification: payload}
 		}},
 		{"manual package justification", func(rec *assessment.Record) {
 			rec.Releases = map[string]assessment.ReleaseDecision{

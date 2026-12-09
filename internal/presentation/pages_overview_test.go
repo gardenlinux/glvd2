@@ -67,7 +67,7 @@ func TestOverviewPage_CountsEffectiveRelevance(t *testing.T) {
 	t.Parallel()
 
 	manual := relevantRecord("CVE-2024-0004", nil)
-	manual.Manual.ManualTriage = assessment.ManualTriage{Status: assessment.StatusNotRelevant}
+	manual.Screening.Manual = assessment.ManualScreening{Status: assessment.RelevanceNotRelevant}
 
 	res := render(t, inventory(t, nil), nil,
 		relevantRecord("CVE-2024-0001", nil), notRelevantRecord("CVE-2024-0002", nil),

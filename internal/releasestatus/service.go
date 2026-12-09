@@ -35,23 +35,28 @@ func NewService(resolver Resolver, index ShippedIndex) *Service {
 	return &Service{resolver: resolver, index: index}
 }
 
-// Assess computes the per-release decisions for a relevant CVE record.
+// Assess computes the per-release decisions for the effective assessment targets of a relevant CVE.
+// Releases come only from the shipped-version index, and a target a release does not ship is left out.
 // cve carries the upstream signals the resolver reads and is threaded through unchanged.
 func (s *Service) Assess(
 	ctx context.Context,
 	rec assessment.Record,
 	cve *cve_v5.CVEV5,
 ) (map[string]assessment.ReleaseDecision, error) {
-	in := Input{
-		Vendored: rec.Screening.AutoTriage.Reason == assessment.TriageReasonAffectsVendoredDependency,
+	effective, err := rec.Screening.Effective()
+	if err != nil {
+		return nil, fmt.Errorf("deriving effective screening for %s: %w", rec.ID, err)
 	}
+
+	// The route follows the effective targets, so a manual assignment never inherits the automatic vendored route.
+	in := Input{Vendored: effective.Route == assessment.RouteVendored}
 
 	for _, release := range s.index.Releases() {
 		rel := ReleaseInput{Release: release}
-		for _, sourcePURL := range rec.Screening.Matched {
-			pkg, shipped, err := s.resolvePackage(ctx, rec, cve, in.Vendored, release, sourcePURL)
-			if err != nil {
-				return nil, err
+		for _, sourcePURL := range effective.Targets {
+			pkg, shipped, resolveErr := s.resolvePackage(ctx, rec, cve, in.Vendored, release, sourcePURL)
+			if resolveErr != nil {
+				return nil, resolveErr
 			}
 			if !shipped {
 				continue

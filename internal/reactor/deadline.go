@@ -55,8 +55,8 @@ func (r DebianVerdictDeadline) React(
 	_ assessment.ChangeSet,
 ) error {
 	// Only act while awaiting a Debian verdict (not for undecided or potential manual overrides).
-	if updated.GetGlobalStatus() != assessment.StatusUndecided ||
-		updated.Screening.AutoTriage.Reason != assessment.TriageReasonAwaitingDebian {
+	if updated.GetGlobalStatus() != assessment.RelevanceUndecided ||
+		updated.Screening.Auto.Reason != assessment.ScreeningReasonAwaitingDebian {
 		return nil
 	}
 

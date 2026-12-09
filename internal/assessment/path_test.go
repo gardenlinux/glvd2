@@ -215,8 +215,8 @@ func TestFieldPath_String(t *testing.T) {
 		},
 		{
 			name: "realistic path",
-			fp:   FieldPath{"releases", "2150.8.0", "auto_triage", "status"},
-			want: "releases.2150.8.0.auto_triage.status",
+			fp:   FieldPath{"releases", "2150.8.0", "auto", "packages"},
+			want: "releases.2150.8.0.auto.packages",
 		},
 	}
 

@@ -19,6 +19,7 @@ func TestStrategy_ForMap(t *testing.T) {
 		{strategyPreserve, false},
 		{strategyMapReplace, true},
 		{strategyMapPreserve, true},
+		{strategyStruct, false},
 	}
 
 	for _, tt := range tests {
@@ -42,6 +43,7 @@ func TestParseTag(t *testing.T) {
 		{"preserve", strategyPreserve, true},
 		{"map,replace", strategyMapReplace, true},
 		{"map,preserve", strategyMapPreserve, true},
+		{"struct", strategyStruct, true},
 		{"invalid", 0, false},
 		{"", 0, false},
 	}
@@ -79,4 +81,65 @@ func TestExtractMergeFields(t *testing.T) {
 	got := extractMergeFields(reflect.TypeFor[testItem]())
 
 	assert.Equal(t, want, got)
+}
+
+func TestNewMergeSpec_RegistersStructFields(t *testing.T) {
+	t.Parallel()
+
+	spec := newMergeSpec[testWithStruct]()
+
+	want := []mergeField{
+		{Name: "Auto", JSONName: "auto", Strategy: strategyOverwrite, Index: 0},
+		{Name: "Manual", JSONName: "manual", Strategy: strategyPreserve, Index: 1},
+	}
+	assert.Equal(t, want, spec.valueFieldsFor(reflect.TypeFor[testSplitValue]()))
+}
+
+func TestNewMergeSpec_PanicsOnUntaggedStructField(t *testing.T) {
+	t.Parallel()
+
+	type inner struct {
+		Auto    string `json:"auto"    merge:"overwrite"`
+		Missing string `json:"missing"`
+	}
+	type root struct {
+		ID    string `json:"id"    merge:"key"`
+		Inner inner  `json:"inner" merge:"struct"`
+	}
+
+	assert.PanicsWithValue(t, "inner field Missing missing merge tag", func() { newMergeSpec[root]() })
+}
+
+func TestNewMergeSpec_PanicsOnUnsupportedNestedStrategy(t *testing.T) {
+	t.Parallel()
+
+	type withKey struct {
+		ID string `json:"id" merge:"key"`
+	}
+	type withMap struct {
+		Items map[string]testMapValue `json:"items" merge:"map,preserve"`
+	}
+	type rootKey struct {
+		Inner withKey `json:"inner" merge:"struct"`
+	}
+	type rootMap struct {
+		Inner withMap `json:"inner" merge:"struct"`
+	}
+
+	assert.PanicsWithValue(t,
+		"value type withKey field ID uses unsupported nested strategy key",
+		func() { newMergeSpec[rootKey]() })
+	assert.PanicsWithValue(t,
+		"value type withMap field Items uses unsupported nested strategy map,preserve",
+		func() { newMergeSpec[rootMap]() })
+}
+
+func TestNewMergeSpec_PanicsOnStructTagForNonStruct(t *testing.T) {
+	t.Parallel()
+
+	type root struct {
+		Name string `json:"name" merge:"struct"`
+	}
+
+	assert.PanicsWithValue(t, "root field Name tagged as struct but is string", func() { newMergeSpec[root]() })
 }

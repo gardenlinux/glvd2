@@ -130,20 +130,43 @@
       </table>
     </div>
     {{end}}
+    {{if .InactiveOverrides}}
+    <h4>Inactive manual decisions</h4>
+    <p>These manual decisions are kept, but they do not count toward any result because this release has no automated finding for the package. The package is not an assessment target or not shipped in this release.</p>
+    <ul>{{range .InactiveOverrides}}<li>{{if .URL}}<a href="{{$.Link .URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}} <small class="evidence-identity">{{.Source}}</small>: {{label .Status}}{{if .Justification}} - {{.Justification}}{{end}}</li>{{end}}</ul>
+    {{end}}
   </article>
   {{end}}
   {{else}}<p>No release results are recorded for this CVE. Per-flavor affectedness has not been assessed.</p>{{end}}
 </section>
 <section aria-labelledby="screening-heading">
   <h2 id="screening-heading">Screening</h2>
-  <p>Screening determines whether this CVE is relevant to Garden Linux. It is separate from assessing the affectedness of a particular release or flavor.</p>
+  <p>Screening determines whether this CVE is relevant to Garden Linux and which source packages are assessed. It is separate from assessing the affectedness of a particular release or flavor.</p>
+  {{with .Screening}}
+  {{if .Disagreement}}<p class="review-notice">{{if .ReviewOpen}}<strong>Human review needed.</strong> The automated evidence changed after the manual decision and now disagrees with it.{{else}}The manual decision deliberately differs from automated evidence.{{end}}{{if .RelevanceDisagreement}} The CVE is rejected upstream or marked outside Debian's scope.{{end}}{{if .PackageDisagreement}} Debian assigns different source packages than the manual decision.{{end}}{{if .DismissedDisagreement}} Debian assigns source packages to a CVE the manual decision marks not relevant.{{end}} The manual decision stays in effect.</p>{{end}}
+  <h3 id="screening-automated-heading">Automated screening</h3>
   <dl>
     {{if .AutoStatus}}<dt>Automated relevance</dt><dd>{{label .AutoStatus}}</dd>{{end}}
     {{if .AutoReason}}<dt>Automated reason</dt><dd>{{explain .AutoReason}} <small class="evidence-identity">{{.AutoReason}}</small></dd>{{end}}
-    {{if .ManualTriage}}<dt>Manual relevance</dt><dd>{{label .ManualTriage}} - takes precedence over automated relevance.</dd>{{else}}{{if .ManualJustification}}<dt>Manual justification (no decision recorded)</dt><dd>{{.ManualJustification}}</dd>{{end}}{{end}}
-    {{if .Notes}}<dt>Notes</dt><dd>{{.Notes}}</dd>{{end}}
-    {{if .Matched}}<dt>Matched packages</dt><dd>{{range $i, $m := .Matched}}{{if $i}}, {{end}}{{if .URL}}<a href="{{$.Link .URL}}" title="{{.SourcePackagePURL}}">{{.Name}}</a>{{else}}<span title="{{.SourcePackagePURL}}">{{.Name}}</span>{{end}}{{end}}</dd>{{end}}
+    {{if .AutoMatched}}<dt>Matched packages</dt><dd>{{range $i, $m := .AutoMatched}}{{if $i}}, {{end}}{{if .URL}}<a href="{{$.Link .URL}}" title="{{.SourcePackagePURL}}">{{.Name}}</a>{{else}}<span title="{{.SourcePackagePURL}}">{{.Name}}</span>{{end}}{{end}}</dd>{{end}}
+    {{if .DebianNotForUs}}<dt>Debian verdict</dt><dd>The Debian Security Tracker marks this CVE as outside Debian's scope.</dd>{{end}}
+    {{if .DebianPackages}}<dt>Debian assigned packages</dt><dd>{{range $i, $m := .DebianPackages}}{{if $i}}, {{end}}{{if .URL}}<a href="{{$.Link .URL}}" title="{{.SourcePackagePURL}}">{{.Name}}</a>{{else}}<span title="{{.SourcePackagePURL}}">{{.Name}}</span>{{end}}{{end}} - as assigned by the Debian Security Tracker, whether or not Garden Linux ships them.</dd>{{end}}
   </dl>
+  {{if .ManualStatus}}
+  <h3 id="screening-manual-heading">Manual screening</h3>
+  <dl>
+    <dt>Manual relevance</dt><dd>{{label .ManualStatus}} - takes precedence over automated screening.</dd>
+    {{if .ManualPackages}}<dt>Manually assigned packages</dt><dd>{{range $i, $m := .ManualPackages}}{{if $i}}, {{end}}{{if .URL}}<a href="{{$.Link .URL}}" title="{{.SourcePackagePURL}}">{{.Name}}</a>{{else}}<span title="{{.SourcePackagePURL}}">{{.Name}}</span>{{end}}{{end}} - assessed instead of the matched packages.</dd>{{end}}
+    {{if .ManualJustification}}<dt>Justification</dt><dd>{{.ManualJustification}}</dd>{{end}}
+  </dl>
+  {{end}}
+  <h3 id="screening-effective-heading">Effective screening</h3>
+  <dl>
+    <dt>Effective relevance</dt><dd>{{label .EffectiveStatus}} - from the {{if eq .EffectiveSource "manual"}}manual{{else}}automated{{end}} decision.</dd>
+    <dt>Assessment targets</dt><dd>{{if .EffectiveTargets}}{{range $i, $m := .EffectiveTargets}}{{if $i}}, {{end}}{{if .URL}}<a href="{{$.Link .URL}}" title="{{.SourcePackagePURL}}">{{.Name}}</a>{{else}}<span title="{{.SourcePackagePURL}}">{{.Name}}</span>{{end}}{{end}}{{else}}None{{end}}</dd>
+    {{if .Superseded}}<dt>Superseded matches</dt><dd>{{range $i, $m := .Superseded}}{{if $i}}, {{end}}{{if .URL}}<a href="{{$.Link .URL}}" title="{{.SourcePackagePURL}}">{{.Name}}</a>{{else}}<span title="{{.SourcePackagePURL}}">{{.Name}}</span>{{end}}{{end}} - replaced by the manual decision and not assessed.</dd>{{end}}
+  </dl>
+  {{end}}
 </section>
 {{if .References}}
 <section aria-labelledby="references-heading">

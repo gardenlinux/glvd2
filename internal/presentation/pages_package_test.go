@@ -181,18 +181,13 @@ func TestPackages_ManualOverrideNeedsReview(t *testing.T) {
 				name   string
 				reason assessment.ReleaseStatusReason
 			}{
-				{name: "manual only"},
 				{name: "replaces confirmed finding", reason: assessment.ReleaseReasonVersionVulnerable},
 				{name: "replaces escalated finding", reason: assessment.ReleaseReasonUnknownEscalated},
 			} {
 				t.Run(auto.name, func(t *testing.T) {
 					t.Parallel()
 
-					var packages map[string]assessment.PackageStatus
-
-					if auto.reason != "" {
-						packages = map[string]assessment.PackageStatus{glID("glibc"): autoPkg(auto.reason)}
-					}
+					packages := map[string]assessment.PackageStatus{glID("glibc"): autoPkg(auto.reason)}
 
 					rec := relevantRecord("CVE-2024-1001", map[string]assessment.ReleaseDecision{
 						"2000.1": decision(packages, map[string]assessment.PackageOverride{

@@ -35,7 +35,7 @@ func (ct ChangeType) String() string {
 // FieldChange records a single field-level difference between old and new assessments.
 type FieldChange struct {
 	// Field is the ordered path segments to the changed value
-	// e.g. ["screening", "auto_triage", "status"] or ["releases", "1877.8.0", "auto_triage", "status"].
+	// e.g. ["screening", "auto", "reason"] or ["releases", "1877.8.0", "auto", "packages"].
 	// Call Field.String() for the dot-joined display form.
 	Field    FieldPath
 	OldValue string // empty if field didn't exist before
@@ -72,6 +72,14 @@ func detectExternalOverwriteEdits(cache *mergeSpec, baseline, existing Record) [
 				existingVal.Field(fm.Index),
 			)...)
 
+		case fm.Strategy == strategyStruct:
+			changes = append(changes, diffOverwriteFields(
+				cache.valueFieldsFor(baselineVal.Field(fm.Index).Type()),
+				FieldPath{fm.JSONName},
+				baselineVal.Field(fm.Index),
+				existingVal.Field(fm.Index),
+			)...)
+
 		case fm.Strategy.isForMap():
 			baseMap := baselineVal.Field(fm.Index)
 			existMap := existingVal.Field(fm.Index)
@@ -96,7 +104,7 @@ func detectExternalOverwriteEditsInMap(
 	fields := cache.valueFieldsFor(valueType)
 	zeroVal := reflect.New(valueType).Elem()
 
-	var changes []FieldChange
+	changes := make([]FieldChange, 0, len(sortedKeys))
 
 	for _, key := range sortedKeys {
 		keyVal := reflect.ValueOf(key)
@@ -111,14 +119,24 @@ func detectExternalOverwriteEditsInMap(
 			existEntry = zeroVal
 		}
 
-		for _, fm := range fields {
-			if fm.Strategy != strategyOverwrite {
-				continue
-			}
+		changes = append(changes, diffOverwriteFields(fields, fieldName.Append(key), baseEntry, existEntry)...)
+	}
 
-			prefix := fieldName.Append(key).Append(fm.JSONName)
-			changes = append(changes, diffValue(prefix, baseEntry.Field(fm.Index), existEntry.Field(fm.Index))...)
+	return changes
+}
+
+// diffOverwriteFields compares only the overwrite fields of two nested struct values.
+func diffOverwriteFields(fields []mergeField, prefix FieldPath, baseline, existing reflect.Value) []FieldChange {
+	changes := make([]FieldChange, 0, len(fields))
+
+	for _, fm := range fields {
+		if fm.Strategy != strategyOverwrite {
+			continue
 		}
+
+		changes = append(changes, diffValue(
+			prefix.Append(fm.JSONName), baseline.Field(fm.Index), existing.Field(fm.Index),
+		)...)
 	}
 
 	return changes
@@ -424,7 +442,7 @@ type diffTransparent interface {
 // diffStructField would otherwise skip.
 // Types implementing diffTransparent opt out of leaf treatment even though they
 // implement json.Marshaler or encoding.TextMarshaler, because their meaningful
-// state is in exported fields (see AutoTriage).
+// state is in exported fields (see AutoScreening).
 func isLeafStruct(t reflect.Type) bool {
 	ptr := reflect.PointerTo(t)
 	if t.Implements(diffTransparentType) || ptr.Implements(diffTransparentType) {

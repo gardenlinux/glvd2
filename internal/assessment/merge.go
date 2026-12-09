@@ -64,6 +64,9 @@ func mergeStructs(cache *mergeSpec, existing, incoming any) any {
 			merged.Field(fm.Index).Set(incomingVal.Field(fm.Index))
 		case fm.Strategy == strategyPreserve:
 			merged.Field(fm.Index).Set(existingVal.Field(fm.Index))
+		case fm.Strategy == strategyStruct:
+			fields := cache.valueFieldsFor(existingVal.Field(fm.Index).Type())
+			merged.Field(fm.Index).Set(mergeValue(fields, existingVal.Field(fm.Index), incomingVal.Field(fm.Index)))
 		case fm.Strategy.isForMap():
 			mergedMap := mergeMap(
 				cache, fm.Strategy, existingVal.Field(fm.Index), incomingVal.Field(fm.Index),
@@ -117,29 +120,33 @@ func mergeMap(cache *mergeSpec, s strategy, existing, incoming reflect.Value) re
 				existingVal = existing.MapIndex(key)
 			}
 
-			mergedVal := reflect.New(valueType).Elem()
-
-			for _, fm := range fields {
-				switch fm.Strategy {
-				case strategyOverwrite:
-					mergedVal.Field(fm.Index).Set(incomingVal.Field(fm.Index))
-				case strategyPreserve:
-					if existingVal.IsValid() {
-						mergedVal.Field(fm.Index).Set(existingVal.Field(fm.Index))
-					}
-				default:
-					panic(
-						"mergeMap: unsupported merge strategy used inside a map! only overwrite and preserve are supported.",
-					)
-				}
-			}
-
-			merged.SetMapIndex(key, mergedVal)
+			merged.SetMapIndex(key, mergeValue(fields, existingVal, incomingVal))
 		}
 	}
 
 	if merged.Len() == 0 {
 		return reflect.Zero(existing.Type())
+	}
+
+	return merged
+}
+
+// mergeValue merges one struct value field by field. Overwrite fields come from incoming and
+// preserve fields from existing, which may be invalid when the value is new.
+func mergeValue(fields []mergeField, existing, incoming reflect.Value) reflect.Value {
+	merged := reflect.New(incoming.Type()).Elem()
+
+	for _, fm := range fields {
+		switch fm.Strategy {
+		case strategyOverwrite:
+			merged.Field(fm.Index).Set(incoming.Field(fm.Index))
+		case strategyPreserve:
+			if existing.IsValid() {
+				merged.Field(fm.Index).Set(existing.Field(fm.Index))
+			}
+		default:
+			panic("mergeValue: only overwrite and preserve are supported inside a nested value")
+		}
 	}
 
 	return merged

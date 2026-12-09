@@ -1,6 +1,6 @@
 // Package assessment manages CVE assessment records as JSON files.
 //
-// It provides the core types ([Record], [AutoTriage], [ReleaseDecision], [PackageStatus]),
+// It provides the core types ([Record], [Screening], [ReleaseDecision], [PackageStatus]),
 // file I/O with CVEListV5-compatible bucketing ([Store]), git-based baseline tracking
 // ([Baseline]), strategy-driven merge logic, field-level diffing, and a [Reactor]
 // interface for side effects on changes.
@@ -96,16 +96,21 @@ func loadExternallyModifiedCVEs(ctx context.Context, baseline *Baseline) map[str
 	return extModifiedCVEs
 }
 
-// GlobalStatus returns the effective global triage status an incoming record will have after merge.
-// The stored manual override (preserved across runs) wins over the incoming screening verdict.
-func (s *Service) GlobalStatus(incoming Record) (TriageStatus, error) {
+// WithStoredManualScreening enriches the incoming record with the stored, preserved manual screening decision.
+// Merging keeps that decision anyway, so callers can derive the effective screening before processing.
+// Malformed stored manual input is an error, since only validated input is ever written.
+func (s *Service) WithStoredManualScreening(incoming Record) (Record, error) {
 	existing, err := s.store.Get(incoming.ID)
 	if err != nil && !errors.Is(err, ErrRecordNotFound) {
-		return "", fmt.Errorf("loading existing assessment record: %w", err)
+		return Record{}, fmt.Errorf("loading existing assessment record: %w", err)
 	}
-	incoming.Manual = existing.Manual
 
-	return incoming.GetGlobalStatus(), nil
+	if err = existing.ValidateManual(); err != nil {
+		return Record{}, fmt.Errorf("invalid stored manual input of %s: %w", existing.ID, err)
+	}
+	incoming.Screening.Manual = existing.Screening.Manual
+
+	return incoming, nil
 }
 
 // Process handles a single incoming assessment record through the full pipeline:

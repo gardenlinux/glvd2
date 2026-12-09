@@ -95,8 +95,8 @@ func TestBaseline_LoadAssessmentRecord(t *testing.T) {
 		Upstream: assessment.UpstreamData{
 			Description: "original description",
 		},
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 	}
 

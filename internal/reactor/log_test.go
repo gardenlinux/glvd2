@@ -40,8 +40,8 @@ func TestLog_React_Created(t *testing.T) {
 	old := assessment.Record{ID: "CVE-2025-2000"}
 	rec := &assessment.Record{
 		ID: "CVE-2025-2000",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 	}
 	cs := assessment.ChangeSet{
@@ -50,7 +50,7 @@ func TestLog_React_Created(t *testing.T) {
 		Changes: []assessment.FieldChange{
 			{Field: assessment.FieldPath{"upstream", "description"}, OldValue: "", NewValue: "buffer overflow in foo"},
 			{
-				Field:    assessment.FieldPath{"screening", "auto_triage", "reason"},
+				Field:    assessment.FieldPath{"screening", "auto", "reason"},
 				OldValue: "",
 				NewValue: "affects-debian-package",
 			},
@@ -73,14 +73,14 @@ func TestLog_React_Updated(t *testing.T) {
 	r := reactor.Log{Logger: newTestLogger(&buf)}
 	old := assessment.Record{
 		ID: "CVE-2025-3000",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAwaitingDebian},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAwaitingDebian},
 		},
 	}
 	cur := &assessment.Record{
 		ID: "CVE-2025-3000",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 	}
 	cs := assessment.ChangeSet{
@@ -88,7 +88,7 @@ func TestLog_React_Updated(t *testing.T) {
 		Type:  assessment.Updated,
 		Changes: []assessment.FieldChange{
 			{
-				Field:    assessment.FieldPath{"screening", "auto_triage", "reason"},
+				Field:    assessment.FieldPath{"screening", "auto", "reason"},
 				OldValue: "awaiting-debian",
 				NewValue: "affects-debian-package",
 			},

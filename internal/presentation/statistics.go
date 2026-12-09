@@ -14,13 +14,13 @@ type databaseCounts struct {
 	NotRelevant     int
 	Undecided       int
 	ManualOverrides int
-	AutoReasons     map[assessment.TriageReason]int
+	AutoReasons     map[assessment.ScreeningReason]int
 	LifecycleStates map[assessment.CVEState]int
 }
 
 func newDatabaseCounts() databaseCounts {
 	return databaseCounts{
-		AutoReasons:     make(map[assessment.TriageReason]int),
+		AutoReasons:     make(map[assessment.ScreeningReason]int),
 		LifecycleStates: make(map[assessment.CVEState]int),
 	}
 }
@@ -30,19 +30,19 @@ func (c *databaseCounts) add(rec assessment.Record) {
 	c.Total++
 
 	switch rec.GetGlobalStatus() {
-	case assessment.StatusRelevant:
+	case assessment.RelevanceRelevant:
 		c.Relevant++
-	case assessment.StatusNotRelevant:
+	case assessment.RelevanceNotRelevant:
 		c.NotRelevant++
-	case assessment.StatusUndecided:
+	case assessment.RelevanceUndecided:
 		c.Undecided++
 	}
 
-	if reason := rec.Screening.AutoTriage.Reason; reason != "" {
+	if reason := rec.Screening.Auto.Reason; reason != "" {
 		c.AutoReasons[reason]++
 	}
 
-	if !rec.Manual.ManualTriage.IsEmpty() {
+	if !rec.Screening.Manual.IsEmpty() {
 		c.ManualOverrides++
 	}
 

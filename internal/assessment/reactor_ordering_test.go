@@ -120,8 +120,8 @@ func TestServiceProcess_SelfHealFlipFiresChangeReactor(t *testing.T) {
 	// Day 1: screened not-relevant (Debian NOT-FOR-US).
 	baseline := assessment.Record{
 		ID: "CVE-2025-2000",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonDebianNotForUs},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonDebianNotForUs},
 		},
 	}
 	require.NoError(t, store.Save(baseline))
@@ -134,14 +134,14 @@ func TestServiceProcess_SelfHealFlipFiresChangeReactor(t *testing.T) {
 
 	incoming := assessment.Record{
 		ID: "CVE-2025-2000",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsGardenLinuxPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsGardenLinuxPackage},
 		},
 	}
 	merged, cs, err := s.Process(ctx, incoming)
 	require.NoError(t, err)
 
 	assert.Equal(t, assessment.Updated, cs.Type)
-	assert.Equal(t, assessment.StatusRelevant, merged.GetGlobalStatus())
+	assert.Equal(t, assessment.RelevanceRelevant, merged.GetGlobalStatus())
 	assert.Equal(t, 1, changeCalls, "the flip must fire the change-reactor")
 }

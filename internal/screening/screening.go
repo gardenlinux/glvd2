@@ -24,35 +24,40 @@ type Input struct {
 }
 
 // Screen returns the screening verdict for the given inputs.
-func Screen(in Input) assessment.ScreeningResult {
+// Debian's verdict is recorded as evidence even when a higher-priority path decides.
+func Screen(in Input) assessment.AutoScreening {
+	result := verdict(in)
+	result.Debian = assessment.DebianEvidence{NotForUs: in.DebianNotForUs, Packages: in.DebianAllPURLs}
+
+	return result
+}
+
+func verdict(in Input) assessment.AutoScreening {
 	switch {
 	case in.Rejected:
 		// Checked first: nothing overrides an upstream rejection.
-		return decision(assessment.TriageReasonRejectedUpstream, nil)
+		return decision(assessment.ScreeningReasonRejectedUpstream, nil)
 	case len(in.CuratedMatches) > 0:
 		// GL-specific inclusion override.
-		return decision(assessment.TriageReasonAffectsGardenLinuxPackage, in.CuratedMatches)
+		return decision(assessment.ScreeningReasonAffectsGardenLinuxPackage, in.CuratedMatches)
 	case len(in.VendoredMatches) > 0:
 		// Affects a vendored component, so relevant for the actual package we build.
-		return decision(assessment.TriageReasonAffectsVendoredDependency, in.VendoredMatches)
+		return decision(assessment.ScreeningReasonAffectsVendoredDependency, in.VendoredMatches)
 	case in.DebianAssigned:
 		if len(in.DebianShipped) > 0 {
-			return decision(assessment.TriageReasonAffectsDebianPackage, in.DebianShipped)
+			return decision(assessment.ScreeningReasonAffectsDebianPackage, in.DebianShipped)
 		}
 		// Not shipped in GL, hence not relevant.
-		return decision(assessment.TriageReasonDebianPackageNotShipped, in.DebianAllPURLs)
+		return decision(assessment.ScreeningReasonDebianPackageNotShipped, in.DebianAllPURLs)
 	case in.DebianNotForUs:
-		return decision(assessment.TriageReasonDebianNotForUs, nil)
+		return decision(assessment.ScreeningReasonDebianNotForUs, nil)
 	default:
-		return decision(assessment.TriageReasonAwaitingDebian, nil)
+		return decision(assessment.ScreeningReasonAwaitingDebian, nil)
 	}
 }
 
-// decision builds a ScreeningResult from a reason and its matched PURLs.
+// decision builds an AutoScreening from a reason and its matched PURLs.
 // Relevance status is derived from the reason, never set directly.
-func decision(reason assessment.TriageReason, matched []string) assessment.ScreeningResult {
-	return assessment.ScreeningResult{
-		AutoTriage: assessment.AutoTriage{Reason: reason},
-		Matched:    matched,
-	}
+func decision(reason assessment.ScreeningReason, matched []string) assessment.AutoScreening {
+	return assessment.AutoScreening{Reason: reason, Matched: matched}
 }

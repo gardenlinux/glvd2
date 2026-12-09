@@ -137,7 +137,7 @@ func TestServiceProcess_Overwrites(t *testing.T) {
 	assert.Equal(t, "Updated description.", got.Upstream.Description)
 }
 
-func TestService_GlobalStatus_ManualOverridesScreening(t *testing.T) {
+func TestService_WithStoredManualScreening(t *testing.T) {
 	t.Parallel()
 
 	dir := t.TempDir()
@@ -145,36 +145,75 @@ func TestService_GlobalStatus_ManualOverridesScreening(t *testing.T) {
 	ctx := t.Context()
 
 	// A stored record a human marked not-relevant, overriding a relevant screening verdict.
-	stored := assessment.Record{
-		ID:     "CVE-2025-2000",
-		Manual: assessment.ManualOverride{ManualTriage: assessment.ManualTriage{Status: assessment.StatusNotRelevant}},
-	}
+	manual := assessment.ManualScreening{Status: assessment.RelevanceNotRelevant, Justification: "not shipped"}
+	stored := assessment.Record{ID: "CVE-2025-2000", Screening: assessment.Screening{Manual: manual}}
 	require.NoError(t, store.Save(stored))
 
 	s := newTestService(ctx, t, store, dir, stored)
 
 	relevantByScreening := assessment.Record{
 		ID: "CVE-2025-2000",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 	}
 
 	// The preserved manual not-relevant wins over the incoming relevant screening verdict.
-	status, err := s.GlobalStatus(relevantByScreening)
+	got, err := s.WithStoredManualScreening(relevantByScreening)
 	require.NoError(t, err)
-	assert.Equal(t, assessment.StatusNotRelevant, status)
+	assert.Equal(t, manual, got.Screening.Manual)
+	assert.Equal(t, relevantByScreening.Screening.Auto, got.Screening.Auto)
+	assert.Equal(t, assessment.RelevanceNotRelevant, got.GetGlobalStatus())
 
 	// With no stored record, the screening verdict stands.
 	notStored := assessment.Record{
 		ID: "CVE-2025-9999",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 	}
-	status, err = s.GlobalStatus(notStored)
+	got, err = s.WithStoredManualScreening(notStored)
 	require.NoError(t, err)
-	assert.Equal(t, assessment.StatusRelevant, status)
+	assert.Equal(t, notStored, got)
+	assert.Equal(t, assessment.RelevanceRelevant, got.GetGlobalStatus())
+}
+
+func TestService_WithStoredManualScreening_RejectsRelevantWithoutPackages(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	store := assessment.NewStore(&config.AppConfig{AssessmentsDir: dir})
+	ctx := t.Context()
+
+	stored := assessment.Record{ID: "CVE-2025-2001", Screening: assessment.Screening{
+		Manual: assessment.ManualScreening{Status: assessment.RelevanceRelevant, Justification: "no packages"},
+	}}
+	require.NoError(t, store.Save(stored))
+
+	s := newTestService(ctx, t, store, dir, stored)
+
+	_, err := s.WithStoredManualScreening(assessment.Record{ID: stored.ID})
+	require.ErrorContains(t, err, "must assign at least one source package")
+}
+
+func TestService_WithStoredManualScreening_RejectsNonGardenLinuxPackageKey(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	store := assessment.NewStore(&config.AppConfig{AssessmentsDir: dir})
+	ctx := t.Context()
+
+	stored := assessment.Record{ID: "CVE-2025-2002", Releases: map[string]assessment.ReleaseDecision{
+		"1877.1": {Manual: assessment.ManualReleaseStatus{Packages: map[string]assessment.PackageOverride{
+			"pkg:deb/debian/linux": {Status: assessment.ReleaseStatusFixed, Justification: "old key"},
+		}}},
+	}}
+	require.NoError(t, store.Save(stored))
+
+	s := newTestService(ctx, t, store, dir, stored)
+
+	_, err := s.WithStoredManualScreening(assessment.Record{ID: stored.ID})
+	require.ErrorContains(t, err, "is not the gardenlinux identity")
 }
 
 func TestServiceProcess_NewRecord(t *testing.T) {
@@ -192,8 +231,8 @@ func TestServiceProcess_NewRecord(t *testing.T) {
 		Upstream: assessment.UpstreamData{
 			Description: "New vulnerability.",
 		},
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 		Releases: map[string]assessment.ReleaseDecision{
 			"2150.8.0": {
@@ -225,14 +264,11 @@ func TestServiceProcess_PreservesManual(t *testing.T) {
 		Upstream: assessment.UpstreamData{
 			Description: "Old description.",
 		},
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
-		},
-		Manual: assessment.ManualOverride{
-			ManualTriage: assessment.ManualTriage{
-				Status: assessment.StatusNotRelevant, Justification: "human says no",
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
+			Manual: assessment.ManualScreening{
+				Status: assessment.RelevanceNotRelevant, Justification: "human says no",
 			},
-			Notes: "reviewed in sprint 42",
 		},
 		Meta: assessment.Metadata{
 			IssueNumber: 42,
@@ -256,8 +292,8 @@ func TestServiceProcess_PreservesManual(t *testing.T) {
 		Upstream: assessment.UpstreamData{
 			Description: "Updated description.",
 		},
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsGardenLinuxPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsGardenLinuxPackage},
 		},
 		Releases: map[string]assessment.ReleaseDecision{
 			"2150.8.0": {
@@ -274,11 +310,10 @@ func TestServiceProcess_PreservesManual(t *testing.T) {
 
 	// Overwrite: overwritten.
 	assert.Equal(t, "Updated description.", merged.Upstream.Description)
-	assert.Equal(t, assessment.TriageReasonAffectsGardenLinuxPackage, merged.Screening.AutoTriage.Reason)
+	assert.Equal(t, assessment.ScreeningReasonAffectsGardenLinuxPackage, merged.Screening.Auto.Reason)
 	// Preserve: preserved.
-	assert.Equal(t, assessment.StatusNotRelevant, merged.Manual.ManualTriage.Status)
-	assert.Equal(t, "human says no", merged.Manual.ManualTriage.Justification)
-	assert.Equal(t, "reviewed in sprint 42", merged.Manual.Notes)
+	assert.Equal(t, assessment.RelevanceNotRelevant, merged.Screening.Manual.Status)
+	assert.Equal(t, "human says no", merged.Screening.Manual.Justification)
 	assert.Equal(t, 42, merged.Meta.IssueNumber)
 	// Per-release auto overwrite: overwritten.
 	auto := merged.Releases["2150.8.0"].Auto.Packages["pkg:deb/debian/foo"]
@@ -371,8 +406,8 @@ func TestDiff_BotEditDetected_Integration(t *testing.T) {
 
 	baseline := assessment.Record{
 		ID: "CVE-2025-6002",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 		Releases: map[string]assessment.ReleaseDecision{
 			"2150.8.0": {
@@ -386,12 +421,10 @@ func TestDiff_BotEditDetected_Integration(t *testing.T) {
 	// Simulate bot editing the file on disk directly.
 	botEdited := assessment.Record{
 		ID: "CVE-2025-6002",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
-		},
-		Manual: assessment.ManualOverride{
-			ManualTriage: assessment.ManualTriage{
-				Status: assessment.StatusNotRelevant, Justification: "human decided",
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
+			Manual: assessment.ManualScreening{
+				Status: assessment.RelevanceNotRelevant, Justification: "human decided",
 			},
 		},
 		Releases: map[string]assessment.ReleaseDecision{
@@ -410,8 +443,8 @@ func TestDiff_BotEditDetected_Integration(t *testing.T) {
 	// Program runs with unchanged computed data.
 	incoming := assessment.Record{
 		ID: "CVE-2025-6002",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 		Releases: map[string]assessment.ReleaseDecision{
 			"2150.8.0": {
@@ -434,9 +467,9 @@ func TestDiff_BotEditDetected_Integration(t *testing.T) {
 		changeMap[c.Field.String()] = c
 	}
 
-	assert.Contains(t, changeMap, "manual.manual_triage.status")
-	assert.Empty(t, changeMap["manual.manual_triage.status"].OldValue)
-	assert.Equal(t, "not-relevant", changeMap["manual.manual_triage.status"].NewValue)
+	assert.Contains(t, changeMap, "screening.manual.status")
+	assert.Empty(t, changeMap["screening.manual.status"].OldValue)
+	assert.Equal(t, "not-relevant", changeMap["screening.manual.status"].NewValue)
 
 	manualChange, ok := changeMap["releases.2150.8.0.manual.packages"]
 	require.True(t, ok)
@@ -444,8 +477,8 @@ func TestDiff_BotEditDetected_Integration(t *testing.T) {
 	assert.Contains(t, manualChange.NewValue, "not-affected")
 
 	// Bot edits must be preserved in the final merged result.
-	assert.Equal(t, assessment.StatusNotRelevant, merged.Manual.ManualTriage.Status)
-	assert.Equal(t, "human decided", merged.Manual.ManualTriage.Justification)
+	assert.Equal(t, assessment.RelevanceNotRelevant, merged.Screening.Manual.Status)
+	assert.Equal(t, "human decided", merged.Screening.Manual.Justification)
 	override := merged.Releases["2150.8.0"].Manual.Packages["pkg:deb/debian/foo"]
 	assert.Equal(t, assessment.ReleaseStatusNotAffected, override.Status)
 	assert.Equal(t, "disabled", override.Justification)
@@ -519,11 +552,9 @@ func TestServiceProcess_FirstRunUsesEmptyBaseline(t *testing.T) {
 		Upstream: assessment.UpstreamData{
 			Description: "A vuln.",
 		},
-		Manual: assessment.ManualOverride{
-			ManualTriage: assessment.ManualTriage{
-				Status: assessment.StatusNotRelevant, Justification: "human says no",
-			},
-		},
+		Screening: assessment.Screening{Manual: assessment.ManualScreening{
+			Status: assessment.RelevanceNotRelevant, Justification: "human says no",
+		}},
 	}
 	require.NoError(t, store.Save(existing))
 
@@ -540,7 +571,7 @@ func TestServiceProcess_FirstRunUsesEmptyBaseline(t *testing.T) {
 	require.NoError(t, err)
 
 	// Preserve field is kept in the merged result.
-	assert.Equal(t, assessment.StatusNotRelevant, merged.Manual.ManualTriage.Status)
+	assert.Equal(t, assessment.RelevanceNotRelevant, merged.Screening.Manual.Status)
 
 	// Diffed against the empty baseline, the manual field appears as an addition.
 	assert.True(t, cs.HasChanges())
@@ -548,10 +579,10 @@ func TestServiceProcess_FirstRunUsesEmptyBaseline(t *testing.T) {
 	for _, c := range cs.Changes {
 		changeMap[c.Field.String()] = c
 	}
-	assert.Contains(t, changeMap, "manual.manual_triage.status")
-	assert.Empty(t, changeMap["manual.manual_triage.status"].OldValue,
+	assert.Contains(t, changeMap, "screening.manual.status")
+	assert.Empty(t, changeMap["screening.manual.status"].OldValue,
 		"baseline must be empty on first run, so the on-disk manual value is an addition")
-	assert.Equal(t, "not-relevant", changeMap["manual.manual_triage.status"].NewValue)
+	assert.Equal(t, "not-relevant", changeMap["screening.manual.status"].NewValue)
 }
 
 func TestServiceProcess_Unchanged(t *testing.T) {
@@ -566,8 +597,8 @@ func TestServiceProcess_Unchanged(t *testing.T) {
 		Upstream: assessment.UpstreamData{
 			Description: "Stable vuln.",
 		},
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 		Releases: map[string]assessment.ReleaseDecision{
 			"2150.8.0": {

@@ -61,9 +61,8 @@ func TestServiceReplacesProvenanceOverrideAndPreservesManualAndHistorical(t *tes
 			}
 			stored := assessment.Record{
 				ID: "CVE-2026-1000",
-				Manual: assessment.ManualOverride{
-					ManualTriage: assessment.ManualTriage{Status: assessment.StatusRelevant},
-					Notes:        "Human notes",
+				Screening: assessment.Screening{
+					Manual: assessment.ManualScreening{Status: assessment.RelevanceRelevant},
 				},
 				Releases: map[string]assessment.ReleaseDecision{"1877.26": decision, "2150.0": decision},
 			}
@@ -85,7 +84,7 @@ func TestServiceReplacesProvenanceOverrideAndPreservesManualAndHistorical(t *tes
 
 			assert.True(t, changes.HasChanges())
 			assert.Equal(t, replacement, got.Releases["2150.0"].Auto.Packages[source].ProvenanceOverride)
-			assert.Equal(t, stored.Manual, got.Manual)
+			assert.Equal(t, stored.Screening.Manual, got.Screening.Manual)
 			assert.Equal(t, decision.Manual, got.Releases["2150.0"].Manual)
 			assert.Equal(t, decision, got.Releases["1877.26"])
 

@@ -16,60 +16,58 @@ func TestRecord_GetGlobalStatus(t *testing.T) {
 	tests := []struct {
 		name string
 		rec  assessment.Record
-		want assessment.TriageStatus
+		want assessment.RelevanceStatus
 	}{
 		{
 			name: "auto only - relevant reason",
 			rec: assessment.Record{
-				Screening: assessment.ScreeningResult{
-					AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+				Screening: assessment.Screening{
+					Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 				},
 			},
-			want: assessment.StatusRelevant,
+			want: assessment.RelevanceRelevant,
 		},
 		{
 			name: "manual overrides auto",
 			rec: assessment.Record{
-				Screening: assessment.ScreeningResult{
-					AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
-				},
-				Manual: assessment.ManualOverride{
-					ManualTriage: assessment.ManualTriage{Status: assessment.StatusNotRelevant},
+				Screening: assessment.Screening{
+					Auto:   assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
+					Manual: assessment.ManualScreening{Status: assessment.RelevanceNotRelevant},
 				},
 			},
-			want: assessment.StatusNotRelevant,
+			want: assessment.RelevanceNotRelevant,
 		},
 		{
 			name: "manual only",
 			rec: assessment.Record{
-				Manual: assessment.ManualOverride{
-					ManualTriage: assessment.ManualTriage{Status: assessment.StatusRelevant},
+				Screening: assessment.Screening{
+					Manual: assessment.ManualScreening{Status: assessment.RelevanceRelevant},
 				},
 			},
-			want: assessment.StatusRelevant,
+			want: assessment.RelevanceRelevant,
 		},
 		{
 			name: "neither set returns undecided",
 			rec:  assessment.Record{},
-			want: assessment.StatusUndecided,
+			want: assessment.RelevanceUndecided,
 		},
 		{
 			name: "auto not-relevant reason",
 			rec: assessment.Record{
-				Screening: assessment.ScreeningResult{
-					AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonRejectedUpstream},
+				Screening: assessment.Screening{
+					Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonRejectedUpstream},
 				},
 			},
-			want: assessment.StatusNotRelevant,
+			want: assessment.RelevanceNotRelevant,
 		},
 		{
 			name: "auto awaiting-debian derives undecided",
 			rec: assessment.Record{
-				Screening: assessment.ScreeningResult{
-					AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAwaitingDebian},
+				Screening: assessment.Screening{
+					Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAwaitingDebian},
 				},
 			},
-			want: assessment.StatusUndecided,
+			want: assessment.RelevanceUndecided,
 		},
 	}
 
@@ -353,72 +351,72 @@ func TestReleaseDecision_UnmarshalJSON_DerivedIgnored(t *testing.T) {
 	assert.Equal(t, assessment.ReleaseReasonVersionVulnerable, d.CompositeReason())
 }
 
-func TestAutoTriage_Status(t *testing.T) {
+func TestAutoScreening_Status(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		reason assessment.TriageReason
-		want   assessment.TriageStatus
+		reason assessment.ScreeningReason
+		want   assessment.RelevanceStatus
 	}{
-		{assessment.TriageReasonAffectsDebianPackage, assessment.StatusRelevant},
-		{assessment.TriageReasonAffectsGardenLinuxPackage, assessment.StatusRelevant},
-		{assessment.TriageReasonRejectedUpstream, assessment.StatusNotRelevant},
-		{assessment.TriageReasonDebianNotForUs, assessment.StatusNotRelevant},
-		{assessment.TriageReasonDebianPackageNotShipped, assessment.StatusNotRelevant},
-		{assessment.TriageReasonAwaitingDebian, assessment.StatusUndecided},
-		{"", assessment.StatusUndecided},
+		{assessment.ScreeningReasonAffectsDebianPackage, assessment.RelevanceRelevant},
+		{assessment.ScreeningReasonAffectsGardenLinuxPackage, assessment.RelevanceRelevant},
+		{assessment.ScreeningReasonRejectedUpstream, assessment.RelevanceNotRelevant},
+		{assessment.ScreeningReasonDebianNotForUs, assessment.RelevanceNotRelevant},
+		{assessment.ScreeningReasonDebianPackageNotShipped, assessment.RelevanceNotRelevant},
+		{assessment.ScreeningReasonAwaitingDebian, assessment.RelevanceUndecided},
+		{"", assessment.RelevanceUndecided},
 	}
 
 	for _, tt := range tests {
 		t.Run(string(tt.reason), func(t *testing.T) {
 			t.Parallel()
 
-			a := assessment.AutoTriage{Reason: tt.reason}
+			a := assessment.AutoScreening{Reason: tt.reason}
 			assert.Equal(t, tt.want, a.Status())
 		})
 	}
 }
 
-func TestAutoTriage_IsEmpty(t *testing.T) {
+func TestAutoScreening_IsEmpty(t *testing.T) {
 	t.Parallel()
 
-	assert.True(t, assessment.AutoTriage{}.IsEmpty())
-	assert.False(t, assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage}.IsEmpty())
+	assert.True(t, assessment.AutoScreening{}.IsEmpty())
+	assert.False(t, assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage}.IsEmpty())
 }
 
-func TestAutoTriage_MarshalJSON(t *testing.T) {
+func TestAutoScreening_MarshalJSON(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
 		name          string
-		at            assessment.AutoTriage
+		at            assessment.AutoScreening
 		wantStatus    string // empty means key must be absent
 		wantReason    string
 		wantStatusKey bool
 	}{
 		{
 			name:          "relevant reason emits status",
-			at:            assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+			at:            assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 			wantStatus:    "relevant",
 			wantReason:    "affects-debian-package",
 			wantStatusKey: true,
 		},
 		{
 			name:          "not-relevant reason emits status",
-			at:            assessment.AutoTriage{Reason: assessment.TriageReasonRejectedUpstream},
+			at:            assessment.AutoScreening{Reason: assessment.ScreeningReasonRejectedUpstream},
 			wantStatus:    "not-relevant",
 			wantReason:    "rejected-upstream",
 			wantStatusKey: true,
 		},
 		{
 			name:          "undecided reason omits status key",
-			at:            assessment.AutoTriage{Reason: assessment.TriageReasonAwaitingDebian},
+			at:            assessment.AutoScreening{Reason: assessment.ScreeningReasonAwaitingDebian},
 			wantReason:    "awaiting-debian",
 			wantStatusKey: false,
 		},
 		{
 			name:          "empty reason omits status key",
-			at:            assessment.AutoTriage{},
+			at:            assessment.AutoScreening{},
 			wantStatusKey: false,
 		},
 	}
@@ -446,27 +444,47 @@ func TestAutoTriage_MarshalJSON(t *testing.T) {
 	}
 }
 
-// TestAutoTriage_UnmarshalJSON_StatusIgnored verifies that on read the status key is ignored.
-func TestAutoTriage_UnmarshalJSON_StatusIgnored(t *testing.T) {
+// TestAutoScreening_UnmarshalJSON_StatusIgnored verifies that on read the status key is ignored.
+func TestAutoScreening_UnmarshalJSON_StatusIgnored(t *testing.T) {
 	t.Parallel()
 
 	// JSON with a status that disagrees with what the reason would derive to.
 	raw := `{"status":"not-relevant","reason":"affects-debian-package"}`
 
-	var at assessment.AutoTriage
+	var at assessment.AutoScreening
 	require.NoError(t, json.Unmarshal([]byte(raw), &at))
 
-	assert.Equal(t, assessment.TriageReasonAffectsDebianPackage, at.Reason)
+	assert.Equal(t, assessment.ScreeningReasonAffectsDebianPackage, at.Reason)
 	// Status() is derived from Reason, not from the JSON status field.
-	assert.Equal(t, assessment.StatusRelevant, at.Status())
+	assert.Equal(t, assessment.RelevanceRelevant, at.Status())
 }
 
-func TestManualTriage_IsEmpty(t *testing.T) {
+func TestManualScreening_IsEmpty(t *testing.T) {
 	t.Parallel()
 
-	assert.True(t, assessment.ManualTriage{}.IsEmpty())
-	assert.True(t, assessment.ManualTriage{Justification: "has text but no status"}.IsEmpty())
-	assert.False(t, assessment.ManualTriage{Status: assessment.StatusRelevant}.IsEmpty())
+	assert.True(t, assessment.ManualScreening{}.IsEmpty())
+	assert.True(t, assessment.ManualScreening{Justification: "has text but no status"}.IsEmpty())
+	assert.False(t, assessment.ManualScreening{Status: assessment.RelevanceRelevant}.IsEmpty())
+}
+
+func TestManualScreening_Equal(t *testing.T) {
+	t.Parallel()
+
+	base := assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"bar", "foo"}, Justification: "reason",
+	}
+
+	same := base
+	same.Packages = []string{"bar", "foo"}
+	assert.True(t, base.Equal(same))
+
+	otherPackages := base
+	otherPackages.Packages = []string{"foo"}
+	assert.False(t, base.Equal(otherPackages))
+
+	otherReason := base
+	otherReason.Justification = "other"
+	assert.False(t, base.Equal(otherReason))
 }
 
 func TestPackageOverride_IsEmpty(t *testing.T) {
@@ -485,8 +503,7 @@ func TestRecord_HasMergeTags(t *testing.T) {
 	expectedTags := map[string]string{
 		"ID":        "key",
 		"Upstream":  "overwrite",
-		"Screening": "overwrite",
-		"Manual":    "preserve",
+		"Screening": "struct",
 		"Meta":      "preserve",
 		"Releases":  "map,preserve",
 	}
@@ -499,6 +516,65 @@ func TestRecord_HasMergeTags(t *testing.T) {
 		}
 		got := field.Tag.Get("merge")
 		assert.Equal(t, expectedTag, got, "field %s merge tag", fieldName)
+	}
+}
+
+func TestRecord_MarshalJSON_ScreeningShape(t *testing.T) {
+	t.Parallel()
+
+	rec := assessment.Record{
+		ID: "CVE-2025-1234",
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{
+				Reason:  assessment.ScreeningReasonAffectsDebianPackage,
+				Matched: []string{"pkg:deb/debian/linux"},
+			},
+			Manual: assessment.ManualScreening{
+				Status: assessment.RelevanceRelevant, Packages: []string{"linux"}, Justification: "Confirmed",
+			},
+		},
+	}
+
+	data, err := json.Marshal(rec)
+	require.NoError(t, err)
+
+	assert.JSONEq(t, `{
+		"id": "CVE-2025-1234",
+		"screening": {
+			"auto": {
+				"status": "relevant",
+				"reason": "affects-debian-package",
+				"matched": ["pkg:deb/debian/linux"]
+			},
+			"manual": {"status": "relevant", "packages": ["linux"], "justification": "Confirmed"},
+			"effective": {
+				"status": "relevant",
+				"source": "manual",
+				"targets": ["pkg:deb/gardenlinux/linux"],
+				"route": "direct"
+			}
+		}
+	}`, string(data))
+
+	var got assessment.Record
+	require.NoError(t, json.Unmarshal(data, &got))
+	assert.Equal(t, rec, got)
+}
+
+func TestScreening_HasMergeTags(t *testing.T) {
+	t.Parallel()
+
+	rt := reflect.TypeFor[assessment.Screening]()
+
+	expectedTags := map[string]string{
+		"Auto":   "overwrite",
+		"Manual": "preserve",
+	}
+
+	for fieldName, expectedTag := range expectedTags {
+		field, ok := rt.FieldByName(fieldName)
+		require.True(t, ok, "field %s not found on Screening", fieldName)
+		assert.Equal(t, expectedTag, field.Tag.Get("merge"), "field %s merge tag", fieldName)
 	}
 }
 
@@ -520,5 +596,39 @@ func TestReleaseDecision_HasMergeTags(t *testing.T) {
 		}
 		got := field.Tag.Get("merge")
 		assert.Equal(t, expectedTag, got, "field %s merge tag", fieldName)
+	}
+}
+
+func TestManualReleaseStatus_Validate(t *testing.T) {
+	t.Parallel()
+
+	override := assessment.PackageOverride{Status: assessment.ReleaseStatusFixed, Justification: "reason"}
+	cases := []struct {
+		name    string
+		key     string
+		wantErr string
+	}{
+		{"gardenlinux identity", "pkg:deb/gardenlinux/linux", ""},
+		{"encoded name", assessment.ManualPackageKey("libsigc++-2.0"), ""},
+		{"debian namespace", "pkg:deb/debian/linux", "is not the gardenlinux identity"},
+		{"versioned", "pkg:deb/gardenlinux/linux@1.0", "is not the gardenlinux identity"},
+		{"invalid name", "pkg:deb/gardenlinux/a", "invalid source package name"},
+		{"malformed", "invalid", "invalid package key"},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			m := assessment.ManualReleaseStatus{Packages: map[string]assessment.PackageOverride{tc.key: override}}
+
+			err := m.Validate()
+
+			if tc.wantErr == "" {
+				require.NoError(t, err)
+			} else {
+				require.ErrorContains(t, err, tc.wantErr)
+			}
+		})
 	}
 }

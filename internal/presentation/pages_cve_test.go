@@ -78,8 +78,8 @@ func TestCVE_ExternalSourcesAndRejectedNotice(t *testing.T) {
 			rec := relevantRecord("CVE-2024-1001", nil)
 			rec.Upstream.State = state
 			rec.Upstream.Description = "Upstream description."
-			rec.Manual.ManualTriage = assessment.ManualTriage{
-				Status: assessment.StatusRelevant, Justification: "Keep tracking this issue.",
+			rec.Screening.Manual = assessment.ManualScreening{
+				Status: assessment.RelevanceRelevant, Justification: "Keep tracking this issue.",
 			}
 			res := render(t, inventory(t, nil), nil, rec)
 
@@ -139,7 +139,7 @@ func TestCVE_PackageLinksDoNotPointToUnpublishedPages(t *testing.T) {
 				rec = notRelevantRecord(rec.ID, decisions)
 			}
 
-			rec.Screening.Matched = []string{debID("glibc"), glID("unlisted")}
+			rec.Screening.Auto.Matched = []string{debID("glibc"), glID("unlisted")}
 			res := render(t, inventory(t, nil), []string{"2000.1"}, rec)
 
 			doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
@@ -154,10 +154,12 @@ func TestCVE_PackageLinksDoNotPointToUnpublishedPages(t *testing.T) {
 			assert.NotContains(t, links, "../../packages/historical/index.html")
 			assert.NotContains(t, links, "../../packages/unlisted/index.html")
 
+			// A manual decision without an automated finding is inactive and gets no package page.
+			assert.NotContains(t, links, "../../packages/manual-only/index.html")
+			assert.NoFileExists(t, filepath.Join(res.OutDir, packagePath("manual-only")))
+
 			if relevant {
 				assert.Contains(t, links, "../../packages/glibc/index.html")
-				assert.Contains(t, links, "../../packages/manual-only/index.html")
-				assertFileExists(t, filepath.Join(res.OutDir, packagePath("manual-only")))
 			} else {
 				assert.Empty(t, links)
 			}
@@ -169,9 +171,12 @@ func TestCVE_ManualStatusDoesNotInventVersionEvidence(t *testing.T) {
 	t.Parallel()
 
 	rec := relevantRecord("CVE-2024-1001", map[string]assessment.ReleaseDecision{
-		"2000.1": decision(nil, map[string]assessment.PackageOverride{
-			glID("glibc"): {Status: assessment.ReleaseStatusAffected, Justification: "Confirmed by maintainer."},
-		}),
+		"2000.1": decision(
+			map[string]assessment.PackageStatus{glID("glibc"): autoPkg(assessment.ReleaseReasonUnknownEscalated)},
+			map[string]assessment.PackageOverride{
+				glID("glibc"): {Status: assessment.ReleaseStatusAffected, Justification: "Confirmed by maintainer."},
+			},
+		),
 	})
 
 	res := render(t, inventory(t, nil), []string{"2000.1"}, rec)
@@ -235,28 +240,28 @@ func TestCVE_ScreeningDecisionsRemainSeparateFromAffectedness(t *testing.T) {
 
 	cases := []struct {
 		name       string
-		reason     assessment.TriageReason
-		manual     assessment.ManualTriage
+		reason     assessment.ScreeningReason
+		manual     assessment.ManualScreening
 		autoStatus string
 	}{
 		{
-			name: "Debian package", reason: assessment.TriageReasonAffectsDebianPackage,
+			name: "Debian package", reason: assessment.ScreeningReasonAffectsDebianPackage,
 			autoStatus: "Relevant",
 		},
 		{
-			name: "Garden Linux package", reason: assessment.TriageReasonAffectsGardenLinuxPackage,
+			name: "Garden Linux package", reason: assessment.ScreeningReasonAffectsGardenLinuxPackage,
 			autoStatus: "Relevant",
 		},
 		{
-			name: "vendored dependency", reason: assessment.TriageReasonAffectsVendoredDependency,
+			name: "vendored dependency", reason: assessment.ScreeningReasonAffectsVendoredDependency,
 			autoStatus: "Relevant",
 		},
 		{
-			name: "rejected", reason: assessment.TriageReasonRejectedUpstream,
+			name: "rejected", reason: assessment.ScreeningReasonRejectedUpstream,
 			autoStatus: "Not relevant",
 		},
 		{
-			name: "awaiting Debian", reason: assessment.TriageReasonAwaitingDebian,
+			name: "awaiting Debian", reason: assessment.ScreeningReasonAwaitingDebian,
 			autoStatus: "Undecided",
 		},
 		{
@@ -265,28 +270,23 @@ func TestCVE_ScreeningDecisionsRemainSeparateFromAffectedness(t *testing.T) {
 		},
 		{
 			name:   "manual inclusion",
-			reason: assessment.TriageReasonRejectedUpstream,
-			manual: assessment.ManualTriage{
-				Status:        assessment.StatusRelevant,
+			reason: assessment.ScreeningReasonRejectedUpstream,
+			manual: assessment.ManualScreening{
+				Status:        assessment.RelevanceRelevant,
 				Justification: "Track related issue.",
 			},
 			autoStatus: "Not relevant",
 		},
 		{
-			name: "manual exclusion", reason: assessment.TriageReasonAffectsDebianPackage,
-			manual: assessment.ManualTriage{
-				Status: assessment.StatusNotRelevant, Justification: "The <feature> is disabled.",
+			name: "manual exclusion", reason: assessment.ScreeningReasonAffectsDebianPackage,
+			manual: assessment.ManualScreening{
+				Status: assessment.RelevanceNotRelevant, Justification: "The <feature> is disabled.",
 			},
 			autoStatus: "Relevant",
 		},
 		{
-			name: "manual without justification", reason: assessment.TriageReasonAffectsDebianPackage,
-			manual:     assessment.ManualTriage{Status: assessment.StatusNotRelevant},
-			autoStatus: "Relevant",
-		},
-		{
-			name: "justification without decision", reason: assessment.TriageReasonAffectsDebianPackage,
-			manual:     assessment.ManualTriage{Justification: "Unfinished review."},
+			name: "manual without justification", reason: assessment.ScreeningReasonAffectsDebianPackage,
+			manual:     assessment.ManualScreening{Status: assessment.RelevanceNotRelevant},
 			autoStatus: "Relevant",
 		},
 	}
@@ -299,8 +299,8 @@ func TestCVE_ScreeningDecisionsRemainSeparateFromAffectedness(t *testing.T) {
 					glID("glibc"): autoPkg(assessment.ReleaseReasonVersionFixed),
 				}),
 			})
-			rec.Screening.AutoTriage.Reason = tc.reason
-			rec.Manual.ManualTriage = tc.manual
+			rec.Screening.Auto.Reason = tc.reason
+			rec.Screening.Manual = tc.manual
 			res := render(t, inventory(t, nil), []string{"2000.1"}, rec)
 
 			doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
@@ -331,6 +331,197 @@ func TestCVE_ScreeningDecisionsRemainSeparateFromAffectedness(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestCVE_ShowsManuallyAssignedPackages(t *testing.T) {
+	t.Parallel()
+
+	rec := relevantRecord("CVE-2024-1001", map[string]assessment.ReleaseDecision{
+		"2000.1": autoDecision(map[string]assessment.PackageStatus{
+			glID("glibc"): autoPkg(assessment.ReleaseReasonVersionFixed),
+		}),
+	})
+	rec.Screening.Auto.Reason = assessment.ScreeningReasonAwaitingDebian
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"glibc", "unshipped"}, Justification: "Confirmed.",
+	}
+	res := render(t, inventory(t, nil), []string{"2000.1"}, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+
+	screening := htmlElement(t, doc, "", "aria-labelledby", "screening-heading")
+	assigned := definition(t, screening, "Manually assigned packages")
+	assert.Contains(t, assigned.content(), "unshipped")
+
+	links := assigned.all("a")
+	require.Len(t, links, 1)
+	assert.Equal(t, "glibc", links[0].content())
+	assert.Contains(t, links[0].attrs["href"], "packages/glibc/")
+}
+
+func TestCVE_OmitsAssignedPackagesWithoutManualAssignment(t *testing.T) {
+	t.Parallel()
+
+	rec := relevantRecord("CVE-2024-1001", nil)
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceNotRelevant, Justification: "Not built.",
+	}
+	res := render(t, inventory(t, nil), nil, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+
+	screening := htmlElement(t, doc, "", "aria-labelledby", "screening-heading")
+	for _, term := range screening.all("dt") {
+		assert.NotEqual(t, "Manually assigned packages", strings.TrimSpace(term.content()))
+	}
+}
+
+func TestCVE_ScreeningShowsSupersededAssignmentAndDisagreement(t *testing.T) {
+	t.Parallel()
+
+	// Debian assigns openssl, the maintainer assigns glibc instead.
+	rec := relevantRecord("CVE-2024-1001", map[string]assessment.ReleaseDecision{
+		"2000.1": autoDecision(map[string]assessment.PackageStatus{
+			debID("glibc"): autoPkg(assessment.ReleaseReasonVersionFixed),
+		}),
+	})
+	rec.Screening.Auto.Matched = []string{debID("openssl")}
+	rec.Screening.Auto.Debian = assessment.DebianEvidence{Packages: []string{debID("openssl")}}
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"glibc"}, Justification: "Concerns glibc.",
+	}
+	res := render(t, inventory(t, nil), []string{"2000.1"}, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+	screening := htmlElement(t, doc, "", "aria-labelledby", "screening-heading")
+
+	assert.Contains(t, definition(t, screening, "Matched packages").content(), "openssl")
+	assert.Contains(t, definition(t, screening, "Debian assigned packages").content(), "openssl")
+	assert.Contains(t, definition(t, screening, "Justification").content(), "Concerns glibc.")
+	assert.Contains(t, definition(t, screening, "Effective relevance").content(), "from the manual decision")
+	assert.Contains(t, definition(t, screening, "Assessment targets").content(), "glibc")
+	assert.NotContains(t, definition(t, screening, "Assessment targets").content(), "openssl")
+	assert.Contains(t, definition(t, screening, "Superseded matches").content(), "openssl")
+	assert.Contains(t, screening.content(), "Debian assigns different source packages than the manual decision.")
+	assert.Contains(t, screening.content(), "The manual decision deliberately differs from automated evidence.")
+	assert.NotContains(t, screening.content(), "Human review needed")
+}
+
+func TestCVE_ScreeningShowsOpenReview(t *testing.T) {
+	t.Parallel()
+
+	rec := relevantRecord("CVE-2024-1001", nil)
+	rec.Screening.Auto.Debian = assessment.DebianEvidence{Packages: []string{debID("openssl")}}
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceNotRelevant, Justification: "Not built.",
+	}
+	rec.Meta.ScreeningReview = assessment.ScreeningReviewMark{Escalated: "evidence"}
+	res := render(t, inventory(t, nil), nil, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+	screening := htmlElement(t, doc, "", "aria-labelledby", "screening-heading")
+
+	assert.Contains(t, screening.content(), "Human review needed.")
+	assert.Contains(
+		t,
+		screening.content(),
+		"Debian assigns source packages to a CVE the manual decision marks not relevant.",
+	)
+	assert.NotContains(t, screening.content(), "deliberately differs")
+}
+
+func TestCVE_ScreeningShowsRelevanceDisagreement(t *testing.T) {
+	t.Parallel()
+
+	rec := relevantRecord("CVE-2024-1001", nil)
+	rec.Screening.Auto = assessment.AutoScreening{Reason: assessment.ScreeningReasonRejectedUpstream}
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"glibc"}, Justification: "Concerns glibc.",
+	}
+	res := render(t, inventory(t, nil), nil, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+	screening := htmlElement(t, doc, "", "aria-labelledby", "screening-heading")
+
+	assert.Contains(t, screening.content(), "The CVE is rejected upstream or marked outside Debian's scope.")
+	assert.NotContains(t, screening.content(), "marks not relevant")
+}
+
+func TestCVE_ScreeningWithoutDisagreementHasNoReviewNotice(t *testing.T) {
+	t.Parallel()
+
+	rec := relevantRecord("CVE-2024-1001", nil)
+	rec.Screening.Auto.Reason = assessment.ScreeningReasonAwaitingDebian
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"glibc"}, Justification: "Concerns glibc.",
+	}
+	res := render(t, inventory(t, nil), nil, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+	screening := htmlElement(t, doc, "", "aria-labelledby", "screening-heading")
+
+	assert.NotContains(t, screening.content(), "Human review needed")
+	assert.Contains(t, definition(t, screening, "Assessment targets").content(), "glibc")
+}
+
+func TestCVE_InactiveManualDecisionsAreListedButDoNotCount(t *testing.T) {
+	t.Parallel()
+
+	// The old assignment openssl keeps a manual decision, but only glibc is assessed now.
+	rec := relevantRecord("CVE-2024-1001", map[string]assessment.ReleaseDecision{
+		"2000.1": decision(
+			map[string]assessment.PackageStatus{debID("glibc"): autoPkg(assessment.ReleaseReasonVersionFixed)},
+			map[string]assessment.PackageOverride{
+				debID("openssl"): {Status: assessment.ReleaseStatusAffected, Justification: "Old assignment."},
+			},
+		),
+	})
+	res := render(t, inventory(t, nil), []string{"2000.1"}, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+	details := htmlElement(t, doc, "", "aria-labelledby", "release-2000.1")
+
+	assert.Contains(t, details.content(), "Inactive manual decisions")
+	assert.Contains(t, details.content(), "Old assignment.")
+
+	rows := tableRecords(t, tableWithHeaders(t, details, "Decision source", "Status"))
+	require.Len(t, rows, 1)
+	assert.Equal(t, "Automated", rows[0]["Decision source"])
+
+	affectedness := htmlElement(t, doc, "", "aria-labelledby", "affectedness-heading")
+	summary := tableRecords(t, tableWithHeaders(t, affectedness, "Release", "Status"))
+	require.Len(t, summary, 1)
+	assert.Equal(t, "Fixed", summary[0]["Status"])
+
+	assert.NoFileExists(t, filepath.Join(res.OutDir, packagePath("openssl")))
+}
+
+func TestCVE_HistoricalReleaseKeepsRetainedEvidence(t *testing.T) {
+	t.Parallel()
+
+	// The historical release was assessed for openssl before the manual assignment to glibc.
+	rec := relevantRecord("CVE-2024-1001", map[string]assessment.ReleaseDecision{
+		"100.0": autoDecision(map[string]assessment.PackageStatus{
+			debID("openssl"): autoPkg(assessment.ReleaseReasonVersionVulnerable),
+		}),
+		"2000.1": autoDecision(map[string]assessment.PackageStatus{
+			debID("glibc"): autoPkg(assessment.ReleaseReasonVersionFixed),
+		}),
+	})
+	rec.Screening.Auto.Matched = []string{debID("openssl")}
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"glibc"}, Justification: "Concerns glibc.",
+	}
+	res := render(t, inventory(t, nil), []string{"2000.1"}, rec)
+
+	doc := parseHTML(t, readCVEPage(t, res.OutDir, rec.ID))
+	historical := htmlElement(t, doc, "", "aria-labelledby", "release-100.0")
+
+	assert.Contains(t, historical.content(), "historical, no longer maintained")
+	rows := tableRecords(t, tableWithHeaders(t, historical, "Decision source", "Status"))
+	require.Len(t, rows, 1)
+	assert.Equal(t, "Affected", rows[0]["Status"])
+	assert.NotContains(t, historical.content(), "Inactive manual decisions")
 }
 
 func TestCVE_NotAffectedEvidenceUsesAuthority(t *testing.T) {

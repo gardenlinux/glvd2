@@ -79,8 +79,8 @@ func inventory(tb testing.TB, spec map[string]map[string][]string) flavorinvento
 func relevantRecord(id string, releases map[string]assessment.ReleaseDecision) assessment.Record {
 	return assessment.Record{
 		ID: id,
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 		Releases: releases,
 	}
@@ -90,8 +90,8 @@ func relevantRecord(id string, releases map[string]assessment.ReleaseDecision) a
 func notRelevantRecord(id string, releases map[string]assessment.ReleaseDecision) assessment.Record {
 	return assessment.Record{
 		ID: id,
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonRejectedUpstream},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonRejectedUpstream},
 		},
 		Releases: releases,
 	}
@@ -101,8 +101,8 @@ func notRelevantRecord(id string, releases map[string]assessment.ReleaseDecision
 func undecidedRecord(id string) assessment.Record {
 	return assessment.Record{
 		ID: id,
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAwaitingDebian},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAwaitingDebian},
 		},
 	}
 }

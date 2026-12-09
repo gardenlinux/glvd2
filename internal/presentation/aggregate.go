@@ -61,7 +61,7 @@ func (a *aggregator) add(rec assessment.Record) error {
 	a.counts.add(rec)
 
 	status := rec.GetGlobalStatus()
-	if status == assessment.StatusUndecided {
+	if status == assessment.RelevanceUndecided {
 		a.undecided = append(a.undecided, cveEntry{
 			ID:          rec.ID,
 			FirstSeenAt: rec.Meta.FirstSeenAt,
@@ -69,7 +69,7 @@ func (a *aggregator) add(rec assessment.Record) error {
 		})
 	}
 
-	if status != assessment.StatusRelevant {
+	if status != assessment.RelevanceRelevant {
 		return nil
 	}
 
@@ -99,19 +99,15 @@ func (a *aggregator) add(rec assessment.Record) error {
 	return nil
 }
 
-// addPackages records one evidence row per package in the decision. A manual override replaces
-// the automated finding for the same source package, so the superseded automated row is dropped.
+// addPackages records one evidence row per assessed package in the decision. An active manual override
+// replaces the automated finding for the same source package, so the superseded automated row is dropped.
+// Inactive overrides have no automated finding and never reach package listings.
 func (a *aggregator) addPackages(cveID, version string, rd assessment.ReleaseDecision) {
 	effectiveReasons := rd.EffectiveReasons()
-	overridden := make(map[string]struct{}, len(rd.Manual.Packages))
-	for srcPkgPURL, ov := range rd.Manual.Packages {
-		if !ov.IsEmpty() {
-			overridden[srcPkgPURL] = struct{}{}
-		}
-	}
+	active := rd.ActiveOverrides()
 
 	for _, srcPkgPURL := range slices.Sorted(maps.Keys(rd.Auto.Packages)) {
-		if _, ok := overridden[srcPkgPURL]; ok {
+		if _, ok := active[srcPkgPURL]; ok {
 			continue
 		}
 
@@ -133,11 +129,8 @@ func (a *aggregator) addPackages(cveID, version string, rd assessment.ReleaseDec
 		})
 	}
 
-	for _, srcPkgPURL := range slices.Sorted(maps.Keys(rd.Manual.Packages)) {
-		ov := rd.Manual.Packages[srcPkgPURL]
-		if ov.IsEmpty() {
-			continue
-		}
+	for _, srcPkgPURL := range slices.Sorted(maps.Keys(active)) {
+		ov := active[srcPkgPURL]
 		a.addPackageCVE(srcPkgPURL, PackageCVE{
 			ID:            cveID,
 			Release:       version,

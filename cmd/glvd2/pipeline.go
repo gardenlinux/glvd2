@@ -297,9 +297,14 @@ func buildAssessmentService(
 		Logger:     slog.Default(),
 	}
 
+	disagreement := reactor.ScreeningDisagreement{
+		Escalator: reactor.LogEscalator{Logger: slog.Default()},
+	}
+
 	assessmentService, err := assessment.NewService(ctx, assessmentStore, baseline, []assessment.Reactor{
 		reactor.Log{Logger: slog.Default()},
 		deadline,
+		disagreement,
 	})
 	if err != nil {
 		return nil, nil, fmt.Errorf("setting up CVE data service: %w", err)
@@ -420,13 +425,15 @@ func processCVEs(
 			if err != nil {
 				return summary, fmt.Errorf("screening %s: %w", incoming.ID, err)
 			}
-			incoming.Screening = screened
+			incoming.Screening.Auto = screened
 
-			status, statusErr := assessmentService.GlobalStatus(incoming)
-			if statusErr != nil {
-				return summary, fmt.Errorf("resolving global status for %s: %w", incoming.ID, statusErr)
+			withManual, manualErr := assessmentService.WithStoredManualScreening(incoming)
+			if manualErr != nil {
+				return summary, fmt.Errorf("loading manual decisions for %s: %w", incoming.ID, manualErr)
 			}
-			if status == assessment.StatusRelevant {
+			incoming = withManual
+
+			if incoming.GetGlobalStatus() == assessment.RelevanceRelevant {
 				releases, assessErr := assessor.Assess(ctx, incoming, cve)
 				if assessErr != nil {
 					return summary, fmt.Errorf("assessing release status for %s: %w", incoming.ID, assessErr)
