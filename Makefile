@@ -1,4 +1,5 @@
 BINARY:=bin/glvd2
+TRIAGEBOT_BINARY:=bin/glvd2-triagebot
 
 default: build
 
@@ -9,6 +10,10 @@ setup:
 .PHONY: build
 build:
 	@go build -o $(BINARY) ./cmd/glvd2/
+
+.PHONY: build-triagebot
+build-triagebot:
+	@go build -o $(TRIAGEBOT_BINARY) ./cmd/triagebot/
 
 .PHONY: fmt
 fmt: format
@@ -65,7 +70,7 @@ clean_test:
 
 .PHONY: clean
 clean: clean_test
-	$(RM) $(BINARY)
+	$(RM) $(BINARY) $(TRIAGEBOT_BINARY)
 
 sbom:
 	syft dir:. -c config/syft.yaml -o cyclonedx-json=bin/sbom.cyclonedx.json
