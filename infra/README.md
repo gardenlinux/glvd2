@@ -6,6 +6,9 @@ Infrastructure changes are manual. The Actions role cannot manage infrastructure
 - `site/` manages hosting and the GitHub deployment environment.
 - `bootstrap/` optionally creates the shared state bucket, separate from site content.
 
+For manual GitHub App and Actions configuration, see the [triage bot setup guide](triage-bot/README.md).
+The triage bot setup does not use OpenTofu or the shared state bucket.
+
 ## Setup
 
 Use the OpenTofu version pinned in `mise.toml`, authorized AWS operator credentials, and
