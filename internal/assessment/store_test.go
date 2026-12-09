@@ -24,8 +24,8 @@ func TestStore_RoundTrip(t *testing.T) {
 		Upstream: assessment.UpstreamData{
 			Description: "A test vulnerability in foo package.",
 		},
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 		},
 		Releases: map[string]assessment.ReleaseDecision{
 			"2150.8.0": {

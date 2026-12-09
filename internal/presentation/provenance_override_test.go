@@ -16,13 +16,12 @@ func TestProvenanceOverrideEvidencePages(t *testing.T) {
 	const release = "2150.0"
 	const reason = `Use <branch> & "upstream" evidence, not <script>alert(1)</script>.`
 	for _, tc := range []struct {
-		name       string
-		reason     assessment.ReleaseStatusReason
-		authority  string
-		automatic  string
-		manual     bool
-		manualOnly bool
-		override   bool
+		name      string
+		reason    assessment.ReleaseStatusReason
+		authority string
+		automatic string
+		manual    bool
+		override  bool
 	}{
 		{
 			name: "upstream", reason: assessment.ReleaseReasonVersionFixed,
@@ -42,7 +41,6 @@ func TestProvenanceOverrideEvidencePages(t *testing.T) {
 		},
 		{name: "legacy", reason: assessment.ReleaseReasonVersionVulnerable, authority: "debian"},
 		{name: "manual replaces automated", reason: assessment.ReleaseReasonUnknownEscalated, manual: true, override: true},
-		{name: "manual only", manual: true, manualOnly: true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
@@ -64,10 +62,6 @@ func TestProvenanceOverrideEvidencePages(t *testing.T) {
 				rd.Manual.Packages = map[string]assessment.PackageOverride{
 					glID("linux"): {Status: assessment.ReleaseStatusNotAffected, Justification: "Human decision"},
 				}
-			}
-
-			if tc.manualOnly {
-				rd.Auto.Packages = nil
 			}
 
 			rec := relevantRecord("CVE-2026-1000", map[string]assessment.ReleaseDecision{release: rd})

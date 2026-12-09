@@ -2,15 +2,19 @@ package assessment
 
 import (
 	"encoding/json"
+	"fmt"
+	"maps"
+	"slices"
 	"time"
+
+	"github.com/gardenlinux/glvd2/internal/purl"
 )
 
 // Record represents our knowledge and decisions about a CVE.
 type Record struct {
 	ID        string                     `json:"id"                 merge:"key"`
 	Upstream  UpstreamData               `json:"upstream,omitzero"  merge:"overwrite"`
-	Screening ScreeningResult            `json:"screening,omitzero" merge:"overwrite"`
-	Manual    ManualOverride             `json:"manual,omitzero"    merge:"preserve"`
+	Screening Screening                  `json:"screening,omitzero" merge:"struct"`
 	Meta      Metadata                   `json:"meta,omitzero"      merge:"preserve"`
 	Releases  map[string]ReleaseDecision `json:"releases,omitempty" merge:"map,preserve"`
 }
@@ -40,120 +44,26 @@ type CVSSScore struct {
 	Vector string  `json:"vector,omitempty"`
 }
 
-// ScreeningResult is what the program computes during matching and triage.
-type ScreeningResult struct {
-	AutoTriage AutoTriage `json:"auto_triage,omitzero"`
-	Matched    []string   `json:"matched,omitempty"`
-}
-
-// ManualOverride is human-provided data - never touched by the program.
-type ManualOverride struct {
-	ManualTriage ManualTriage `json:"manual_triage,omitzero"`
-	Notes        string       `json:"notes,omitempty"`
-}
-
 // Metadata is set once as a side effect and preserved across runs.
 type Metadata struct {
-	IssueNumber int       `json:"issue_number,omitempty"`
-	FirstSeenAt time.Time `json:"first_seen_at,omitzero"`
+	IssueNumber     int                 `json:"issue_number,omitempty"`
+	FirstSeenAt     time.Time           `json:"first_seen_at,omitzero"`
+	ScreeningReview ScreeningReviewMark `json:"screening_review,omitzero"`
 }
 
-// TriageStatus represents the global triage decision for a CVE's relevance to Garden Linux.
-type TriageStatus string
-
-const (
-	// StatusUndecided means no decision has been made yet.
-	StatusUndecided TriageStatus = ""
-	// StatusRelevant means the CVE affects Garden Linux and needs attention.
-	StatusRelevant TriageStatus = "relevant"
-	// StatusNotRelevant means the CVE does not affect Garden Linux.
-	StatusNotRelevant TriageStatus = "not-relevant"
-)
-
-// TriageReason is the encoded decision the auto-triage made with the current data.
-// The actual status (undecided, relevant, or not-relevant) is derived from this reason.
-type TriageReason string
-
-const (
-	// TriageReasonAffectsDebianPackage means the CVE affects a Debian package. Status: relevant.
-	TriageReasonAffectsDebianPackage TriageReason = "affects-debian-package"
-	// TriageReasonAffectsGardenLinuxPackage means the CVE affects a Garden Linux package. Status: relevant.
-	TriageReasonAffectsGardenLinuxPackage TriageReason = "affects-gardenlinux-package"
-	// TriageReasonAffectsVendoredDependency means the CVE affects a non-deb component vendored
-	// into a Garden Linux package. Status: relevant.
-	TriageReasonAffectsVendoredDependency TriageReason = "affects-vendored-dependency"
-	// TriageReasonRejectedUpstream means the CVE was rejected upstream. Status: not-relevant.
-	TriageReasonRejectedUpstream TriageReason = "rejected-upstream"
-	// TriageReasonDebianNotForUs means the Debian Security Tracker marks the package as not-for-us. Status:
-	// not-relevant.
-	TriageReasonDebianNotForUs TriageReason = "debian-not-for-us"
-	// TriageReasonDebianPackageNotShipped means the Debian package is not shipped by Garden Linux. Status:
-	// not-relevant.
-	TriageReasonDebianPackageNotShipped TriageReason = "debian-package-not-shipped"
-	// TriageReasonAwaitingDebian means the CVE is pending a Debian triage decision. Status: undecided.
-	TriageReasonAwaitingDebian TriageReason = "awaiting-debian"
-)
-
-// AutoTriage is the program-owned triage result. It holds only a TriageReason; the
-// TriageStatus is derived and emitted in JSON for human readability, but is never
-// stored as a field - TriageReason is the single source of truth.
-type AutoTriage struct {
-	Reason TriageReason `json:"reason,omitempty"`
+// ScreeningReviewMark tracks which screening evidence a manual decision was made against,
+// so only evidence changing under an existing decision is escalated for human review.
+type ScreeningReviewMark struct {
+	// Manual fingerprints the manual decision last acknowledged.
+	Manual string `json:"manual,omitempty"`
+	// Acknowledged fingerprints the evidence that decision was made against. Empty means no evidence.
+	Acknowledged string `json:"acknowledged,omitempty"`
+	// Escalated fingerprints the evidence of the open escalation. Empty means none is open.
+	Escalated string `json:"escalated,omitempty"`
 }
 
-// diffTransparent opts AutoTriage out of opaque-leaf diffing so the diff walker
-// recurses into its exported Reason field instead of comparing the marshaled JSON blob.
-func (AutoTriage) diffTransparent() {}
-
-// Status returns the derived TriageStatus for the AutoTriage's Reason.
-func (a AutoTriage) Status() TriageStatus {
-	switch a.Reason {
-	case TriageReasonAffectsDebianPackage,
-		TriageReasonAffectsGardenLinuxPackage,
-		TriageReasonAffectsVendoredDependency:
-		return StatusRelevant
-	case TriageReasonRejectedUpstream, TriageReasonDebianNotForUs, TriageReasonDebianPackageNotShipped:
-		return StatusNotRelevant
-	case TriageReasonAwaitingDebian, "":
-		return StatusUndecided
-	}
-
-	return StatusUndecided
-}
-
-// IsEmpty returns true if the AutoTriage has no reason set.
-func (a AutoTriage) IsEmpty() bool {
-	return a.Reason == ""
-}
-
-// autoTriageJSON is the enriched struct emitted by AutoTriage.MarshalJSON.
-type autoTriageJSON struct {
-	Status string       `json:"status,omitempty"`
-	Reason TriageReason `json:"reason,omitempty"`
-}
-
-// MarshalJSON emits both reason for the decision and the derived, output-only status.
-// UnmarshalJSON is not overridden so the output-only status is ignored on read.
-func (a AutoTriage) MarshalJSON() ([]byte, error) {
-	v := autoTriageJSON{
-		Reason: a.Reason,
-	}
-	if s := a.Status(); s != StatusUndecided {
-		v.Status = string(s)
-	}
-	return json.Marshal(v)
-}
-
-// ManualTriage is the human-owned triage result.
-type ManualTriage struct {
-	Status        TriageStatus `json:"status,omitempty"`
-	Justification string       `json:"justification,omitempty"`
-}
-
-// IsEmpty returns true if the ManualTriage has no status set.
-func (m ManualTriage) IsEmpty() bool {
-	return m.Status == StatusUndecided
-}
+// ReviewOpen reports whether a screening disagreement is escalated and awaits human review.
+func (m ScreeningReviewMark) ReviewOpen() bool { return m.Escalated != "" }
 
 // ReleaseStatus is the per-release affectedness of a CVE.
 type ReleaseStatus string
@@ -263,7 +173,7 @@ func (s PackageStatus) MarshalJSON() ([]byte, error) {
 	}{alias: alias(s), Status: s.Reason.Status()})
 }
 
-// PackageOverride is a human's per-package release override. The reasoning goes in the justification.
+// PackageOverride is the current human-owned per-package release override.
 type PackageOverride struct {
 	Status        ReleaseStatus `json:"status,omitempty"`
 	Justification string        `json:"justification,omitempty"`
@@ -322,20 +232,119 @@ func compositeRank(r ReleaseStatusReason) int {
 	return rankUnranked
 }
 
-// EffectiveReasons returns each package's reason, taking the manual override when set and the auto reason otherwise.
-// The result is a fresh map that does not alias the decision's own maps.
+// EffectiveReasons returns each assessed package's reason, taking an active manual override when set
+// and the auto reason otherwise. The result is a fresh map that does not alias the decision's own maps.
 func (d ReleaseDecision) EffectiveReasons() map[string]ReleaseStatusReason {
 	out := make(map[string]ReleaseStatusReason, len(d.Auto.Packages))
+
 	for key, ps := range d.Auto.Packages {
 		out[key] = ps.Reason
 	}
-	for key, override := range d.Manual.Packages {
-		if !override.IsEmpty() {
-			out[key] = reasonForOverride(override.Status)
-		}
+
+	for key, override := range d.ActiveOverrides() {
+		out[key] = reasonForOverride(override.Status)
 	}
 
 	return out
+}
+
+// ManualPackageKey returns the key a manual affectedness decision for a source package is stored under.
+// It applies to the auto entry of that package in either deb namespace.
+func ManualPackageKey(name string) string {
+	return purl.GardenLinuxIdentity(name)
+}
+
+// ValidateManual reports whether the human-owned fields are well formed. Only validated input is ever written,
+// so a failure indicates a bug.
+func (r Record) ValidateManual() error {
+	if err := r.Screening.Manual.Validate(); err != nil {
+		return fmt.Errorf("manual screening: %w", err)
+	}
+
+	for _, release := range slices.Sorted(maps.Keys(r.Releases)) {
+		if err := r.Releases[release].Manual.Validate(); err != nil {
+			return fmt.Errorf("manual affectedness for release %s: %w", release, err)
+		}
+	}
+
+	return nil
+}
+
+// Validate reports whether every package key is the ManualPackageKey of a valid source package name.
+func (m ManualReleaseStatus) Validate() error {
+	for _, key := range slices.Sorted(maps.Keys(m.Packages)) {
+		name, err := purl.NameOf(key)
+		if err != nil {
+			return fmt.Errorf("invalid package key %q: %w", key, err)
+		}
+
+		if err = ValidateSourcePackageName(name); err != nil {
+			return err
+		}
+
+		if key != ManualPackageKey(name) {
+			return fmt.Errorf("package key %q is not the gardenlinux identity %q", key, ManualPackageKey(name))
+		}
+	}
+
+	return nil
+}
+
+// ActiveOverrides returns the non-empty manual overrides of packages with an auto entry, keyed by that auto entry.
+// Auto entries exist only for shipped assessment targets, so a manual override can never introduce shipment
+// or revive a package that is no longer assessed.
+func (d ReleaseDecision) ActiveOverrides() map[string]PackageOverride {
+	active, _ := d.partitionOverrides()
+
+	return active
+}
+
+// InactiveOverrides returns the non-empty manual overrides that apply to no auto entry, keyed as
+// stored. They are preserved human input but do not contribute to any result.
+func (d ReleaseDecision) InactiveOverrides() map[string]PackageOverride {
+	_, inactive := d.partitionOverrides()
+
+	return inactive
+}
+
+// partitionOverrides matches each manual key to an auto key in either deb namespace.
+func (d ReleaseDecision) partitionOverrides() (map[string]PackageOverride, map[string]PackageOverride) {
+	active := make(map[string]PackageOverride)
+	inactive := make(map[string]PackageOverride)
+
+	for key, override := range d.Manual.Packages {
+		if override.IsEmpty() {
+			continue
+		}
+
+		if autoKey, ok := d.autoKeyFor(key); ok {
+			active[autoKey] = override
+		} else {
+			inactive[key] = override
+		}
+	}
+
+	return active, inactive
+}
+
+func (d ReleaseDecision) autoKeyFor(manualKey string) (string, bool) {
+	if _, ok := d.Auto.Packages[manualKey]; ok {
+		return manualKey, true
+	}
+
+	// Validation rejects malformed keys before they are stored, so one only matches nothing here.
+	variants, err := purl.NamespaceVariants(manualKey)
+	if err != nil {
+		return "", false
+	}
+
+	for _, variant := range variants {
+		if _, ok := d.Auto.Packages[variant]; ok {
+			return variant, true
+		}
+	}
+
+	return "", false
 }
 
 // reasonForOverride maps a human-asserted status to a representative reason for ranking.
@@ -406,13 +415,9 @@ func (d ReleaseDecision) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// GetGlobalStatus returns the effective triage status (manual overrides auto).
-func (r Record) GetGlobalStatus() TriageStatus {
-	if r.Manual.ManualTriage.Status != StatusUndecided {
-		return r.Manual.ManualTriage.Status
-	}
-
-	return r.Screening.AutoTriage.Status()
+// GetGlobalStatus returns the effective relevance status (manual overrides auto).
+func (r Record) GetGlobalStatus() RelevanceStatus {
+	return r.Screening.Status()
 }
 
 // GetReleaseStatus returns the effective composite status for a release (manual over auto,

@@ -27,8 +27,8 @@ func (f fakeSuggester) Suggest(_ string) []pkgsuggest.Candidate { return f.candi
 func undecidedRecord(id string, firstSeen time.Time) *assessment.Record {
 	return &assessment.Record{
 		ID: id,
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAwaitingDebian},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAwaitingDebian},
 		},
 		Meta: assessment.Metadata{FirstSeenAt: firstSeen},
 	}
@@ -90,8 +90,8 @@ func TestDebianVerdictDeadline_EscalationDecision(t *testing.T) {
 			name: "already decided",
 			rec: &assessment.Record{
 				ID: "CVE-2026-3",
-				Screening: assessment.ScreeningResult{
-					AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
+				Screening: assessment.Screening{
+					Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage},
 				},
 				Meta: assessment.Metadata{FirstSeenAt: past},
 			},
@@ -101,11 +101,9 @@ func TestDebianVerdictDeadline_EscalationDecision(t *testing.T) {
 			name: "manual override set",
 			rec: &assessment.Record{
 				ID: "CVE-2026-4",
-				Screening: assessment.ScreeningResult{
-					AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAwaitingDebian},
-				},
-				Manual: assessment.ManualOverride{
-					ManualTriage: assessment.ManualTriage{Status: assessment.StatusNotRelevant},
+				Screening: assessment.Screening{
+					Auto:   assessment.AutoScreening{Reason: assessment.ScreeningReasonAwaitingDebian},
+					Manual: assessment.ManualScreening{Status: assessment.RelevanceNotRelevant},
 				},
 				Meta: assessment.Metadata{FirstSeenAt: past},
 			},
@@ -180,8 +178,8 @@ func TestDebianVerdictDeadline_React_MissingFirstSeenAtTimestamp_WarnsButDoesNot
 	// Awaiting a Debian verdict but with no FirstSeenAt timestamp, it cannot be calculated.
 	rec := &assessment.Record{
 		ID: "CVE-2026-5",
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAwaitingDebian},
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAwaitingDebian},
 		},
 	}
 

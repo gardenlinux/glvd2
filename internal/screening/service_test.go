@@ -120,49 +120,49 @@ func TestService_Screen(t *testing.T) {
 		vendored    bool
 		inventory   []string
 		debian      *debsectracker.TriageEntry
-		wantReason  assessment.TriageReason
+		wantReason  assessment.ScreeningReason
 		wantMatched []string
 	}{
 		{
 			name:       "rejected state maps to rejected-upstream",
 			state:      assessment.CVEStateRejected,
-			wantReason: assessment.TriageReasonRejectedUpstream,
+			wantReason: assessment.ScreeningReasonRejectedUpstream,
 		},
 		{
 			name:        "curated PURL resolves to its GL target",
 			ids:         idsWithPURL("pkg:golang/example.com/curated"),
-			wantReason:  assessment.TriageReasonAffectsGardenLinuxPackage,
+			wantReason:  assessment.ScreeningReasonAffectsGardenLinuxPackage,
 			wantMatched: []string{"pkg:deb/gardenlinux/curated-target"},
 		},
 		{
 			name:        "vendored PURL resolves to its parent",
 			ids:         idsWithPURL("pkg:golang/example.com/vendored"),
 			vendored:    true,
-			wantReason:  assessment.TriageReasonAffectsVendoredDependency,
+			wantReason:  assessment.ScreeningReasonAffectsVendoredDependency,
 			wantMatched: []string{"pkg:deb/gardenlinux/vendored-parent"},
 		},
 		{
 			name:       "DST NOT-FOR-US maps to debian-not-for-us",
 			debian:     debianEntry(debtriage.StatusNotForUs),
-			wantReason: assessment.TriageReasonDebianNotForUs,
+			wantReason: assessment.ScreeningReasonDebianNotForUs,
 		},
 		{
 			name:        "shipped Debian package canonicalizes and matches inventory",
 			inventory:   []string{"bar"},
 			debian:      debianEntry(debtriage.StatusProcessed, "bar"),
-			wantReason:  assessment.TriageReasonAffectsDebianPackage,
+			wantReason:  assessment.ScreeningReasonAffectsDebianPackage,
 			wantMatched: []string{"pkg:deb/debian/bar"},
 		},
 		{
 			name:        "unshipped Debian package records its resolved PURL",
 			inventory:   []string{"bar"},
 			debian:      debianEntry(debtriage.StatusProcessed, "foo"),
-			wantReason:  assessment.TriageReasonDebianPackageNotShipped,
+			wantReason:  assessment.ScreeningReasonDebianPackageNotShipped,
 			wantMatched: []string{"pkg:deb/debian/foo"},
 		},
 		{
 			name:       "missing DST verdict is not an error",
-			wantReason: assessment.TriageReasonAwaitingDebian,
+			wantReason: assessment.ScreeningReasonAwaitingDebian,
 		},
 	}
 
@@ -188,7 +188,7 @@ func TestService_Screen(t *testing.T) {
 			got, err := s.Screen(t.Context(), newRecord(tt.state))
 			require.NoError(t, err)
 
-			assert.Equal(t, tt.wantReason, got.AutoTriage.Reason)
+			assert.Equal(t, tt.wantReason, got.Reason)
 			assert.Equal(t, tt.wantMatched, got.Matched)
 		})
 	}

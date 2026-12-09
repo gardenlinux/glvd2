@@ -2,7 +2,6 @@ package presentation
 
 import (
 	"fmt"
-	"maps"
 	"slices"
 
 	"github.com/gardenlinux/glvd2/internal/assessment"
@@ -16,9 +15,8 @@ func projectCVEToRelease(rec assessment.Record, release string) ScopedCVE {
 		return ScopedCVE{ID: rec.ID, Status: ScopeStatusNotAssessed}
 	}
 
-	// A manual decision can mark this release affected even if its SBOM does not contain
-	// the package. Unlike automatic assessment, this roll-up does not check shipment for
-	// manual entries. Flavor projections exclude entries absent from the flavor inventory.
+	// Manual decisions only count for packages with an automated finding, which exists only
+	// for shipped assessment targets, so the roll-up never asserts shipment the SBOM lacks.
 	return ScopedCVE{
 		ID:             rec.ID,
 		SourcePackages: contributingSourcePackages(rd),
@@ -99,27 +97,21 @@ func scopeDecisionToFlavor(
 	}, nil
 }
 
-// contributingSourcePackages returns the sorted union of the decision's contributing auto
-// source-package keys and its non-empty manual override keys.
-// Auto packages the release does not ship did not contribute to the result.
+// contributingSourcePackages returns the sorted auto source-package keys that contributed to the
+// result. Auto packages the release does not ship did not contribute, unless an active manual
+// override replaced their reason.
 func contributingSourcePackages(rd assessment.ReleaseDecision) []string {
-	keys := make(map[string]struct{}, len(rd.Auto.Packages)+len(rd.Manual.Packages))
-	for key, ps := range rd.Auto.Packages {
-		if ps.Reason == assessment.ReleaseReasonPackageNotShipped {
-			continue
-		}
-		keys[key] = struct{}{}
-	}
-	for key, override := range rd.Manual.Packages {
-		if !override.IsEmpty() {
-			keys[key] = struct{}{}
+	var keys []string
+	for key, reason := range rd.EffectiveReasons() {
+		if reason != assessment.ReleaseReasonPackageNotShipped {
+			keys = append(keys, key)
 		}
 	}
 	if len(keys) == 0 {
 		return nil
 	}
 
-	return slices.Sorted(maps.Keys(keys))
+	return slices.Sorted(slices.Values(keys))
 }
 
 // anyNeedsReview reports whether any effective per-package reason warrants escalation.

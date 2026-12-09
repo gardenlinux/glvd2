@@ -101,12 +101,14 @@ func TestReleaseAndFlavorPages_ScopedDecisions(t *testing.T) {
 			flavor:  &scopeResult{"Not affected", "No", []string{glID("openssl")}},
 		},
 		{
-			name:    "manual source absent from inventory",
+			// Without an automated finding the release does not ship the package, so the
+			// manual decision is inactive and cannot assert shipment.
+			name:    "manual decision without automated finding",
 			members: []string{"glibc"},
 			manual: map[string]assessment.PackageOverride{
 				glID("legacy-tool"): override(assessment.ReleaseStatusAffected),
 			},
-			release: scopeResult{"Affected", "No", []string{glID("legacy-tool")}},
+			release: scopeResult{"Not affected", "No", nil},
 		},
 		{
 			name:    "namespace tolerant membership",

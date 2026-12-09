@@ -70,48 +70,36 @@ func TestDetectExternalOverwriteEdits(t *testing.T) {
 		{
 			name: "overwrite field edited externally - detected",
 			baseline: Record{
-				ID: "CVE-2025-9001",
-				Screening: ScreeningResult{
-					AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-				},
+				ID:        "CVE-2025-9001",
+				Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 			},
 			existing: Record{
-				ID: "CVE-2025-9001",
-				Screening: ScreeningResult{
-					AutoTriage: AutoTriage{Reason: TriageReasonRejectedUpstream},
-				},
+				ID:        "CVE-2025-9001",
+				Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonRejectedUpstream}},
 			},
-			wantFields: []string{"screening.auto_triage.reason"},
+			wantFields: []string{"screening.auto.reason"},
 		},
 		{
 			name: "preserve field edited externally - ignored",
 			baseline: Record{
-				ID: "CVE-2025-9002",
-				Manual: ManualOverride{
-					ManualTriage: ManualTriage{Status: StatusRelevant},
-				},
+				ID:        "CVE-2025-9002",
+				Screening: Screening{Manual: ManualScreening{Status: RelevanceRelevant}},
 			},
 			existing: Record{
-				ID: "CVE-2025-9002",
-				Manual: ManualOverride{
-					ManualTriage: ManualTriage{Status: StatusNotRelevant},
-				},
+				ID:        "CVE-2025-9002",
+				Screening: Screening{Manual: ManualScreening{Status: RelevanceNotRelevant}},
 			},
 			wantEmpty: true,
 		},
 		{
 			name: "legitimate program change (baseline == existing) - no false positive",
 			baseline: Record{
-				ID: "CVE-2025-9003",
-				Screening: ScreeningResult{
-					AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-				},
+				ID:        "CVE-2025-9003",
+				Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 			},
 			existing: Record{
-				ID: "CVE-2025-9003",
-				Screening: ScreeningResult{
-					AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage}, // same as baseline
-				},
+				ID:        "CVE-2025-9003",
+				Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 			},
 			wantEmpty: true,
 		},
@@ -203,9 +191,8 @@ func TestDiffRecords_Created(t *testing.T) {
 		Upstream: UpstreamData{
 			Description: "New vuln.",
 		},
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-			Matched:    []string{"pkg:deb/debian/foo"},
+		Screening: Screening{
+			Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage, Matched: []string{"pkg:deb/debian/foo"}},
 		},
 	}
 
@@ -221,8 +208,8 @@ func TestDiffRecords_Created(t *testing.T) {
 		fieldNames = append(fieldNames, c.Field.String())
 	}
 	assert.Contains(t, fieldNames, "upstream.description")
-	assert.Contains(t, fieldNames, "screening.auto_triage.reason")
-	assert.Contains(t, fieldNames, "screening.matched")
+	assert.Contains(t, fieldNames, "screening.auto.reason")
+	assert.Contains(t, fieldNames, "screening.auto.matched")
 }
 
 func TestDiffRecords_Updated_Description(t *testing.T) {
@@ -235,9 +222,7 @@ func TestDiffRecords_Updated_Description(t *testing.T) {
 		Upstream: UpstreamData{
 			Description: "Old desc.",
 		},
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-		},
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 	}
 
 	merged := Record{
@@ -245,9 +230,7 @@ func TestDiffRecords_Updated_Description(t *testing.T) {
 		Upstream: UpstreamData{
 			Description: "New desc.",
 		},
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-		},
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 	}
 
 	cs := diffRecords(schema, baseline, merged)
@@ -259,23 +242,19 @@ func TestDiffRecords_Updated_Description(t *testing.T) {
 	assert.Equal(t, "New desc.", cs.Changes[0].NewValue)
 }
 
-func TestDiffRecords_Updated_AutoTriageReason(t *testing.T) {
+func TestDiffRecords_Updated_AutoScreeningReason(t *testing.T) {
 	t.Parallel()
 
 	schema := newMergeSpec[Record]()
 
 	baseline := Record{
-		ID: "CVE-2025-3001",
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-		},
+		ID:        "CVE-2025-3001",
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 	}
 
 	merged := Record{
-		ID: "CVE-2025-3001",
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAwaitingDebian},
-		},
+		ID:        "CVE-2025-3001",
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAwaitingDebian}},
 	}
 
 	cs := diffRecords(schema, baseline, merged)
@@ -287,10 +266,10 @@ func TestDiffRecords_Updated_AutoTriageReason(t *testing.T) {
 		changeMap[c.Field.String()] = c
 	}
 
-	// AutoTriage is diffed field by field (diffTransparent) - reason is the source of truth.
-	assert.Contains(t, changeMap, "screening.auto_triage.reason")
-	assert.Equal(t, "affects-debian-package", changeMap["screening.auto_triage.reason"].OldValue)
-	assert.Equal(t, "awaiting-debian", changeMap["screening.auto_triage.reason"].NewValue)
+	// AutoScreening is diffed field by field (diffTransparent) - reason is the source of truth.
+	assert.Contains(t, changeMap, "screening.auto.reason")
+	assert.Equal(t, "affects-debian-package", changeMap["screening.auto.reason"].OldValue)
+	assert.Equal(t, "awaiting-debian", changeMap["screening.auto.reason"].NewValue)
 }
 
 func TestDiffRecords_Updated_Matched(t *testing.T) {
@@ -299,24 +278,20 @@ func TestDiffRecords_Updated_Matched(t *testing.T) {
 	schema := newMergeSpec[Record]()
 
 	baseline := Record{
-		ID: "CVE-2025-3501",
-		Screening: ScreeningResult{
-			Matched: []string{"pkg:deb/debian/foo"},
-		},
+		ID:        "CVE-2025-3501",
+		Screening: Screening{Auto: AutoScreening{Matched: []string{"pkg:deb/debian/foo"}}},
 	}
 
 	merged := Record{
-		ID: "CVE-2025-3501",
-		Screening: ScreeningResult{
-			Matched: []string{"pkg:deb/debian/foo", "pkg:deb/debian/bar"},
-		},
+		ID:        "CVE-2025-3501",
+		Screening: Screening{Auto: AutoScreening{Matched: []string{"pkg:deb/debian/foo", "pkg:deb/debian/bar"}}},
 	}
 
 	cs := diffRecords(schema, baseline, merged)
 
 	assert.Equal(t, Updated, cs.Type)
 	require.Len(t, cs.Changes, 1)
-	assert.Equal(t, FieldPath{"screening", "matched"}, cs.Changes[0].Field)
+	assert.Equal(t, FieldPath{"screening", "auto", "matched"}, cs.Changes[0].Field)
 }
 
 func TestDiffRecords_Updated_ReleaseAutoStatus(t *testing.T) {
@@ -372,9 +347,7 @@ func TestDiffRecords_Unchanged(t *testing.T) {
 		Upstream: UpstreamData{
 			Description: "Stable.",
 		},
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonRejectedUpstream},
-		},
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonRejectedUpstream}},
 	}
 
 	cs := diffRecords(schema, rec, rec)
@@ -391,10 +364,8 @@ func TestDiffRecords_BotEditDetected(t *testing.T) {
 
 	// Baseline is what the program wrote last time.
 	baseline := Record{
-		ID: "CVE-2025-6001",
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-		},
+		ID:        "CVE-2025-6001",
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 		Releases: map[string]ReleaseDecision{
 			"2150.8.0": {
 				Auto: AutoReleaseStatus{Packages: map[string]PackageStatus{
@@ -407,12 +378,10 @@ func TestDiffRecords_BotEditDetected(t *testing.T) {
 	// Merged result includes bot's manual edits (preserved from disk) + unchanged auto fields.
 	merged := Record{
 		ID: "CVE-2025-6001",
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-		},
-		Manual: ManualOverride{
-			ManualTriage: ManualTriage{
-				Status: StatusNotRelevant, Justification: "human decided",
+		Screening: Screening{
+			Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage},
+			Manual: ManualScreening{
+				Status: RelevanceNotRelevant, Justification: "human decided",
 			},
 		},
 		Releases: map[string]ReleaseDecision{
@@ -437,9 +406,9 @@ func TestDiffRecords_BotEditDetected(t *testing.T) {
 		changeMap[c.Field.String()] = c
 	}
 
-	assert.Contains(t, changeMap, "manual.manual_triage.status")
-	assert.Empty(t, changeMap["manual.manual_triage.status"].OldValue)
-	assert.Equal(t, "not-relevant", changeMap["manual.manual_triage.status"].NewValue)
+	assert.Contains(t, changeMap, "screening.manual.status")
+	assert.Empty(t, changeMap["screening.manual.status"].OldValue)
+	assert.Equal(t, "not-relevant", changeMap["screening.manual.status"].NewValue)
 
 	// The per-pkg manual override map diffs as a whole.
 	manualChange, ok := changeMap["releases.2150.8.0.manual.packages"]
@@ -454,10 +423,8 @@ func TestDiffRecords_NewReleaseAdded(t *testing.T) {
 	schema := newMergeSpec[Record]()
 
 	baseline := Record{
-		ID: "CVE-2025-7001",
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-		},
+		ID:        "CVE-2025-7001",
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 		Releases: map[string]ReleaseDecision{
 			"2150.8.0": {Auto: AutoReleaseStatus{Packages: map[string]PackageStatus{
 				"pkg:deb/debian/foo": {Reason: ReleaseReasonVersionVulnerable},
@@ -466,10 +433,8 @@ func TestDiffRecords_NewReleaseAdded(t *testing.T) {
 	}
 
 	merged := Record{
-		ID: "CVE-2025-7001",
-		Screening: ScreeningResult{
-			AutoTriage: AutoTriage{Reason: TriageReasonAffectsDebianPackage},
-		},
+		ID:        "CVE-2025-7001",
+		Screening: Screening{Auto: AutoScreening{Reason: ScreeningReasonAffectsDebianPackage}},
 		Releases: map[string]ReleaseDecision{
 			"2150.8.0": {Auto: AutoReleaseStatus{Packages: map[string]PackageStatus{
 				"pkg:deb/debian/foo": {Reason: ReleaseReasonVersionVulnerable},

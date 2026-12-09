@@ -22,15 +22,33 @@ type cvePageData struct {
 	CWEs                 []string
 	References           []string
 	RelevanceExplanation string
-	AutoStatus           string
-	AutoReason           string
-	ManualTriage         string
-	ManualJustification  string
-	Notes                string
-	Matched              []packageLink
+	Screening            cveScreening
 	Releases             []cveReleaseRow
 	AffectednessSummary  cveAffectednessSummary
 	ExternalSources      []externalLink
+}
+
+// cveScreening shows the automated, manual, and effective screening decisions separately.
+type cveScreening struct {
+	AutoStatus          string
+	AutoReason          string
+	AutoMatched         []packageLink
+	DebianNotForUs      bool
+	DebianPackages      []packageLink
+	ManualStatus        string
+	ManualJustification string
+	ManualPackages      []packageLink
+	EffectiveStatus     string
+	EffectiveSource     string
+	EffectiveTargets    []packageLink
+	Superseded          []packageLink
+	// Disagreement means the manual decision contradicts the automated evidence.
+	Disagreement          bool
+	RelevanceDisagreement bool
+	PackageDisagreement   bool
+	DismissedDisagreement bool
+	// ReviewOpen means evidence changed under the manual decision and awaits human review.
+	ReviewOpen bool
 }
 
 type cveReleaseRow struct {
@@ -44,6 +62,8 @@ type cveReleaseRow struct {
 	FlavorsAvailable bool
 	Flavors          []cveFlavorRow
 	Packages         []packageRow
+	// InactiveOverrides are preserved manual decisions that do not contribute to the result.
+	InactiveOverrides []packageRow
 }
 
 type cveFlavorRow struct {
@@ -87,7 +107,7 @@ func (rr *renderRun) writeCVEPage(rec assessment.Record) error {
 		return err
 	}
 
-	matched, err := packageLinks(rec.Screening.Matched, packageURLs)
+	screening, err := buildCVEScreening(rec.Screening, rec.Meta.ScreeningReview, packageURLs)
 	if err != nil {
 		return err
 	}
@@ -108,12 +128,7 @@ func (rr *renderRun) writeCVEPage(rec assessment.Record) error {
 		CWEs:                 rec.Upstream.CWEs,
 		References:           rec.Upstream.References,
 		RelevanceExplanation: relevanceExplanation(rec),
-		AutoStatus:           relevanceText(rec.Screening.AutoTriage.Status()),
-		AutoReason:           string(rec.Screening.AutoTriage.Reason),
-		ManualTriage:         string(rec.Manual.ManualTriage.Status),
-		ManualJustification:  rec.Manual.ManualTriage.Justification,
-		Notes:                rec.Manual.Notes,
-		Matched:              matched,
+		Screening:            screening,
 		Releases:             releases,
 		AffectednessSummary:  buildCVEAffectednessSummary(releases),
 		ExternalSources:      cveExternalSources(rec.ID),
@@ -134,6 +149,60 @@ func (rr *renderRun) writeCVEPage(rec assessment.Record) error {
 	}
 
 	return rr.writePage(cveURL, "cve", &data)
+}
+
+func buildCVEScreening(
+	sc assessment.Screening,
+	review assessment.ScreeningReviewMark,
+	urls map[string]string,
+) (cveScreening, error) {
+	effective, err := sc.Effective()
+	if err != nil {
+		return cveScreening{}, err
+	}
+
+	disagreements, err := sc.Disagreements()
+	if err != nil {
+		return cveScreening{}, err
+	}
+
+	// A status disagreement reads differently depending on which way the manual decision went.
+	statusDisagreement := slices.Contains(disagreements, assessment.DisagreementStatus)
+
+	out := cveScreening{
+		AutoStatus:            relevanceText(sc.Auto.Status()),
+		AutoReason:            string(sc.Auto.Reason),
+		DebianNotForUs:        sc.Auto.Debian.NotForUs,
+		ManualStatus:          string(sc.Manual.Status),
+		ManualJustification:   sc.Manual.Justification,
+		EffectiveStatus:       relevanceText(effective.Status),
+		EffectiveSource:       string(effective.Source),
+		Disagreement:          len(disagreements) > 0,
+		RelevanceDisagreement: statusDisagreement && sc.Manual.Status == assessment.RelevanceRelevant,
+		PackageDisagreement:   slices.Contains(disagreements, assessment.DisagreementPackages),
+		DismissedDisagreement: statusDisagreement && sc.Manual.Status == assessment.RelevanceNotRelevant,
+		ReviewOpen:            len(disagreements) > 0 && review.ReviewOpen(),
+	}
+
+	if out.AutoMatched, err = packageLinks(sc.Auto.Matched, urls); err != nil {
+		return cveScreening{}, err
+	}
+	if out.DebianPackages, err = packageLinks(sc.Auto.Debian.Packages, urls); err != nil {
+		return cveScreening{}, err
+	}
+	if out.EffectiveTargets, err = packageLinks(effective.Targets, urls); err != nil {
+		return cveScreening{}, err
+	}
+	if out.Superseded, err = packageLinks(effective.Superseded, urls); err != nil {
+		return cveScreening{}, err
+	}
+
+	// Manual targets are exactly the assigned packages.
+	if effective.Source == assessment.ScreeningSourceManual {
+		out.ManualPackages = out.EffectiveTargets
+	}
+
+	return out, nil
 }
 
 func (rr *renderRun) buildCVEReleaseRows(
@@ -166,18 +235,15 @@ func (rr *renderRun) buildCVEReleaseRows(
 			NeedsReview:  sc.NeedsReview,
 			Sources:      sources,
 			Packages:     buildPackageRows(rd),
+
+			InactiveOverrides: buildInactiveOverrideRows(rd),
 		}
 
-		for i := range row.Packages {
-			pkg := &row.Packages[i]
-
-			name, _, nameErr := packageNameNamespace(pkg.Source)
-			if nameErr != nil {
-				return nil, nameErr
-			}
-
-			pkg.Name = name
-			pkg.URL = packageURLs[name]
+		if err := nameRows(row.Packages, packageURLs); err != nil {
+			return nil, err
+		}
+		if err := nameRows(row.InactiveOverrides, packageURLs); err != nil {
+			return nil, err
 		}
 
 		if maintained {
@@ -217,19 +283,28 @@ func (rr *renderRun) buildCVEReleaseRows(
 	return rows, nil
 }
 
+func nameRows(rows []packageRow, urls map[string]string) error {
+	for i := range rows {
+		name, _, err := packageNameNamespace(rows[i].Source)
+		if err != nil {
+			return err
+		}
+
+		rows[i].Name = name
+		rows[i].URL = urls[name]
+	}
+
+	return nil
+}
+
 func buildPackageRows(rd assessment.ReleaseDecision) []packageRow {
 	var rows []packageRow
 
-	overridden := make(map[string]struct{}, len(rd.Manual.Packages))
-	for key, ov := range rd.Manual.Packages {
-		if !ov.IsEmpty() {
-			overridden[key] = struct{}{}
-		}
-	}
+	active := rd.ActiveOverrides()
 
 	for _, key := range slices.Sorted(maps.Keys(rd.Auto.Packages)) {
 		// A manual decision replaces the automated finding for the same package.
-		if _, ok := overridden[key]; ok {
+		if _, ok := active[key]; ok {
 			continue
 		}
 
@@ -250,12 +325,17 @@ func buildPackageRows(rd assessment.ReleaseDecision) []packageRow {
 		})
 	}
 
-	for _, key := range slices.Sorted(maps.Keys(rd.Manual.Packages)) {
-		ov := rd.Manual.Packages[key]
-		if ov.IsEmpty() {
-			continue
-		}
+	return append(rows, overrideRows(active)...)
+}
 
+func buildInactiveOverrideRows(rd assessment.ReleaseDecision) []packageRow {
+	return overrideRows(rd.InactiveOverrides())
+}
+
+func overrideRows(overrides map[string]assessment.PackageOverride) []packageRow {
+	rows := make([]packageRow, 0, len(overrides))
+	for _, key := range slices.Sorted(maps.Keys(overrides)) {
+		ov := overrides[key]
 		rows = append(rows, packageRow{
 			Source:        key,
 			IsManual:      true,

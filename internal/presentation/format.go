@@ -21,8 +21,8 @@ func formatDate(t time.Time) string {
 	return t.Format(dateFormat)
 }
 
-func relevanceText(status assessment.TriageStatus) string {
-	if status == assessment.StatusUndecided {
+func relevanceText(status assessment.RelevanceStatus) string {
+	if status == assessment.RelevanceUndecided {
 		return "undecided"
 	}
 

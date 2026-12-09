@@ -49,7 +49,7 @@ func NewService(
 }
 
 // Screen returns the screening verdict for the record.
-func (s *Service) Screen(ctx context.Context, rec assessment.Record) (assessment.ScreeningResult, error) {
+func (s *Service) Screen(ctx context.Context, rec assessment.Record) (assessment.AutoScreening, error) {
 	in := Input{Rejected: rec.Upstream.State == assessment.CVEStateRejected}
 
 	if ids := s.ids[rec.ID]; ids != nil {
@@ -58,7 +58,7 @@ func (s *Service) Screen(ctx context.Context, rec assessment.Record) (assessment
 	}
 
 	if err := s.applyDebianVerdict(ctx, rec.ID, &in); err != nil {
-		return assessment.ScreeningResult{}, err
+		return assessment.AutoScreening{}, err
 	}
 
 	return Screen(in), nil

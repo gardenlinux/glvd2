@@ -14,8 +14,8 @@ func TestScreen_Rules(t *testing.T) {
 	tests := []struct {
 		name        string
 		in          screening.Input
-		wantReason  assessment.TriageReason
-		wantStatus  assessment.TriageStatus
+		wantReason  assessment.ScreeningReason
+		wantStatus  assessment.RelevanceStatus
 		wantMatched []string
 	}{
 		{
@@ -28,8 +28,8 @@ func TestScreen_Rules(t *testing.T) {
 				DebianShipped:   []string{"pkg:deb/debian/baz"},
 				DebianNotForUs:  true,
 			},
-			wantReason: assessment.TriageReasonRejectedUpstream,
-			wantStatus: assessment.StatusNotRelevant,
+			wantReason: assessment.ScreeningReasonRejectedUpstream,
+			wantStatus: assessment.RelevanceNotRelevant,
 		},
 		{
 			name: "curated GL map beats NFU, gate and vendored",
@@ -40,8 +40,8 @@ func TestScreen_Rules(t *testing.T) {
 				DebianShipped:   []string{"pkg:deb/debian/bar"},
 				DebianNotForUs:  true,
 			},
-			wantReason:  assessment.TriageReasonAffectsGardenLinuxPackage,
-			wantStatus:  assessment.StatusRelevant,
+			wantReason:  assessment.ScreeningReasonAffectsGardenLinuxPackage,
+			wantStatus:  assessment.RelevanceRelevant,
 			wantMatched: []string{"pkg:deb/gardenlinux/foo"},
 		},
 		{
@@ -52,8 +52,8 @@ func TestScreen_Rules(t *testing.T) {
 				DebianShipped:   nil, // gate would mark not-shipped, but vendored wins first
 				DebianAllPURLs:  []string{"pkg:deb/debian/baz"},
 			},
-			wantReason:  assessment.TriageReasonAffectsVendoredDependency,
-			wantStatus:  assessment.StatusRelevant,
+			wantReason:  assessment.ScreeningReasonAffectsVendoredDependency,
+			wantStatus:  assessment.RelevanceRelevant,
 			wantMatched: []string{"pkg:deb/gardenlinux/bar"},
 		},
 		{
@@ -63,8 +63,8 @@ func TestScreen_Rules(t *testing.T) {
 				DebianShipped:  []string{"pkg:deb/debian/baz"},
 				DebianAllPURLs: []string{"pkg:deb/debian/baz"},
 			},
-			wantReason:  assessment.TriageReasonAffectsDebianPackage,
-			wantStatus:  assessment.StatusRelevant,
+			wantReason:  assessment.ScreeningReasonAffectsDebianPackage,
+			wantStatus:  assessment.RelevanceRelevant,
 			wantMatched: []string{"pkg:deb/debian/baz"},
 		},
 		{
@@ -74,8 +74,8 @@ func TestScreen_Rules(t *testing.T) {
 				DebianShipped:  nil,
 				DebianAllPURLs: []string{"pkg:deb/debian/baz"},
 			},
-			wantReason:  assessment.TriageReasonDebianPackageNotShipped,
-			wantStatus:  assessment.StatusNotRelevant,
+			wantReason:  assessment.ScreeningReasonDebianPackageNotShipped,
+			wantStatus:  assessment.RelevanceNotRelevant,
 			wantMatched: []string{"pkg:deb/debian/baz"},
 		},
 		{
@@ -85,8 +85,8 @@ func TestScreen_Rules(t *testing.T) {
 				DebianShipped:  nil,
 				DebianAllPURLs: nil,
 			},
-			wantReason: assessment.TriageReasonDebianPackageNotShipped,
-			wantStatus: assessment.StatusNotRelevant,
+			wantReason: assessment.ScreeningReasonDebianPackageNotShipped,
+			wantStatus: assessment.RelevanceNotRelevant,
 		},
 		{
 			name: "Debian assigned beats NOT-FOR-US",
@@ -96,8 +96,8 @@ func TestScreen_Rules(t *testing.T) {
 				DebianAllPURLs: []string{"pkg:deb/debian/baz"},
 				DebianNotForUs: true,
 			},
-			wantReason:  assessment.TriageReasonAffectsDebianPackage,
-			wantStatus:  assessment.StatusRelevant,
+			wantReason:  assessment.ScreeningReasonAffectsDebianPackage,
+			wantStatus:  assessment.RelevanceRelevant,
 			wantMatched: []string{"pkg:deb/debian/baz"},
 		},
 		{
@@ -105,14 +105,14 @@ func TestScreen_Rules(t *testing.T) {
 			in: screening.Input{
 				DebianNotForUs: true,
 			},
-			wantReason: assessment.TriageReasonDebianNotForUs,
-			wantStatus: assessment.StatusNotRelevant,
+			wantReason: assessment.ScreeningReasonDebianNotForUs,
+			wantStatus: assessment.RelevanceNotRelevant,
 		},
 		{
 			name:       "nothing resolves yet",
 			in:         screening.Input{},
-			wantReason: assessment.TriageReasonAwaitingDebian,
-			wantStatus: assessment.StatusUndecided,
+			wantReason: assessment.ScreeningReasonAwaitingDebian,
+			wantStatus: assessment.RelevanceUndecided,
 		},
 	}
 
@@ -122,9 +122,59 @@ func TestScreen_Rules(t *testing.T) {
 
 			got := screening.Screen(tt.in)
 
-			assert.Equal(t, tt.wantReason, got.AutoTriage.Reason)
-			assert.Equal(t, tt.wantStatus, got.AutoTriage.Status())
+			assert.Equal(t, tt.wantReason, got.Reason)
+			assert.Equal(t, tt.wantStatus, got.Status())
 			assert.Equal(t, tt.wantMatched, got.Matched)
+		})
+	}
+}
+
+func TestScreen_RecordsDebianEvidenceWhenMasked(t *testing.T) {
+	t.Parallel()
+
+	debian := []string{"pkg:deb/debian/bar", "pkg:deb/debian/baz"}
+
+	tests := []struct {
+		name string
+		in   screening.Input
+		want assessment.DebianEvidence
+	}{
+		{
+			name: "curated match masks Debian assignment",
+			in: screening.Input{
+				CuratedMatches: []string{"pkg:deb/gardenlinux/foo"},
+				DebianAssigned: true,
+				DebianAllPURLs: debian,
+				DebianShipped:  debian[:1],
+			},
+			want: assessment.DebianEvidence{Packages: debian},
+		},
+		{
+			name: "vendored match masks Debian not-for-us",
+			in: screening.Input{
+				VendoredMatches: []string{"pkg:deb/gardenlinux/foo"},
+				DebianNotForUs:  true,
+			},
+			want: assessment.DebianEvidence{NotForUs: true},
+		},
+		{
+			name: "rejection masks Debian assignment",
+			in:   screening.Input{Rejected: true, DebianAssigned: true, DebianAllPURLs: debian},
+			want: assessment.DebianEvidence{Packages: debian},
+		},
+		{
+			name: "unshipped Debian packages are kept in full",
+			in:   screening.Input{DebianAssigned: true, DebianAllPURLs: debian},
+			want: assessment.DebianEvidence{Packages: debian},
+		},
+		{name: "awaiting Debian has no evidence", in: screening.Input{}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			assert.Equal(t, tt.want, screening.Screen(tt.in).Debian)
 		})
 	}
 }

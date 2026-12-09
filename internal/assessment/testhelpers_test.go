@@ -36,3 +36,13 @@ type testInner struct {
 	Value string `json:"value"`
 	Count int    `json:"count"`
 }
+
+type testWithStruct struct {
+	ID    string         `json:"id"    merge:"key"`
+	Split testSplitValue `json:"split" merge:"struct"`
+}
+
+type testSplitValue struct {
+	Auto   string `json:"auto"   merge:"overwrite"`
+	Manual string `json:"manual" merge:"preserve"`
+}

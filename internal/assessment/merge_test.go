@@ -75,6 +75,17 @@ func TestMerge_NestedStruct(t *testing.T) {
 	assert.Equal(t, 99, merged.Keep.Count)
 }
 
+func TestMerge_StructSplitsOwnership(t *testing.T) {
+	t.Parallel()
+
+	existing := testWithStruct{ID: "s-1", Split: testSplitValue{Auto: "old", Manual: "human"}}
+	incoming := testWithStruct{ID: "s-1", Split: testSplitValue{Auto: "new", Manual: "ignored"}}
+
+	merged := merge(existing, incoming)
+
+	assert.Equal(t, testSplitValue{Auto: "new", Manual: "human"}, merged.Split)
+}
+
 func TestMerge_MapPreserve_KeepsMissingKeys(t *testing.T) {
 	t.Parallel()
 

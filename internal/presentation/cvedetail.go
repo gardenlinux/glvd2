@@ -65,8 +65,8 @@ func cveExternalSources(id string) []externalLink {
 }
 
 func relevanceExplanation(rec assessment.Record) string {
-	if !rec.Manual.ManualTriage.IsEmpty() {
-		status := string(rec.Manual.ManualTriage.Status)
+	if !rec.Screening.Manual.IsEmpty() {
+		status := string(rec.Screening.Manual.Status)
 
 		decision := "This CVE is " + strings.ReplaceAll(
 			status,
@@ -74,29 +74,29 @@ func relevanceExplanation(rec assessment.Record) string {
 			" ",
 		) + " to Garden Linux based on a manual decision."
 
-		if why := strings.TrimSpace(rec.Manual.ManualTriage.Justification); why != "" {
+		if why := strings.TrimSpace(rec.Screening.Manual.Justification); why != "" {
 			return decision + " " + why
 		}
 
 		return decision + " No justification is recorded."
 	}
 
-	switch rec.Screening.AutoTriage.Reason {
-	case assessment.TriageReasonAffectsDebianPackage:
+	switch rec.Screening.Auto.Reason {
+	case assessment.ScreeningReasonAffectsDebianPackage:
 		return "This CVE is relevant to Garden Linux, because it concerns a Debian source package included in Garden Linux."
-	case assessment.TriageReasonAffectsGardenLinuxPackage:
+	case assessment.ScreeningReasonAffectsGardenLinuxPackage:
 		return "This CVE is relevant to Garden Linux, because it concerns a Garden Linux specific source package."
-	case assessment.TriageReasonAffectsVendoredDependency:
+	case assessment.ScreeningReasonAffectsVendoredDependency:
 		return "This CVE is relevant to Garden Linux, because " +
 			"it concerns a component embedded in a package included in Garden Linux."
-	case assessment.TriageReasonRejectedUpstream:
+	case assessment.ScreeningReasonRejectedUpstream:
 		return "This CVE is not relevant to Garden Linux, because its upstream publisher has rejected the record."
-	case assessment.TriageReasonDebianNotForUs:
+	case assessment.ScreeningReasonDebianNotForUs:
 		return "This CVE is not relevant to Garden Linux, because " +
 			"the Debian Security Tracker marks it as outside Debian's scope."
-	case assessment.TriageReasonDebianPackageNotShipped:
+	case assessment.ScreeningReasonDebianPackageNotShipped:
 		return "This CVE is not relevant to Garden Linux, because the package it concerns is not included in Garden Linux."
-	case assessment.TriageReasonAwaitingDebian:
+	case assessment.ScreeningReasonAwaitingDebian:
 		return "Relevance to Garden Linux is undecided while screening awaits a Debian decision."
 	default:
 		return "Relevance to Garden Linux is undecided, because no recognized screening decision is recorded."
@@ -107,7 +107,7 @@ func relevanceExplanation(rec assessment.Record) string {
 func (rr *renderRun) cvePackageURLs(rec assessment.Record) (map[string]string, error) {
 	urls := make(map[string]string)
 
-	if rec.GetGlobalStatus() != assessment.StatusRelevant {
+	if rec.GetGlobalStatus() != assessment.RelevanceRelevant {
 		return urls, nil
 	}
 
@@ -158,11 +158,9 @@ func releaseExplanation(rd assessment.ReleaseDecision) string {
 		return "No contributing source packages are recorded for this release."
 	}
 
-	for _, override := range rd.Manual.Packages {
-		if !override.IsEmpty() {
-			// A manual status maps to a representative reason, not evidence of a version comparison.
-			return explainTerm(string(rd.CompositeStatus())) + " This result includes manual package decisions."
-		}
+	if len(rd.ActiveOverrides()) > 0 {
+		// A manual status maps to a representative reason, not evidence of a version comparison.
+		return explainTerm(string(rd.CompositeStatus())) + " This result includes manual package decisions."
 	}
 
 	return explainTerm(string(rd.CompositeReason()))

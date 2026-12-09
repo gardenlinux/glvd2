@@ -8,6 +8,7 @@ import (
 	"github.com/gardenlinux/glvd2/internal/affectedness"
 	"github.com/gardenlinux/glvd2/internal/assessment"
 	"github.com/gardenlinux/glvd2/internal/model/cve_v5"
+	purlpkg "github.com/gardenlinux/glvd2/internal/purl"
 	"github.com/gardenlinux/glvd2/internal/releasestatus"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -17,6 +18,8 @@ const (
 	fooIdentity    = "pkg:deb/debian/foo"
 	fooVersioned   = "pkg:deb/debian/foo@1.0-1"
 	barIdentity    = "pkg:deb/debian/bar"
+	glFooIdentity  = "pkg:deb/gardenlinux/foo"
+	glBarIdentity  = "pkg:deb/gardenlinux/bar"
 	barVersioned   = "pkg:deb/debian/bar@2.0-1"
 	releaseA       = "2150.8.0"
 	releaseB       = "1877.26"
@@ -38,9 +41,8 @@ func (f fakeIndex) Lookup(releaseKey, canonicalSourcePURL string) (string, bool,
 	if f.err != nil {
 		return "", false, f.err
 	}
-	versioned, ok := f.shipped[releaseKey][canonicalSourcePURL]
-
-	return versioned, ok, nil
+	// Like the real index, lookups accept either deb namespace.
+	return purlpkg.VariantMap[string](f.shipped[releaseKey]).Get(canonicalSourcePURL)
 }
 
 // fakeResolver records the requests it receives and returns a canned result per source.
@@ -62,9 +64,8 @@ func (f *fakeResolver) Resolve(_ context.Context, req affectedness.Request) (aff
 func relevantRecord(matched ...string) assessment.Record {
 	return assessment.Record{
 		ID: assessedCVE,
-		Screening: assessment.ScreeningResult{
-			AutoTriage: assessment.AutoTriage{Reason: assessment.TriageReasonAffectsDebianPackage},
-			Matched:    matched,
+		Screening: assessment.Screening{
+			Auto: assessment.AutoScreening{Reason: assessment.ScreeningReasonAffectsDebianPackage, Matched: matched},
 		},
 	}
 }
@@ -146,7 +147,7 @@ func TestService_Assess_VendoredSkipsResolver(t *testing.T) {
 	resolver := &fakeResolver{}
 
 	rec := relevantRecord(fooIdentity)
-	rec.Screening.AutoTriage.Reason = assessment.TriageReasonAffectsVendoredDependency
+	rec.Screening.Auto.Reason = assessment.ScreeningReasonAffectsVendoredDependency
 
 	s := releasestatus.NewService(resolver, index)
 
@@ -159,6 +160,119 @@ func TestService_Assess_VendoredSkipsResolver(t *testing.T) {
 	assert.Equal(t, "1.0-1", got.ShippedVersion)
 	// Vendored matches never reach the deb-path resolver while component analysis is deferred.
 	assert.Empty(t, resolver.requests)
+}
+
+func TestService_Assess_ManualPackagesReplaceMatches(t *testing.T) {
+	t.Parallel()
+
+	index := fakeIndex{
+		releases: []string{releaseA},
+		shipped:  map[string]map[string]string{releaseA: {fooIdentity: fooVersioned, barIdentity: barVersioned}},
+	}
+	resolver := &fakeResolver{results: map[string]affectedness.Result{
+		glBarIdentity: {Outcome: affectedness.OutcomeFixed},
+	}}
+
+	rec := relevantRecord(fooIdentity)
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"bar"}, Justification: "concerns bar",
+	}
+
+	s := releasestatus.NewService(resolver, index)
+
+	out, err := s.Assess(t.Context(), rec, &cve_v5.CVEV5{})
+	require.NoError(t, err)
+
+	rel := out[releaseA]
+	require.Len(t, rel.Auto.Packages, 1)
+	assert.Equal(t, assessment.ReleaseReasonVersionFixed, rel.Auto.Packages[glBarIdentity].Reason)
+	require.Len(t, resolver.requests, 1)
+	assert.Equal(t, glBarIdentity, resolver.requests[0].SourcePURL)
+}
+
+func TestService_Assess_ManualPackagesAssessAwaitingDebian(t *testing.T) {
+	t.Parallel()
+
+	index := fakeIndex{
+		releases: []string{releaseA},
+		shipped:  map[string]map[string]string{releaseA: {fooIdentity: fooVersioned}},
+	}
+	resolver := &fakeResolver{results: map[string]affectedness.Result{
+		glFooIdentity: {Outcome: affectedness.OutcomeFixed},
+	}}
+
+	rec := relevantRecord()
+	rec.Screening.Auto.Reason = assessment.ScreeningReasonAwaitingDebian
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"absent", "foo"}, Justification: "concerns foo",
+	}
+
+	s := releasestatus.NewService(resolver, index)
+
+	out, err := s.Assess(t.Context(), rec, &cve_v5.CVEV5{})
+	require.NoError(t, err)
+
+	// Only the shipped assigned package is assessed.
+	rel := out[releaseA]
+	require.Len(t, rel.Auto.Packages, 1)
+	assert.Equal(t, assessment.ReleaseReasonVersionFixed, rel.Auto.Packages[glFooIdentity].Reason)
+}
+
+func TestService_Assess_ManualPackagesSkipVendoredRoute(t *testing.T) {
+	t.Parallel()
+
+	index := fakeIndex{
+		releases: []string{releaseA},
+		shipped:  map[string]map[string]string{releaseA: {fooIdentity: fooVersioned}},
+	}
+	resolver := &fakeResolver{results: map[string]affectedness.Result{
+		glFooIdentity: {Outcome: affectedness.OutcomeFixed},
+	}}
+
+	rec := relevantRecord(fooIdentity)
+	rec.Screening.Auto.Reason = assessment.ScreeningReasonAffectsVendoredDependency
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"foo"}, Justification: "direct package",
+	}
+
+	s := releasestatus.NewService(resolver, index)
+
+	out, err := s.Assess(t.Context(), rec, &cve_v5.CVEV5{})
+	require.NoError(t, err)
+
+	got := out[releaseA].Auto.Packages[glFooIdentity]
+	assert.Equal(t, assessment.ReleaseReasonVersionFixed, got.Reason)
+	assert.False(t, got.Vendored)
+	require.Len(t, resolver.requests, 1)
+}
+
+func TestService_Assess_ManualPackageWithoutEvidenceIsUnknown(t *testing.T) {
+	t.Parallel()
+
+	index := fakeIndex{
+		releases: []string{releaseA},
+		shipped:  map[string]map[string]string{releaseA: {fooIdentity: fooVersioned, barIdentity: barVersioned}},
+	}
+	// Only the superseded foo has evidence, which must not be borrowed for bar.
+	resolver := &fakeResolver{results: map[string]affectedness.Result{
+		fooIdentity: {Outcome: affectedness.OutcomeFixed},
+	}}
+
+	rec := relevantRecord(fooIdentity)
+	rec.Screening.Manual = assessment.ManualScreening{
+		Status: assessment.RelevanceRelevant, Packages: []string{"bar"}, Justification: "concerns bar",
+	}
+
+	s := releasestatus.NewService(resolver, index)
+
+	out, err := s.Assess(t.Context(), rec, &cve_v5.CVEV5{})
+	require.NoError(t, err)
+
+	got := out[releaseA].Auto.Packages
+	require.Len(t, got, 1)
+	assert.Equal(t, assessment.ReleaseReasonUnknownEscalated, got[glBarIdentity].Reason)
+	require.Len(t, resolver.requests, 1)
+	assert.Equal(t, glBarIdentity, resolver.requests[0].SourcePURL)
 }
 
 func TestService_Assess_PropagatesResolverError(t *testing.T) {

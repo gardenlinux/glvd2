@@ -20,7 +20,7 @@ func TestStatisticsPage_CountsAutomatedReasonsDespiteManualOverride(t *testing.T
 	undecided := undecidedRecord("CVE-2024-0003")
 
 	manual := relevantRecord("CVE-2024-0004", nil)
-	manual.Manual.ManualTriage = assessment.ManualTriage{Status: assessment.StatusNotRelevant, Justification: "n/a"}
+	manual.Screening.Manual = assessment.ManualScreening{Status: assessment.RelevanceNotRelevant, Justification: "n/a"}
 	manual.Upstream.State = assessment.CVEStatePublished
 
 	res := render(t, inventory(t, nil), nil, relevant, notRelevant, undecided, manual)

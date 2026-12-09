@@ -13,6 +13,7 @@ const (
 	tagPreserve    = "preserve"
 	tagMapReplace  = "map,replace"
 	tagMapPreserve = "map,preserve"
+	tagStruct      = "struct"
 )
 
 // strategy describes how a field should be handled during merge and diff.
@@ -35,6 +36,9 @@ const (
 	// strategyMapPreserve means the field is a map[string]Struct where values are merged
 	// per their struct's tags. Keys not in incoming are preserved (EOL semantics).
 	strategyMapPreserve
+
+	// strategyStruct means the field is a struct whose own fields are merged per their tags.
+	strategyStruct
 )
 
 // String returns the human-readable name of the strategy.
@@ -50,6 +54,8 @@ func (s strategy) String() string {
 		return tagMapReplace
 	case strategyMapPreserve:
 		return tagMapPreserve
+	case strategyStruct:
+		return tagStruct
 	default:
 		return "unknown"
 	}
@@ -68,6 +74,8 @@ func parseTag(tag string) (strategy, bool) {
 		return strategyMapReplace, true
 	case tagMapPreserve:
 		return strategyMapPreserve, true
+	case tagStruct:
+		return strategyStruct, true
 	default:
 		return 0, false
 	}
@@ -129,7 +137,7 @@ func jsonFieldName(f reflect.StructField) string {
 	return name
 }
 
-// mergeSpec holds all pre-computed field metadata for a root struct type and its map-value types.
+// mergeSpec holds all pre-computed field metadata for a root struct type and its nested value types.
 // It is constructed once via [newMergeSpec] and passed through the service layer,
 // eliminating the need for global caches or repeated reflection.
 type mergeSpec struct {
@@ -138,52 +146,31 @@ type mergeSpec struct {
 	valueFields  map[reflect.Type][]mergeField
 }
 
-// newMergeSpec constructs a validated mergeSpec by reflecting on T and its map-value types.
-// It panics if any exported field of T is missing a merge tag or if map fields are misconfigured.
-// This is intended to be called once at application startup.
+// newMergeSpec constructs a validated mergeSpec by reflecting on T and its nested value types.
+// It panics if any exported field of T is missing a merge tag or if map or struct fields are
+// misconfigured. This is intended to be called once at application startup.
 func newMergeSpec[T any]() *mergeSpec {
 	t := reflect.TypeFor[T]()
-	for f := range t.Fields() {
-		if f.IsExported() && f.Tag.Get("merge") == "" {
-			panic(fmt.Sprintf("%s field %s missing merge tag", t.Name(), f.Name))
-		}
-	}
+	requireMergeTags(t)
 
 	recordFields := extractMergeFields(t)
 	valueFields := make(map[reflect.Type][]mergeField)
 
-	// Validate and extract map value type fields.
 	for _, fm := range recordFields {
-		if !fm.Strategy.isForMap() {
-			continue
-		}
-
 		ft := t.Field(fm.Index).Type
-		if ft.Kind() != reflect.Map {
-			panic(fmt.Sprintf(
-				"%s field %s tagged as map but is %s", t.Name(), fm.Name, ft.Kind(),
-			))
-		}
 
-		valueType := ft.Elem()
-		vf := extractMergeFields(valueType)
-		if len(vf) == 0 {
-			panic(fmt.Sprintf(
-				"%s field %s is a map but value type %s has no merge tags",
-				t.Name(), fm.Name, valueType.Name(),
-			))
-		}
-
-		for sf := range valueType.Fields() {
-			if sf.IsExported() && sf.Tag.Get("merge") == "" {
-				panic(fmt.Sprintf(
-					"map value type %s field %s missing merge tag",
-					valueType.Name(), sf.Name,
-				))
+		switch {
+		case fm.Strategy.isForMap():
+			if ft.Kind() != reflect.Map {
+				panic(fmt.Sprintf("%s field %s tagged as map but is %s", t.Name(), fm.Name, ft.Kind()))
 			}
+			valueFields[ft.Elem()] = nestedMergeFields(t, fm, ft.Elem())
+		case fm.Strategy == strategyStruct:
+			if ft.Kind() != reflect.Struct {
+				panic(fmt.Sprintf("%s field %s tagged as struct but is %s", t.Name(), fm.Name, ft.Kind()))
+			}
+			valueFields[ft] = nestedMergeFields(t, fm, ft)
 		}
-
-		valueFields[valueType] = vf
 	}
 
 	return &mergeSpec{
@@ -193,7 +180,41 @@ func newMergeSpec[T any]() *mergeSpec {
 	}
 }
 
-// valueFieldsFor returns the pre-computed field metadata for a map-value type.
+// nestedMergeFields validates and extracts the fields of a map value or struct field type.
+// Nested values only support the overwrite and preserve strategies.
+func nestedMergeFields(root reflect.Type, fm mergeField, valueType reflect.Type) []mergeField {
+	requireMergeTags(valueType)
+
+	fields := extractMergeFields(valueType)
+	if len(fields) == 0 {
+		panic(fmt.Sprintf(
+			"%s field %s has value type %s without merge tags",
+			root.Name(), fm.Name, valueType.Name(),
+		))
+	}
+
+	for _, f := range fields {
+		if f.Strategy != strategyOverwrite && f.Strategy != strategyPreserve {
+			panic(fmt.Sprintf(
+				"value type %s field %s uses unsupported nested strategy %s",
+				valueType.Name(), f.Name, f.Strategy,
+			))
+		}
+	}
+
+	return fields
+}
+
+// requireMergeTags panics if an exported field of t has no merge tag.
+func requireMergeTags(t reflect.Type) {
+	for f := range t.Fields() {
+		if f.IsExported() && f.Tag.Get("merge") == "" {
+			panic(fmt.Sprintf("%s field %s missing merge tag", t.Name(), f.Name))
+		}
+	}
+}
+
+// valueFieldsFor returns the pre-computed field metadata for a map value or struct field type.
 // Panics if the type was not registered during spec construction.
 func (s *mergeSpec) valueFieldsFor(t reflect.Type) []mergeField {
 	fields, ok := s.valueFields[t]

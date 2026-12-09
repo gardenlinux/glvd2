@@ -58,12 +58,12 @@ func parseCVEID(cveID string) (string, int, error) {
 }
 
 // FieldPath is an ordered sequence of path segments identifying a field within an Assessment
-// e.g. ["releases", "2150.8.0", "auto_triage", "status"].
+// e.g. ["releases", "2150.8.0", "auto", "packages"].
 // Segments may contain dots; the path itself is unambiguous because each segment is stored separately.
 type FieldPath []string
 
 // String returns the dot-joined display form of the path.
-// e.g. "releases.2150.8.0.auto_triage.status".
+// e.g. "releases.2150.8.0.auto.packages".
 func (fp FieldPath) String() string {
 	return strings.Join(fp, ".")
 }
