@@ -27,8 +27,17 @@
       return;
     }
 
-    error.hidden = true;
     var base = (form.getAttribute("data-cve-base") || "cves").replace(/\/$/, "");
-    window.location.href = base + "/" + encodeURIComponent(value) + "/index.html";
+    var target = new URL(base + "/" + encodeURIComponent(value) + "/index.html", document.baseURI);
+
+    // Only follow same-origin targets so a tampered base cannot navigate to a script URL or another site.
+    if (target.origin !== window.location.origin) {
+      error.textContent = "Search is unavailable on this page.";
+      error.hidden = false;
+      return;
+    }
+
+    error.hidden = true;
+    window.location.assign(target.href);
   });
 })();
