@@ -1,0 +1,13 @@
+{
+  "skip_reason": "fips-flavor-temporarily-excluded",
+  "release": "1877.30",
+  "asset": {
+    "id": 796085981,
+    "name": "openstack-gardener_fips_prod-amd64-1877.30-2c13d3c6.sbom",
+    "browser_download_url": "https://github.com/gardenlinux/gardenlinux/releases/download/1877.30/openstack-gardener_fips_prod-amd64-1877.30-2c13d3c6.sbom",
+    "size": 7605871,
+    "digest": "sha256:ae8529f7b0e7939384800801d0dfaed96a3f995512a2c10c2866f8e7531d5f7d"
+  },
+  "flavor": "openstack-gardener_fips_prod-amd64-1877.30",
+  "source_packages": null
+}
