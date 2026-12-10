@@ -1,0 +1,38 @@
+{
+  "versions": {
+    "1.4.4-1gl0+bp1877": {
+      "pkg_name": "runc",
+      "version": "1.4.4-1gl0+bp1877",
+      "purl": "pkg:deb/gardenlinux/runc",
+      "repo": "package-runc",
+      "commit": "399e128a416a139aaa45b553d8389cfc65e3f1f7",
+      "provenance": "patched-from-debian",
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": true,
+        "upstream_src": true,
+        "has_patches": true,
+        "upstream_version": "1.4.4",
+        "has_sbom": true
+      }
+    },
+    "1.4.4-1gl0+bp2150": {
+      "pkg_name": "runc",
+      "version": "1.4.4-1gl0+bp2150",
+      "purl": "pkg:deb/gardenlinux/runc",
+      "repo": "package-runc",
+      "commit": "c6055f84b8396ff4f025f50a96fba39921bbb0a2",
+      "provenance": "patched-from-debian",
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": true,
+        "upstream_src": true,
+        "has_patches": true,
+        "upstream_version": "1.4.4",
+        "has_sbom": true
+      }
+    }
+  }
+}
