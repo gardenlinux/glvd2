@@ -176,34 +176,16 @@ func TestPrepareRejectsUnsafePaths(t *testing.T) { //nolint:paralleltest // chan
 func TestPrepareRejectsSymlinks(t *testing.T) {
 	t.Parallel()
 
-	for _, kind := range []string{
-		"directory", "ancestor", "missing child", "parent traversal", "marker", "dangling directory", "dangling marker",
-	} {
+	for _, kind := range []string{"marker", "dangling directory", "dangling marker"} {
 		t.Run(kind, func(t *testing.T) {
 			t.Parallel()
 
 			base := t.TempDir()
 			realDir := filepath.Join(base, "real")
-			writeFile(t, filepath.Join(realDir, "data"), "retained")
 			writeFile(t, filepath.Join(realDir, "version.json"), `{"version": 2}`)
-
 			dir := filepath.Join(base, "managed")
-			victim := filepath.Join(base, "victim", "data")
-			writeFile(t, victim, "retained")
 
 			switch kind {
-			case "directory", "ancestor", "missing child", "parent traversal":
-				require.NoError(t, os.Symlink(realDir, dir))
-				if kind == "ancestor" {
-					require.NoError(t, os.Mkdir(filepath.Join(realDir, "child"), 0o755))
-					dir = filepath.Join(dir, "child")
-				}
-				if kind == "missing child" {
-					dir = filepath.Join(dir, "missing", "child")
-				}
-				if kind == "parent traversal" {
-					dir += "/../victim"
-				}
 			case "dangling directory":
 				require.NoError(t, os.Symlink(filepath.Join(base, "absent"), dir))
 			case "marker", "dangling marker":
@@ -218,14 +200,81 @@ func TestPrepareRejectsSymlinks(t *testing.T) {
 
 			require.Error(t, versioneddir.Prepare(t.Context(), dir, 1))
 
-			assertContent(t, victim, "retained")
-			assertContent(t, filepath.Join(realDir, "data"), "retained")
 			assertContent(t, filepath.Join(realDir, "version.json"), `{"version": 2}`)
-			if kind == "marker" || kind == "dangling marker" {
+			assert.NoDirExists(t, filepath.Join(base, "absent"))
+			if kind != "dangling directory" {
 				assertContent(t, filepath.Join(dir, "data"), "retained")
 			}
 		})
 	}
+}
+
+func TestPrepareFollowsSymlinks(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		dir     string
+		managed string
+	}{
+		{name: "directory", dir: "link", managed: "nested/real"},
+		{name: "ancestor", dir: "link/child", managed: "nested/real/child"},
+		{name: "missing child", dir: "link/missing/child", managed: "nested/real/missing/child"},
+		{name: "parent traversal", dir: "link/../victim", managed: "nested/victim"},
+		{name: "missing parent traversal", dir: "link/missing/../child", managed: "nested/real/child"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			base := t.TempDir()
+			realDir := filepath.Join(base, "nested", "real")
+			writeFile(t, filepath.Join(realDir, "data"), "stale")
+			writeFile(t, filepath.Join(realDir, "child", "data"), "stale")
+			writeFile(t, filepath.Join(base, "nested", "victim", "data"), "stale")
+			writeFile(t, filepath.Join(base, "victim", "data"), "retained")
+			require.NoError(t, os.Symlink(realDir, filepath.Join(base, "link")))
+
+			require.NoError(t, versioneddir.Prepare(t.Context(), base+"/"+tt.dir, 1))
+
+			managed := filepath.Join(base, tt.managed)
+			assertContent(t, filepath.Join(managed, "version.json"), "{\n  \"version\": 1\n}\n")
+			assert.NoFileExists(t, filepath.Join(managed, "data"))
+			assertContent(t, filepath.Join(base, "victim", "data"), "retained")
+		})
+	}
+}
+
+func TestPrepareRejectsWorkingDirectoryAliases(t *testing.T) { //nolint:paralleltest // changes the working directory
+	base := t.TempDir()
+	cwd := filepath.Join(base, "work")
+	writeFile(t, filepath.Join(cwd, "data"), "retained")
+	t.Chdir(cwd)
+
+	for _, target := range []string{cwd, base, string(filepath.Separator)} {
+		link := filepath.Join(t.TempDir(), "link")
+		require.NoError(t, os.Symlink(target, link))
+
+		require.Error(t, versioneddir.Prepare(t.Context(), link, 1), target)
+		require.Error(t, versioneddir.Prepare(t.Context(), filepath.Join(link, "work", ".."), 1), target)
+
+		assertContent(t, filepath.Join(cwd, "data"), "retained")
+	}
+}
+
+func TestPrepareResolvesSymlinkedWorkingDirectory(t *testing.T) { //nolint:paralleltest // changes the working directory
+	base := t.TempDir()
+	realDir := filepath.Join(base, "real")
+	require.NoError(t, os.Mkdir(realDir, 0o755))
+	link := filepath.Join(base, "link")
+	require.NoError(t, os.Symlink(realDir, link))
+	t.Chdir(link)
+
+	require.NoError(t, versioneddir.Prepare(t.Context(), "data", 1))
+	require.Error(t, versioneddir.Prepare(t.Context(), ".", 1))
+
+	assertContent(t, filepath.Join(realDir, "data", "version.json"), "{\n  \"version\": 1\n}\n")
 }
 
 func TestPrepareRejectsNonDirectoryTargets(t *testing.T) {
