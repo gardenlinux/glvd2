@@ -1520,7 +1520,7 @@
             "pkg:deb/debian/apache-spark": 1
         },
         "\"apache software foundation\":\"apache http server\"": {
-            "pkg:deb/debian/apache2": 142,
+            "pkg:deb/debian/apache2": 156,
             "pkg:deb/debian/uwsgi": 2
         },
         "\"apache software foundation\":\"apache httpclient\"": {
@@ -4426,10 +4426,10 @@
             "pkg:deb/debian/nginx": 2
         },
         "\"f5\":\"nginx open source\"": {
-            "pkg:deb/debian/nginx": 46
+            "pkg:deb/debian/nginx": 52
         },
         "\"f5\":\"nginx plus\"": {
-            "pkg:deb/debian/nginx": 46
+            "pkg:deb/debian/nginx": 52
         },
         "\"f5\":\"nginx\"": {
             "pkg:deb/debian/nginx": 6
