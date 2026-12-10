@@ -8,7 +8,10 @@ setup:
 	mise install
 
 .PHONY: build
-build:
+build: build-glvd2 build-triagebot
+
+.PHONY: build-glvd2
+build-glvd2:
 	@go build -o $(BINARY) ./cmd/glvd2/
 
 .PHONY: build-triagebot

@@ -15,8 +15,7 @@ Requirements:
 git clone --filter=blob:none https://github.com/gardenlinux/glvd2.git
 cd glvd2
 mise install    # Go, golangci-lint, sqlc, migrate, gotestsum, taplo, OpenTofu, rclone, ...
-make build      # builds bin/glvd2
-make build-triagebot   # builds bin/glvd2-triagebot, only needed when working on the bot
+make build      # builds bin/glvd2 and bin/glvd2-triagebot
 make test
 ./bin/glvd2 --help
 ```
