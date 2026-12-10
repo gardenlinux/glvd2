@@ -24,7 +24,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 240
-    environment: site
+    # Use the environment's config and protection without creating deployment records.
+    environment:
+      name: site
+      deployment: false
     defaults:
       run:
         shell: bash
