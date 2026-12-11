@@ -326,7 +326,7 @@
             "pkg:deb/debian/rust-actix-files": 3
         },
         "\"actix\":\"actix-http\"": {
-            "pkg:deb/debian/rust-actix-http": 6,
+            "pkg:deb/debian/rust-actix-http": 7,
             "pkg:deb/debian/rust-actix-web": 1
         },
         "\"actix\":\"actix-web\"": {
@@ -2382,7 +2382,7 @@
             "pkg:deb/debian/rust-astral-tokio-tar": 3
         },
         "\"astral-sh\":\"uv\"": {
-            "pkg:deb/debian/uv": 6
+            "pkg:deb/debian/uv": 7
         },
         "\"astropy\":\"astropy\"": {
             "pkg:deb/debian/astropy": 1
@@ -2454,7 +2454,7 @@
             "pkg:deb/debian/axel": 1
         },
         "\"axios\":\"axios\"": {
-            "pkg:deb/debian/node-axios": 54
+            "pkg:deb/debian/node-axios": 57
         },
         "\"axios\":\"axios/axios\"": {
             "pkg:deb/debian/node-axios": 1
@@ -2903,7 +2903,7 @@
             "pkg:deb/debian/byobu": 1
         },
         "\"canonical\":\"cloud-init\"": {
-            "pkg:deb/debian/cloud-init": 2
+            "pkg:deb/debian/cloud-init": 3
         },
         "\"canonical\":\"extplorer\"": {
             "pkg:deb/debian/extplorer": 1
@@ -3938,7 +3938,7 @@
             "pkg:deb/debian/dolibarr": 3
         },
         "\"domoticz\":\"domoticz\"": {
-            "pkg:deb/debian/domoticz": 4
+            "pkg:deb/debian/domoticz": 5
         },
         "\"dompdf\":\"dompdf\"": {
             "pkg:deb/debian/php-dompdf": 11
@@ -4290,7 +4290,7 @@
         },
         "\"erlang\":\"rebar3\"": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 3,
+            "pkg:deb/debian/erlang-hex": 5,
             "pkg:deb/debian/rebar3": 4
         },
         "\"es\":\"iperf3\"": {
@@ -4451,6 +4451,9 @@
         },
         "\"facebook\":\"zstandard\"": {
             "pkg:deb/debian/libzstd": 4
+        },
+        "\"facelessuser\":\"bracex\"": {
+            "pkg:deb/debian/python-bracex": 3
         },
         "\"facelessuser\":\"pymdown-extensions\"": {
             "pkg:deb/debian/pymdown-extensions": 5
@@ -5619,6 +5622,18 @@
             "pkg:deb/debian/golang-1.22": 1,
             "pkg:deb/debian/golang-1.23": 1
         },
+        "\"go standard library\":\"encoding/json\"": {
+            "pkg:deb/debian/golang-1.19": 1,
+            "pkg:deb/debian/golang-1.24": 1,
+            "pkg:deb/debian/golang-1.26": 1,
+            "pkg:deb/debian/golang-1.27": 1
+        },
+        "\"go standard library\":\"encoding/json/v2\"": {
+            "pkg:deb/debian/golang-1.19": 1,
+            "pkg:deb/debian/golang-1.24": 1,
+            "pkg:deb/debian/golang-1.26": 1,
+            "pkg:deb/debian/golang-1.27": 1
+        },
         "\"go standard library\":\"encoding/pem\"": {
             "pkg:deb/debian/golang-1.15": 1,
             "pkg:deb/debian/golang-1.19": 1,
@@ -5717,12 +5732,12 @@
         "\"go standard library\":\"mime/multipart\"": {
             "pkg:deb/debian/golang-1.11": 2,
             "pkg:deb/debian/golang-1.15": 2,
-            "pkg:deb/debian/golang-1.19": 3,
+            "pkg:deb/debian/golang-1.19": 5,
             "pkg:deb/debian/golang-1.20": 2,
-            "pkg:deb/debian/golang-1.24": 1,
+            "pkg:deb/debian/golang-1.24": 3,
             "pkg:deb/debian/golang-1.25": 1,
-            "pkg:deb/debian/golang-1.26": 1,
-            "pkg:deb/debian/golang-1.27": 1
+            "pkg:deb/debian/golang-1.26": 3,
+            "pkg:deb/debian/golang-1.27": 3
         },
         "\"go standard library\":\"net\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -5740,17 +5755,18 @@
             "pkg:deb/debian/golang-1.15": 16,
             "pkg:deb/debian/golang-1.17": 2,
             "pkg:deb/debian/golang-1.18": 4,
-            "pkg:deb/debian/golang-1.19": 25,
+            "pkg:deb/debian/golang-1.19": 27,
             "pkg:deb/debian/golang-1.20": 3,
             "pkg:deb/debian/golang-1.21": 4,
             "pkg:deb/debian/golang-1.22": 4,
             "pkg:deb/debian/golang-1.23": 5,
-            "pkg:deb/debian/golang-1.24": 15,
+            "pkg:deb/debian/golang-1.24": 17,
             "pkg:deb/debian/golang-1.25": 11,
-            "pkg:deb/debian/golang-1.26": 10,
-            "pkg:deb/debian/golang-1.27": 10,
-            "pkg:deb/debian/golang-golang-x-net": 10,
-            "pkg:deb/debian/golang-golang-x-net-dev": 1
+            "pkg:deb/debian/golang-1.26": 12,
+            "pkg:deb/debian/golang-1.27": 12,
+            "pkg:deb/debian/golang-golang-x-net": 11,
+            "pkg:deb/debian/golang-golang-x-net-dev": 1,
+            "pkg:deb/debian/golang-golang-x-text": 1
         },
         "\"go standard library\":\"net/http/cookiejar\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -5764,11 +5780,12 @@
             "pkg:deb/debian/golang-1.15": 2,
             "pkg:deb/debian/golang-1.17": 1,
             "pkg:deb/debian/golang-1.18": 1,
-            "pkg:deb/debian/golang-1.19": 3,
-            "pkg:deb/debian/golang-1.24": 2,
+            "pkg:deb/debian/golang-1.19": 4,
+            "pkg:deb/debian/golang-1.24": 3,
             "pkg:deb/debian/golang-1.25": 2,
-            "pkg:deb/debian/golang-1.26": 2,
-            "pkg:deb/debian/golang-1.27": 1
+            "pkg:deb/debian/golang-1.26": 3,
+            "pkg:deb/debian/golang-1.27": 2,
+            "pkg:deb/debian/golang-golang-x-net": 1
         },
         "\"go standard library\":\"net/http/internal\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -5785,7 +5802,11 @@
             "pkg:deb/debian/golang-1.25": 5,
             "pkg:deb/debian/golang-1.26": 5,
             "pkg:deb/debian/golang-1.27": 5,
-            "pkg:deb/debian/golang-golang-x-net": 6
+            "pkg:deb/debian/golang-golang-x-net": 7,
+            "pkg:deb/debian/golang-golang-x-text": 1
+        },
+        "\"go standard library\":\"net/http/internal/httpcommon\"": {
+            "pkg:deb/debian/golang-golang-x-text": 1
         },
         "\"go standard library\":\"net/mail\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -6103,7 +6124,7 @@
             "pkg:deb/debian/golang-1.25": 5,
             "pkg:deb/debian/golang-1.26": 5,
             "pkg:deb/debian/golang-1.27": 5,
-            "pkg:deb/debian/golang-golang-x-net": 10,
+            "pkg:deb/debian/golang-golang-x-net": 11,
             "pkg:deb/debian/golang-golang-x-net-dev": 1
         },
         "\"golang.org/x/net\":\"golang.org/x/net/http2/h2c\"": {
@@ -6117,7 +6138,8 @@
             "pkg:deb/debian/golang-golang-x-net": 1
         },
         "\"golang.org/x/net\":\"golang.org/x/net/idna\"": {
-            "pkg:deb/debian/golang-golang-x-net": 1
+            "pkg:deb/debian/golang-golang-x-net": 1,
+            "pkg:deb/debian/golang-golang-x-text": 1
         },
         "\"golang.org/x/net\":\"golang.org/x/net/proxy\"": {
             "pkg:deb/debian/golang-1.15": 1,
@@ -6449,7 +6471,7 @@
             "pkg:deb/debian/grocy": 2
         },
         "\"grokability\":\"snipe-it\"": {
-            "pkg:deb/debian/snipe-it": 128
+            "pkg:deb/debian/snipe-it": 129
         },
         "\"grokability, inc.\":\"snipe-it\"": {
             "pkg:deb/debian/snipe-it": 1
@@ -6678,6 +6700,9 @@
         "\"hackerschoice\":\"dsniff\"": {
             "pkg:deb/debian/dsniff": 1
         },
+        "\"haivision\":\"srt\"": {
+            "pkg:deb/debian/srt": 2
+        },
         "\"haiwen\":\"seafile-server\"": {
             "pkg:deb/debian/seafile-server": 2
         },
@@ -6839,12 +6864,12 @@
         },
         "\"hexpm\":\"hex\"": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 10,
+            "pkg:deb/debian/erlang-hex": 12,
             "pkg:deb/debian/rebar3": 3
         },
         "\"hexpm\":\"hex_core\"": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 4,
+            "pkg:deb/debian/erlang-hex": 6,
             "pkg:deb/debian/rebar3": 3
         },
         "\"hiawatha\":\"hiawatha web server\"": {
@@ -7845,6 +7870,9 @@
         "\"kanboard\":\"kanboard\"": {
             "pkg:deb/debian/kanboard": 28
         },
+        "\"kareadita\":\"kavita\"": {
+            "pkg:deb/debian/mantis": 1
+        },
         "\"kaspersky\":\"libvnc\"": {
             "pkg:deb/debian/italc": 1,
             "pkg:deb/debian/libvncserver": 1,
@@ -8028,7 +8056,7 @@
             "pkg:deb/debian/koha": 15
         },
         "\"koha\":\"koha\"": {
-            "pkg:deb/debian/koha": 5
+            "pkg:deb/debian/koha": 6
         },
         "\"koha-community\":\"koha_library_software\"": {
             "pkg:deb/debian/koha": 2
@@ -8513,10 +8541,10 @@
             "pkg:deb/debian/limesurvey": 1
         },
         "\"limesurvey\":\"limesurvey community edition\"": {
-            "pkg:deb/debian/limesurvey": 2
+            "pkg:deb/debian/limesurvey": 6
         },
         "\"limesurvey\":\"limesurvey\"": {
-            "pkg:deb/debian/limesurvey": 29
+            "pkg:deb/debian/limesurvey": 25
         },
         "\"linaro/op-tee\":\"op-tee\"": {
             "pkg:deb/debian/optee-os": 7
@@ -8558,7 +8586,7 @@
             "pkg:deb/debian/linux": 43
         },
         "\"linux\":\"linux\"": {
-            "pkg:deb/debian/linux": 21059,
+            "pkg:deb/debian/linux": 21065,
             "pkg:deb/debian/xen": 4
         },
         "\"linux\":\"linux_kernel\"": {
@@ -8690,6 +8718,9 @@
         "\"lustre\":\"lustre\"": {
             "pkg:deb/debian/lustre": 1
         },
+        "\"lwip project\":\"lwip\"": {
+            "pkg:deb/debian/lwip": 4
+        },
         "\"lwip\":\"lwip api\"": {
             "pkg:deb/debian/lwip": 1
         },
@@ -8752,7 +8783,7 @@
         },
         "\"mantisbt\":\"mantisbt\"": {
             "pkg:deb/debian/joplin": 3,
-            "pkg:deb/debian/mantis": 33
+            "pkg:deb/debian/mantis": 41
         },
         "\"manwar\":\"cgi::simple\"": {
             "pkg:deb/debian/libcgi-simple-perl": 1
@@ -9759,6 +9790,12 @@
         },
         "\"mysql-gui-tools\":\"mysql-gui-tools\"": {
             "pkg:deb/debian/mysql-gui-tools": 2
+        },
+        "\"mz automation\":\"lib60870\"": {
+            "pkg:deb/debian/lib60870": 2
+        },
+        "\"mz-automation\":\"lib60870\"": {
+            "pkg:deb/debian/lib60870": 1
         },
         "\"n/a\":\"2019.2 ipu – intel(r) ethernet 700 series controllers\"": {
             "pkg:deb/debian/linux": 5
@@ -13864,7 +13901,7 @@
             "pkg:deb/debian/manila": 1
         },
         "\"openstack\":\"mistral\"": {
-            "pkg:deb/debian/mistral": 5
+            "pkg:deb/debian/mistral": 6
         },
         "\"openstack\":\"neutron\"": {
             "pkg:deb/debian/neutron": 4
@@ -14188,7 +14225,7 @@
             "pkg:deb/debian/rust-hurl": 1
         },
         "\"orangehrm\":\"orangehrm\"": {
-            "pkg:deb/debian/orangehrm": 11
+            "pkg:deb/debian/orangehrm": 14
         },
         "\"oras-project\":\"oras\"": {
             "pkg:deb/debian/oras": 1
@@ -14479,7 +14516,7 @@
             "pkg:deb/debian/pgadmin4": 1
         },
         "\"pgadmin.org\":\"pgadmin 4\"": {
-            "pkg:deb/debian/pgadmin4": 56
+            "pkg:deb/debian/pgadmin4": 70
         },
         "\"pgedge\":\"spock\"": {
             "pkg:deb/debian/pglogical": 1
@@ -17016,7 +17053,7 @@
             "pkg:deb/debian/php8.4": 2
         },
         "\"siemens\":\"linux-entra-sso\"": {
-            "pkg:deb/debian/linux-entra-sso": 1
+            "pkg:deb/debian/linux-entra-sso": 2
         },
         "\"siemens\":\"local monitoring bt-monitoring-vm\"": {
             "pkg:deb/debian/php8.2": 2,
@@ -18305,7 +18342,7 @@
             "pkg:deb/debian/sublime-text": 1
         },
         "\"sudo project\":\"sudo\"": {
-            "pkg:deb/debian/sudo": 3
+            "pkg:deb/debian/sudo": 4
         },
         "\"sudo-project\":\"sudo\"": {
             "pkg:deb/debian/sudo": 1
@@ -19448,6 +19485,9 @@
         "\"tt-rss\":\"tiny tiny rss\"": {
             "pkg:deb/debian/tt-rss": 2
         },
+        "\"tt-rss\":\"tt-rss\"": {
+            "pkg:deb/debian/tt-rss": 1
+        },
         "\"tucan\":\"tucan\"": {
             "pkg:deb/debian/tucan": 1
         },
@@ -20070,11 +20110,11 @@
             "pkg:deb/debian/webauth": 1
         },
         "\"webkit\":\"webkit\"": {
-            "pkg:deb/debian/webkit2gtk": 3,
+            "pkg:deb/debian/webkit2gtk": 4,
             "pkg:deb/debian/wpewebkit": 3
         },
         "\"webkitgtk\":\"webkitgtk\"": {
-            "pkg:deb/debian/webkit2gtk": 3,
+            "pkg:deb/debian/webkit2gtk": 4,
             "pkg:deb/debian/wpewebkit": 3
         },
         "\"webkitgtk+\":\"webkitgtk+\"": {
@@ -20853,7 +20893,7 @@
             "pkg:deb/debian/rust-actix-files": 2
         },
         "cpe:2.3:a:actix:actix-http:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/rust-actix-http": 6,
+            "pkg:deb/debian/rust-actix-http": 7,
             "pkg:deb/debian/rust-actix-web": 1
         },
         "cpe:2.3:a:actix:actix-web:*:*:*:*:*:*:*:*": {
@@ -21258,7 +21298,7 @@
             "pkg:deb/debian/axel": 1
         },
         "cpe:2.3:a:axios:axios:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/node-axios": 13
+            "pkg:deb/debian/node-axios": 16
         },
         "cpe:2.3:a:b2evolution:b2evolution:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/b2evolution": 1
@@ -21752,7 +21792,7 @@
         },
         "cpe:2.3:a:erlang:rebar3:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 3,
+            "pkg:deb/debian/erlang-hex": 5,
             "pkg:deb/debian/rebar3": 4
         },
         "cpe:2.3:a:es:iperf3:*:*:*:*:*:*:*:*": {
@@ -22415,12 +22455,12 @@
         },
         "cpe:2.3:a:hexpm:hex:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 10,
+            "pkg:deb/debian/erlang-hex": 12,
             "pkg:deb/debian/rebar3": 3
         },
         "cpe:2.3:a:hexpm:hex_core:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 4,
+            "pkg:deb/debian/erlang-hex": 6,
             "pkg:deb/debian/rebar3": 3
         },
         "cpe:2.3:a:highlight:highlight.js:*:*:*:*:*:*:*:*": {
@@ -22711,7 +22751,7 @@
             "pkg:deb/debian/koha": 2
         },
         "cpe:2.3:a:koha:koha:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/koha": 5
+            "pkg:deb/debian/koha": 6
         },
         "cpe:2.3:a:konstanty:libmodplug:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libmodplug": 1
@@ -22899,10 +22939,10 @@
             "pkg:deb/debian/lighttpd": 2
         },
         "cpe:2.3:a:limesurvey:limesurvey:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/limesurvey": 27
+            "pkg:deb/debian/limesurvey": 23
         },
         "cpe:2.3:a:limesurvey:limesurvey_community_edition:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/limesurvey": 2
+            "pkg:deb/debian/limesurvey": 6
         },
         "cpe:2.3:a:linux:kernel:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/linux": 2
@@ -24760,7 +24800,7 @@
             "pkg:deb/debian/sublime-text": 1
         },
         "cpe:2.3:a:sudo_project:sudo:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/sudo": 3
+            "pkg:deb/debian/sudo": 4
         },
         "cpe:2.3:a:svaarala:duktape:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/duktape": 1
@@ -25497,7 +25537,7 @@
             "pkg:deb/debian/linux": 6
         },
         "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/linux": 21051
+            "pkg:deb/debian/linux": 21057
         },
         "cpe:2.3:o:linux_mint:xreader:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xreader": 2
@@ -26109,7 +26149,7 @@
             "pkg:deb/debian/keycloak": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 157
+            "pkg:deb/debian/keycloak": 160
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"krb5\"": {
             "pkg:deb/debian/krb5": 13
@@ -26166,10 +26206,13 @@
             "pkg:deb/debian/libraw": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"librelp\"": {
-            "pkg:deb/debian/librelp": 5
+            "pkg:deb/debian/librelp": 7
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"libreoffice\"": {
             "pkg:deb/debian/libreoffice": 2
+        },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"librepo\"": {
+            "pkg:deb/debian/librepo": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"librsvg2\"": {
             "pkg:deb/debian/librsvg": 1
@@ -26880,7 +26923,7 @@
             "pkg:deb/debian/resteasy": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rh-sso7-keycloak\"": {
-            "pkg:deb/debian/keycloak": 52
+            "pkg:deb/debian/keycloak": 55
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rhoso-openvswitch\"": {
             "pkg:deb/debian/openvswitch": 1
@@ -26901,10 +26944,10 @@
             "pkg:deb/debian/rsync": 9
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rsyslog\"": {
-            "pkg:deb/debian/rsyslog": 13
+            "pkg:deb/debian/rsyslog": 18
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rsyslog7\"": {
-            "pkg:deb/debian/rsyslog": 13
+            "pkg:deb/debian/rsyslog": 18
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ruby3.3\"": {
             "pkg:deb/debian/ruby3.3": 1
@@ -26977,7 +27020,7 @@
             "pkg:deb/debian/squid": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sssd\"": {
-            "pkg:deb/debian/sssd": 40
+            "pkg:deb/debian/sssd": 41
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"stunnel\"": {
             "pkg:deb/debian/stunnel": 2
@@ -27082,7 +27125,7 @@
             "pkg:deb/debian/w3m": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"webkit2gtk3\"": {
-            "pkg:deb/debian/webkit2gtk": 38
+            "pkg:deb/debian/webkit2gtk": 39
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"wildfly-cli\"": {
             "pkg:deb/debian/wildfly": 1
@@ -28456,7 +28499,7 @@
         },
         "\"https://github.com\":\"erlang/rebar3\"": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 3,
+            "pkg:deb/debian/erlang-hex": 5,
             "pkg:deb/debian/rebar3": 4
         },
         "\"https://github.com\":\"ex-aws/ex_aws\"": {
@@ -28485,12 +28528,12 @@
         },
         "\"https://github.com\":\"hexpm/hex\"": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 10,
+            "pkg:deb/debian/erlang-hex": 12,
             "pkg:deb/debian/rebar3": 3
         },
         "\"https://github.com\":\"hexpm/hex_core\"": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 4,
+            "pkg:deb/debian/erlang-hex": 6,
             "pkg:deb/debian/rebar3": 3
         },
         "\"https://github.com\":\"ninenines/cowboy\"": {
@@ -29629,6 +29672,18 @@
             "pkg:deb/debian/golang-1.22": 1,
             "pkg:deb/debian/golang-1.23": 1
         },
+        "\"https://pkg.go.dev\":\"encoding/json\"": {
+            "pkg:deb/debian/golang-1.19": 1,
+            "pkg:deb/debian/golang-1.24": 1,
+            "pkg:deb/debian/golang-1.26": 1,
+            "pkg:deb/debian/golang-1.27": 1
+        },
+        "\"https://pkg.go.dev\":\"encoding/json/v2\"": {
+            "pkg:deb/debian/golang-1.19": 1,
+            "pkg:deb/debian/golang-1.24": 1,
+            "pkg:deb/debian/golang-1.26": 1,
+            "pkg:deb/debian/golang-1.27": 1
+        },
         "\"https://pkg.go.dev\":\"encoding/pem\"": {
             "pkg:deb/debian/golang-1.15": 1,
             "pkg:deb/debian/golang-1.19": 1,
@@ -29797,7 +29852,7 @@
             "pkg:deb/debian/golang-1.25": 5,
             "pkg:deb/debian/golang-1.26": 5,
             "pkg:deb/debian/golang-1.27": 5,
-            "pkg:deb/debian/golang-golang-x-net": 10,
+            "pkg:deb/debian/golang-golang-x-net": 11,
             "pkg:deb/debian/golang-golang-x-net-dev": 1
         },
         "\"https://pkg.go.dev\":\"golang.org/x/net/http2/h2c\"": {
@@ -29811,7 +29866,8 @@
             "pkg:deb/debian/golang-golang-x-net": 1
         },
         "\"https://pkg.go.dev\":\"golang.org/x/net/idna\"": {
-            "pkg:deb/debian/golang-golang-x-net": 1
+            "pkg:deb/debian/golang-golang-x-net": 1,
+            "pkg:deb/debian/golang-golang-x-text": 1
         },
         "\"https://pkg.go.dev\":\"golang.org/x/net/proxy\"": {
             "pkg:deb/debian/golang-1.15": 1,
@@ -29913,12 +29969,12 @@
         "\"https://pkg.go.dev\":\"mime/multipart\"": {
             "pkg:deb/debian/golang-1.11": 2,
             "pkg:deb/debian/golang-1.15": 2,
-            "pkg:deb/debian/golang-1.19": 3,
+            "pkg:deb/debian/golang-1.19": 5,
             "pkg:deb/debian/golang-1.20": 2,
-            "pkg:deb/debian/golang-1.24": 1,
+            "pkg:deb/debian/golang-1.24": 3,
             "pkg:deb/debian/golang-1.25": 1,
-            "pkg:deb/debian/golang-1.26": 1,
-            "pkg:deb/debian/golang-1.27": 1
+            "pkg:deb/debian/golang-1.26": 3,
+            "pkg:deb/debian/golang-1.27": 3
         },
         "\"https://pkg.go.dev\":\"net\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -29936,17 +29992,18 @@
             "pkg:deb/debian/golang-1.15": 16,
             "pkg:deb/debian/golang-1.17": 2,
             "pkg:deb/debian/golang-1.18": 4,
-            "pkg:deb/debian/golang-1.19": 25,
+            "pkg:deb/debian/golang-1.19": 27,
             "pkg:deb/debian/golang-1.20": 3,
             "pkg:deb/debian/golang-1.21": 4,
             "pkg:deb/debian/golang-1.22": 4,
             "pkg:deb/debian/golang-1.23": 5,
-            "pkg:deb/debian/golang-1.24": 15,
+            "pkg:deb/debian/golang-1.24": 17,
             "pkg:deb/debian/golang-1.25": 11,
-            "pkg:deb/debian/golang-1.26": 10,
-            "pkg:deb/debian/golang-1.27": 10,
-            "pkg:deb/debian/golang-golang-x-net": 10,
-            "pkg:deb/debian/golang-golang-x-net-dev": 1
+            "pkg:deb/debian/golang-1.26": 12,
+            "pkg:deb/debian/golang-1.27": 12,
+            "pkg:deb/debian/golang-golang-x-net": 11,
+            "pkg:deb/debian/golang-golang-x-net-dev": 1,
+            "pkg:deb/debian/golang-golang-x-text": 1
         },
         "\"https://pkg.go.dev\":\"net/http/cookiejar\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -29960,11 +30017,12 @@
             "pkg:deb/debian/golang-1.15": 2,
             "pkg:deb/debian/golang-1.17": 1,
             "pkg:deb/debian/golang-1.18": 1,
-            "pkg:deb/debian/golang-1.19": 3,
-            "pkg:deb/debian/golang-1.24": 2,
+            "pkg:deb/debian/golang-1.19": 4,
+            "pkg:deb/debian/golang-1.24": 3,
             "pkg:deb/debian/golang-1.25": 2,
-            "pkg:deb/debian/golang-1.26": 2,
-            "pkg:deb/debian/golang-1.27": 1
+            "pkg:deb/debian/golang-1.26": 3,
+            "pkg:deb/debian/golang-1.27": 2,
+            "pkg:deb/debian/golang-golang-x-net": 1
         },
         "\"https://pkg.go.dev\":\"net/http/internal\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -29981,7 +30039,11 @@
             "pkg:deb/debian/golang-1.25": 5,
             "pkg:deb/debian/golang-1.26": 5,
             "pkg:deb/debian/golang-1.27": 5,
-            "pkg:deb/debian/golang-golang-x-net": 6
+            "pkg:deb/debian/golang-golang-x-net": 7,
+            "pkg:deb/debian/golang-golang-x-text": 1
+        },
+        "\"https://pkg.go.dev\":\"net/http/internal/httpcommon\"": {
+            "pkg:deb/debian/golang-golang-x-text": 1
         },
         "\"https://pkg.go.dev\":\"net/mail\"": {
             "pkg:deb/debian/golang-1.11": 1,
@@ -30233,7 +30295,7 @@
         },
         "\"https://repo.hex.pm\":\"hex_core\"": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 4,
+            "pkg:deb/debian/erlang-hex": 6,
             "pkg:deb/debian/rebar3": 3
         },
         "\"https://repo.hex.pm\":\"idna\"": {
@@ -30945,11 +31007,11 @@
             "pkg:deb/debian/krb5": 1
         },
         "\"https://webkit.org/\":\"webkit\"": {
-            "pkg:deb/debian/webkit2gtk": 2,
+            "pkg:deb/debian/webkit2gtk": 3,
             "pkg:deb/debian/wpewebkit": 2
         },
         "\"https://webkitgtk.org/\":\"webkitgtk\"": {
-            "pkg:deb/debian/webkit2gtk": 2,
+            "pkg:deb/debian/webkit2gtk": 3,
             "pkg:deb/debian/wpewebkit": 2
         },
         "\"https://wordpress.org/plugins\":\"gutenberg\"": {
@@ -31170,7 +31232,7 @@
             "pkg:deb/debian/rust-actix-files": 3
         },
         "pkg:cargo/actix-http": {
-            "pkg:deb/debian/rust-actix-http": 7,
+            "pkg:deb/debian/rust-actix-http": 8,
             "pkg:deb/debian/rust-actix-web": 1
         },
         "pkg:cargo/actix-multipart": {
@@ -31872,7 +31934,7 @@
         },
         "pkg:github/erlang/rebar3": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 3,
+            "pkg:deb/debian/erlang-hex": 5,
             "pkg:deb/debian/rebar3": 4
         },
         "pkg:github/esnet/iperf": {
@@ -31979,12 +32041,12 @@
         },
         "pkg:github/hexpm/hex": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 10,
+            "pkg:deb/debian/erlang-hex": 12,
             "pkg:deb/debian/rebar3": 3
         },
         "pkg:github/hexpm/hex_core": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 4,
+            "pkg:deb/debian/erlang-hex": 6,
             "pkg:deb/debian/rebar3": 3
         },
         "pkg:github/horde/Vfs": {
@@ -32309,6 +32371,9 @@
         "pkg:github/strukturag/libheif": {
             "pkg:deb/debian/libheif": 12
         },
+        "pkg:github/sudo-project/sudo": {
+            "pkg:deb/debian/sudo": 1
+        },
         "pkg:github/svarshavchik/courier": {
             "pkg:deb/debian/courier": 1
         },
@@ -32532,7 +32597,7 @@
         },
         "pkg:hex/hex_core": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 4,
+            "pkg:deb/debian/erlang-hex": 6,
             "pkg:deb/debian/rebar3": 3
         },
         "pkg:hex/idna": {
@@ -32883,7 +32948,7 @@
             "pkg:deb/debian/node-open": 1
         },
         "pkg:npm/axios": {
-            "pkg:deb/debian/node-axios": 11
+            "pkg:deb/debian/node-axios": 14
         },
         "pkg:npm/body-parser": {
             "pkg:deb/debian/node-body-parser": 2
@@ -33083,7 +33148,7 @@
         },
         "pkg:otp/hex?repository_url=https:%2F%2Fgithub.com%2Fhexpm%2Fhex\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Fhexpm%2Fhex.git": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 10,
+            "pkg:deb/debian/erlang-hex": 12,
             "pkg:deb/debian/rebar3": 3
         },
         "pkg:otp/inets?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
@@ -33103,7 +33168,7 @@
         },
         "pkg:otp/rebar3?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Frebar3\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Frebar3.git": {
             "pkg:deb/debian/erlang": 1,
-            "pkg:deb/debian/erlang-hex": 3,
+            "pkg:deb/debian/erlang-hex": 5,
             "pkg:deb/debian/rebar3": 4
         },
         "pkg:otp/snmp?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
