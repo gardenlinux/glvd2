@@ -2187,7 +2187,7 @@
             "pkg:deb/debian/arm-trusted-firmware": 1
         },
         "\"arm\":\"c1-premium\"": {
-            "pkg:deb/debian/arm-trusted-firmware": 3,
+            "pkg:deb/debian/arm-trusted-firmware": 2,
             "pkg:deb/debian/linux": 1,
             "pkg:deb/debian/xen": 1
         },
@@ -2195,7 +2195,7 @@
             "pkg:deb/debian/arm-trusted-firmware": 1
         },
         "\"arm\":\"c1-ultra\"": {
-            "pkg:deb/debian/arm-trusted-firmware": 3,
+            "pkg:deb/debian/arm-trusted-firmware": 2,
             "pkg:deb/debian/linux": 1,
             "pkg:deb/debian/xen": 1
         },
@@ -2591,7 +2591,7 @@
             "pkg:deb/debian/binutils": 1
         },
         "\"binwiederhier\":\"ntfy\"": {
-            "pkg:deb/debian/ntfy": 1
+            "pkg:deb/debian/ntfy": 2
         },
         "\"biopython\":\"biopython\"": {
             "pkg:deb/debian/python-biopython": 1
@@ -5435,7 +5435,7 @@
             "pkg:deb/debian/libgcrypt20": 2
         },
         "\"gnu\":\"grub2\"": {
-            "pkg:deb/debian/grub2": 10
+            "pkg:deb/debian/grub2": 11
         },
         "\"gnu\":\"guix\"": {
             "pkg:deb/debian/guix": 2
@@ -6310,6 +6310,9 @@
         "\"google\":\"v8\"": {
             "pkg:deb/debian/chromium": 2
         },
+        "\"google\":\"yara\"": {
+            "pkg:deb/debian/yara": 1
+        },
         "\"google.golang.org/protobuf\":\"google.golang.org/protobuf/encoding/protojson\"": {
             "pkg:deb/debian/golang-google-protobuf": 1
         },
@@ -7114,7 +7117,10 @@
             "pkg:deb/debian/mono": 3
         },
         "\"identitypython\":\"pysaml2\"": {
-            "pkg:deb/debian/python-pysaml2": 2
+            "pkg:deb/debian/python-pysaml2": 4
+        },
+        "\"ijl\":\"orjson\"": {
+            "pkg:deb/debian/python-orjson": 3
         },
         "\"ikimedia foundation\":\"mediawiki\"": {
             "pkg:deb/debian/mediawiki": 1
@@ -8541,7 +8547,7 @@
             "pkg:deb/debian/limesurvey": 1
         },
         "\"limesurvey\":\"limesurvey community edition\"": {
-            "pkg:deb/debian/limesurvey": 6
+            "pkg:deb/debian/limesurvey": 7
         },
         "\"limesurvey\":\"limesurvey\"": {
             "pkg:deb/debian/limesurvey": 25
@@ -9369,7 +9375,7 @@
         },
         "\"moby\":\"buildkit\"": {
             "pkg:deb/debian/docker.io": 2,
-            "pkg:deb/debian/golang-github-moby-buildkit": 27
+            "pkg:deb/debian/golang-github-moby-buildkit": 32
         },
         "\"moby\":\"docker engine\"": {
             "pkg:deb/debian/docker.io": 1
@@ -12841,6 +12847,12 @@
         "\"npm\":\"node-tar\"": {
             "pkg:deb/debian/node-tar": 5
         },
+        "\"npm\":\"vega-embed\"": {
+            "pkg:deb/debian/node-vega-embed": 1
+        },
+        "\"npm\":\"vega-tooltip (\"": {
+            "pkg:deb/debian/node-vega-tooltip": 1
+        },
         "\"nrss\":\"nrss reader\"": {
             "pkg:deb/debian/nrss": 1
         },
@@ -14252,7 +14264,7 @@
             "pkg:deb/debian/jawn": 1
         },
         "\"orjson\":\"orjson\"": {
-            "pkg:deb/debian/python-orjson": 1
+            "pkg:deb/debian/python-orjson": 2
         },
         "\"ormar-orm\":\"ormar\"": {
             "pkg:deb/debian/ormar": 1
@@ -14449,7 +14461,7 @@
             "pkg:deb/debian/ippsample": 1
         },
         "\"pdfminer\":\"pdfminer.six\"": {
-            "pkg:deb/debian/pdfminer": 1
+            "pkg:deb/debian/pdfminer": 3
         },
         "\"pdfsam\":\"enhanced\"": {
             "pkg:deb/debian/pdfsam": 5
@@ -14941,7 +14953,7 @@
             "pkg:deb/debian/ejabberd": 1
         },
         "\"proftpd project\":\"proftpd\"": {
-            "pkg:deb/debian/proftpd-dfsg": 9
+            "pkg:deb/debian/proftpd-dfsg": 10
         },
         "\"proftpd\":\"proftpd\"": {
             "pkg:deb/debian/proftpd-dfsg": 5
@@ -16103,7 +16115,7 @@
             "pkg:deb/debian/arm-trusted-firmware": 4
         },
         "\"reportlab\":\"reportlab\"": {
-            "pkg:deb/debian/python-reportlab": 1
+            "pkg:deb/debian/python-reportlab": 3
         },
         "\"request_project\":\"request\"": {
             "pkg:deb/debian/requests": 1
@@ -16488,7 +16500,7 @@
         "\"samba\":\"samba\"": {
             "pkg:deb/debian/cifs-utils": 1,
             "pkg:deb/debian/heimdal": 2,
-            "pkg:deb/debian/samba": 26
+            "pkg:deb/debian/samba": 27
         },
         "\"samboy\":\"maradns\"": {
             "pkg:deb/debian/maradns": 1
@@ -18628,7 +18640,7 @@
             "pkg:deb/debian/symfony": 1
         },
         "\"syncthing\":\"syncthing\"": {
-            "pkg:deb/debian/syncthing": 2
+            "pkg:deb/debian/syncthing": 3
         },
         "\"synology\":\"diskstation manager\"": {
             "pkg:deb/debian/netatalk": 1
@@ -19647,7 +19659,7 @@
             "pkg:deb/debian/uclibc": 2
         },
         "\"uclouvain\":\"openjpeg\"": {
-            "pkg:deb/debian/openjpeg2": 2
+            "pkg:deb/debian/openjpeg2": 3
         },
         "\"udisks\":\"udisks\"": {
             "pkg:deb/debian/udisks": 1
@@ -20758,6 +20770,9 @@
         },
         "\"zaproxy\":\"zap-extensions\"": {
             "pkg:deb/debian/zaproxy": 1
+        },
+        "\"zarr-developers\":\"numcodecs\"": {
+            "pkg:deb/debian/numcodecs": 1
         },
         "\"zchunk\":\"zchunk\"": {
             "pkg:deb/debian/zchunk": 1
@@ -22949,7 +22964,7 @@
             "pkg:deb/debian/limesurvey": 23
         },
         "cpe:2.3:a:limesurvey:limesurvey_community_edition:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/limesurvey": 6
+            "pkg:deb/debian/limesurvey": 7
         },
         "cpe:2.3:a:linux:kernel:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/linux": 2
@@ -24149,7 +24164,7 @@
             "pkg:deb/debian/node-prismjs": 1
         },
         "cpe:2.3:a:proftpd:proftpd:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/proftpd-dfsg": 15
+            "pkg:deb/debian/proftpd-dfsg": 16
         },
         "cpe:2.3:a:prometheus:prometheus:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/golang-github-prometheus-common": 1
@@ -24508,7 +24523,7 @@
             "pkg:deb/debian/arm-trusted-firmware": 2
         },
         "cpe:2.3:a:reportlab:reportlab:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/python-reportlab": 1
+            "pkg:deb/debian/python-reportlab": 3
         },
         "cpe:2.3:a:request_project:request:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/requests": 1
@@ -24834,6 +24849,9 @@
         },
         "cpe:2.3:a:symphony_php_framework:symphony_process:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/symfony": 1
+        },
+        "cpe:2.3:a:syncthing:syncthing:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/syncthing": 1
         },
         "cpe:2.3:a:systeminformation:systeminformation:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/node-systeminformation": 1
@@ -25574,7 +25592,7 @@
             "pkg:deb/debian/libcap2": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"389-ds-base\"": {
-            "pkg:deb/debian/389-ds-base": 48
+            "pkg:deb/debian/389-ds-base": 49
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ImageMagick\"": {
             "pkg:deb/debian/imagemagick": 21
@@ -26043,7 +26061,7 @@
             "pkg:deb/debian/grafana": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"grub2\"": {
-            "pkg:deb/debian/grub2": 33
+            "pkg:deb/debian/grub2": 39
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"gssproxy\"": {
             "pkg:deb/debian/gssproxy": 1
@@ -26979,13 +26997,13 @@
             "pkg:deb/debian/rust-sequoia-sq": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba\"": {
-            "pkg:deb/debian/samba": 37
+            "pkg:deb/debian/samba": 38
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba-winbind\"": {
             "pkg:deb/debian/samba": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba4\"": {
-            "pkg:deb/debian/samba": 35
+            "pkg:deb/debian/samba": 36
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sbc\"": {
             "pkg:deb/debian/sbc": 1
@@ -29054,7 +29072,7 @@
             "pkg:deb/debian/samba": 1
         },
         "\"https://gitlab.com/samba-team/samba\":\"samba\"": {
-            "pkg:deb/debian/samba": 11
+            "pkg:deb/debian/samba": 12
         },
         "\"https://gitlab.com/sstp-project/sstp-client\":\"sstp-client\"": {
             "pkg:deb/debian/sstp-client": 1
@@ -30173,6 +30191,9 @@
         "\"https://pypi.org\":\"nltk\"": {
             "pkg:deb/debian/nltk": 1
         },
+        "\"https://pypi.org\":\"orjson\"": {
+            "pkg:deb/debian/python-orjson": 3
+        },
         "\"https://pypi.org\":\"pip\"": {
             "pkg:deb/debian/python-pip": 2
         },
@@ -31134,6 +31155,9 @@
         },
         "\"https://www.gnu.org/software/grub/\":\"grub2\"": {
             "pkg:deb/debian/grub2": 16
+        },
+        "\"https://www.gnu.org/software/grub/grub.html\":\"grub2\"": {
+            "pkg:deb/debian/grub2": 1
         },
         "\"https://www.gnu.org/software/libc/\":\"glibc\"": {
             "pkg:deb/debian/glibc": 1
@@ -32323,7 +32347,7 @@
             "pkg:deb/debian/erlang-jose": 8
         },
         "pkg:github/proftpd/proftpd": {
-            "pkg:deb/debian/proftpd-dfsg": 8
+            "pkg:deb/debian/proftpd-dfsg": 9
         },
         "pkg:github/prometheus/prometheus": {
             "pkg:deb/debian/golang-github-prometheus-common": 1
@@ -32574,6 +32598,9 @@
         "pkg:golang/github.com/sigstore/rekor": {
             "pkg:deb/debian/rekor": 1
         },
+        "pkg:golang/github.com/syncthing/syncthing": {
+            "pkg:deb/debian/syncthing": 1
+        },
         "pkg:golang/github.com/traefik/traefik": {
             "pkg:deb/debian/traefik": 1
         },
@@ -32582,6 +32609,9 @@
         },
         "pkg:golang/github.com/traefik/traefik/v3": {
             "pkg:deb/debian/traefik": 34
+        },
+        "pkg:golang/heckel.io/ntfy/v2": {
+            "pkg:deb/debian/ntfy": 1
         },
         "pkg:golang/helm.sh/helm/v4": {
             "pkg:deb/debian/helm-kubernetes": 1
@@ -33322,6 +33352,9 @@
         "pkg:pypi/nltk": {
             "pkg:deb/debian/nltk": 40
         },
+        "pkg:pypi/numcodecs": {
+            "pkg:deb/debian/numcodecs": 1
+        },
         "pkg:pypi/octoprint": {
             "pkg:deb/debian/octoprint": 1
         },
@@ -33336,6 +33369,9 @@
         },
         "pkg:pypi/paramiko": {
             "pkg:deb/debian/paramiko": 1
+        },
+        "pkg:pypi/pdfminer.six": {
+            "pkg:deb/debian/pdfminer": 2
         },
         "pkg:pypi/pocketsphinx": {
             "pkg:deb/debian/pocketsphinx": 1
@@ -33356,11 +33392,17 @@
             "pkg:deb/debian/pypdf": 9,
             "pkg:deb/debian/pypdf2": 9
         },
+        "pkg:pypi/pysaml2": {
+            "pkg:deb/debian/python-pysaml2": 2
+        },
         "pkg:pypi/pytest": {
             "pkg:deb/debian/pytest": 1
         },
         "pkg:pypi/python-jose": {
             "pkg:deb/debian/python-jose": 2
+        },
+        "pkg:pypi/reportlab": {
+            "pkg:deb/debian/python-reportlab": 2
         },
         "pkg:pypi/scapy": {
             "pkg:deb/debian/scapy": 2

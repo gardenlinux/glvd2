@@ -10361,7 +10361,8 @@
             "\"https://git.savannah.gnu.org/git/grub.git\":\"grub2\"",
             "\"https://git.savannah.gnu.org/git/grub.git/\":\"grub\"",
             "\"https://github.com/rhboot/grub2/\":\"grub2\"",
-            "\"https://www.gnu.org/software/grub/\":\"grub2\""
+            "\"https://www.gnu.org/software/grub/\":\"grub2\"",
+            "\"https://www.gnu.org/software/grub/grub.html\":\"grub2\""
         ],
         "PackageURLs": null
     },
@@ -22657,6 +22658,22 @@
             "pkg:npm/uuid"
         ]
     },
+    "pkg:deb/debian/node-vega-embed": {
+        "VendorProductIDs": [
+            "\"npm\":\"vega-embed\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/node-vega-tooltip": {
+        "VendorProductIDs": [
+            "\"npm\":\"vega-tooltip (\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/node-vite": {
         "VendorProductIDs": [
             "\"vitejs\":\"vite\"",
@@ -23044,7 +23061,8 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": [
-            "pkg:github/binwiederhier/ntfy"
+            "pkg:github/binwiederhier/ntfy",
+            "pkg:golang/heckel.io/ntfy/v2"
         ]
     },
     "pkg:deb/debian/ntopng": {
@@ -23117,6 +23135,16 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/numcodecs": {
+        "VendorProductIDs": [
+            "\"zarr-developers\":\"numcodecs\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/numcodecs"
+        ]
     },
     "pkg:deb/debian/nusoap": {
         "VendorProductIDs": [
@@ -25673,7 +25701,9 @@
         ],
         "CPEs": null,
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/pdfminer.six"
+        ]
     },
     "pkg:deb/debian/pdfresurrect": {
         "VendorProductIDs": [
@@ -29134,12 +29164,15 @@
     },
     "pkg:deb/debian/python-orjson": {
         "VendorProductIDs": [
+            "\"ijl\":\"orjson\"",
             "\"orjson\":\"orjson\""
         ],
         "CPEs": [
             "cpe:2.3:a:orjson:orjson:*:*:*:*:*:*:*:*"
         ],
-        "PackageIDs": null,
+        "PackageIDs": [
+            "\"https://pypi.org\":\"orjson\""
+        ],
         "PackageURLs": null
     },
     "pkg:deb/debian/python-os-brick": {
@@ -29250,7 +29283,9 @@
         ],
         "CPEs": null,
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/pysaml2"
+        ]
     },
     "pkg:deb/debian/python-pythonjsonlogger": {
         "VendorProductIDs": [
@@ -29285,7 +29320,9 @@
             "cpe:2.3:a:reportlab:reportlab:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/reportlab"
+        ]
     },
     "pkg:deb/debian/python-rfc3161-client": {
         "VendorProductIDs": [
@@ -35068,9 +35105,13 @@
         "VendorProductIDs": [
             "\"syncthing\":\"syncthing\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:syncthing:syncthing:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:golang/github.com/syncthing/syncthing"
+        ]
     },
     "pkg:deb/debian/synergy": {
         "VendorProductIDs": [
@@ -38328,6 +38369,7 @@
     },
     "pkg:deb/debian/yara": {
         "VendorProductIDs": [
+            "\"google\":\"yara\"",
             "\"n/a\":\"libyara\"",
             "\"n/a\":\"yara object\""
         ],
