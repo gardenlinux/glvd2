@@ -1769,7 +1769,7 @@
             "pkg:deb/debian/velocity-tools": 1
         },
         "\"apache software foundation\":\"apache wss4j\"": {
-            "pkg:deb/debian/wss4j": 7
+            "pkg:deb/debian/wss4j": 8
         },
         "\"apache software foundation\":\"apache xalan-j\"": {
             "pkg:deb/debian/bcel": 1,
@@ -3794,7 +3794,7 @@
             "pkg:deb/debian/python-django": 69
         },
         "\"djvu\":\"djvulibre\"": {
-            "pkg:deb/debian/djvulibre": 3
+            "pkg:deb/debian/djvulibre": 7
         },
         "\"djvunet\":\"djvulibre\"": {
             "pkg:deb/debian/djvulibre": 1
@@ -3981,7 +3981,7 @@
             "pkg:deb/debian/liblist-someutils-xs-perl": 1
         },
         "\"dropbear ssh project\":\"dropbear ssh\"": {
-            "pkg:deb/debian/dropbear": 1
+            "pkg:deb/debian/dropbear": 2
         },
         "\"droundy\":\"append-only-vec\"": {
             "pkg:deb/debian/rust-append-only-vec": 1
@@ -4284,7 +4284,7 @@
             "pkg:deb/debian/erlang": 1
         },
         "\"erlang\":\"otp\"": {
-            "pkg:deb/debian/erlang": 73,
+            "pkg:deb/debian/erlang": 79,
             "pkg:deb/debian/erlang-hex": 1,
             "pkg:deb/debian/rebar3": 1
         },
@@ -9253,6 +9253,9 @@
         },
         "\"mik\":\"cryptx\"": {
             "pkg:deb/debian/libcryptx-perl": 5
+        },
+        "\"mikebrady\":\"shairport-sync\"": {
+            "pkg:deb/debian/shairport-sync": 2
         },
         "\"mikel\":\"mail\"": {
             "pkg:deb/debian/ruby-mail": 1
@@ -14273,7 +14276,7 @@
             "pkg:deb/debian/geos": 1
         },
         "\"osgeo\":\"libgeotiff\"": {
-            "pkg:deb/debian/libgeotiff": 2
+            "pkg:deb/debian/libgeotiff": 4
         },
         "\"osgeo\":\"shapelib\"": {
             "pkg:deb/debian/shapelib": 1
@@ -14869,7 +14872,7 @@
             "pkg:deb/debian/postgresql-9.6": 6
         },
         "\"postgresql\":\"psqlodbc\"": {
-            "pkg:deb/debian/psqlodbc": 32
+            "pkg:deb/debian/psqlodbc": 35
         },
         "\"postorius project\":\"postorius\"": {
             "pkg:deb/debian/postorius": 1
@@ -15683,7 +15686,8 @@
         "\"red hat\":\"dpu kit for nvidia\"": {
             "pkg:deb/debian/golang-github-containers-buildah": 1,
             "pkg:deb/debian/golang-github-containers-gvisor-tap-vsocks": 1,
-            "pkg:deb/debian/golang-github-containers-image": 1
+            "pkg:deb/debian/golang-github-containers-image": 1,
+            "pkg:deb/debian/sssd": 2
         },
         "\"red hat\":\"eap 7.4.10 release\"": {
             "pkg:deb/debian/undertow": 1
@@ -16484,7 +16488,7 @@
         "\"samba\":\"samba\"": {
             "pkg:deb/debian/cifs-utils": 1,
             "pkg:deb/debian/heimdal": 2,
-            "pkg:deb/debian/samba": 24
+            "pkg:deb/debian/samba": 26
         },
         "\"samboy\":\"maradns\"": {
             "pkg:deb/debian/maradns": 1
@@ -17864,7 +17868,7 @@
             "pkg:deb/debian/gitsign": 4
         },
         "\"sigstore\":\"rekor\"": {
-            "pkg:deb/debian/rekor": 5
+            "pkg:deb/debian/rekor": 6
         },
         "\"sigstore\":\"sigstore\"": {
             "pkg:deb/debian/golang-github-sigstore-sigstore": 1
@@ -18301,6 +18305,9 @@
         },
         "\"steveklabnik\":\"request_store\"": {
             "pkg:deb/debian/ruby-request-store": 1
+        },
+        "\"stevenlooman\":\"async_upnp_client\"": {
+            "pkg:deb/debian/async-upnp-client": 1
         },
         "\"stigtsp\":\"net::cidr::lite\"": {
             "pkg:deb/debian/libnet-cidr-lite-perl": 4
@@ -19912,7 +19919,7 @@
             "pkg:deb/debian/libdvdnav": 2
         },
         "\"videolan\":\"vlc media player\"": {
-            "pkg:deb/debian/vlc": 3
+            "pkg:deb/debian/vlc": 6
         },
         "\"videolan\":\"vlc\"": {
             "pkg:deb/debian/ffmpeg": 1,
@@ -21716,7 +21723,7 @@
             "pkg:deb/debian/python-kafka": 2
         },
         "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/dropbear": 1
+            "pkg:deb/debian/dropbear": 2
         },
         "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/drupal7": 2
@@ -21783,7 +21790,7 @@
             "pkg:deb/debian/fastdds": 6
         },
         "cpe:2.3:a:erlang:erlang\\/otp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/erlang": 68,
+            "pkg:deb/debian/erlang": 74,
             "pkg:deb/debian/erlang-hex": 1,
             "pkg:deb/debian/rebar3": 1
         },
@@ -24431,7 +24438,8 @@
         "cpe:2.3:a:redhat:dpu_kit:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/golang-github-containers-buildah": 1,
             "pkg:deb/debian/golang-github-containers-gvisor-tap-vsocks": 1,
-            "pkg:deb/debian/golang-github-containers-image": 1
+            "pkg:deb/debian/golang-github-containers-image": 1,
+            "pkg:deb/debian/sssd": 2
         },
         "cpe:2.3:a:redhat:helm_cli:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/helm-kubernetes": 2
@@ -25852,7 +25860,7 @@
             "pkg:deb/debian/erlang": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"evince\"": {
-            "pkg:deb/debian/evince": 1
+            "pkg:deb/debian/evince": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"evolution\"": {
             "pkg:deb/debian/evolution": 1
@@ -26400,16 +26408,16 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-classes-quic\"": {
-            "pkg:deb/debian/netty": 1
+            "pkg:deb/debian/netty": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-dns\"": {
             "pkg:deb/debian/netty": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-haproxy\"": {
-            "pkg:deb/debian/netty": 4
+            "pkg:deb/debian/netty": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http\"": {
-            "pkg:deb/debian/netty": 18
+            "pkg:deb/debian/netty": 22
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http-4.1.100.Final.jar\"": {
             "pkg:deb/debian/netty": 1
@@ -26418,7 +26426,7 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http2\"": {
-            "pkg:deb/debian/netty": 9
+            "pkg:deb/debian/netty": 12
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-http2-4.1.100.Final.jar\"": {
             "pkg:deb/debian/netty": 1
@@ -26433,7 +26441,7 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-mqtt\"": {
-            "pkg:deb/debian/netty": 2
+            "pkg:deb/debian/netty": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-redis\"": {
             "pkg:deb/debian/netty": 5
@@ -26445,7 +26453,7 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-stomp\"": {
-            "pkg:deb/debian/netty": 2
+            "pkg:deb/debian/netty": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-xml\"": {
             "pkg:deb/debian/netty": 1
@@ -26457,10 +26465,13 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler-ssl-ocsp\"": {
-            "pkg:deb/debian/netty": 2
+            "pkg:deb/debian/netty": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-resolver-dns\"": {
-            "pkg:deb/debian/netty": 2
+            "pkg:deb/debian/netty": 3
+        },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-transport-classes-kqueue\"": {
+            "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-transport-sctp\"": {
             "pkg:deb/debian/netty": 1
@@ -26968,13 +26979,13 @@
             "pkg:deb/debian/rust-sequoia-sq": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba\"": {
-            "pkg:deb/debian/samba": 35
+            "pkg:deb/debian/samba": 37
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba-winbind\"": {
             "pkg:deb/debian/samba": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba4\"": {
-            "pkg:deb/debian/samba": 33
+            "pkg:deb/debian/samba": 35
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sbc\"": {
             "pkg:deb/debian/sbc": 1
@@ -27020,7 +27031,7 @@
             "pkg:deb/debian/squid": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sssd\"": {
-            "pkg:deb/debian/sssd": 41
+            "pkg:deb/debian/sssd": 43
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"stunnel\"": {
             "pkg:deb/debian/stunnel": 2
@@ -27402,7 +27413,7 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-http\"": {
-            "pkg:deb/debian/netty": 13
+            "pkg:deb/debian/netty": 17
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-http2\"": {
             "pkg:deb/debian/netty": 5
@@ -27427,6 +27438,9 @@
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-handler\"": {
             "pkg:deb/debian/netty": 2
+        },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-resolver-dns\"": {
+            "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"networkmanager\"": {
             "pkg:deb/debian/network-manager": 1
@@ -28493,7 +28507,7 @@
             "pkg:deb/debian/elixir-tesla": 5
         },
         "\"https://github.com\":\"erlang/otp\"": {
-            "pkg:deb/debian/erlang": 68,
+            "pkg:deb/debian/erlang": 74,
             "pkg:deb/debian/erlang-hex": 1,
             "pkg:deb/debian/rebar3": 1
         },
@@ -29040,7 +29054,7 @@
             "pkg:deb/debian/samba": 1
         },
         "\"https://gitlab.com/samba-team/samba\":\"samba\"": {
-            "pkg:deb/debian/samba": 9
+            "pkg:deb/debian/samba": 11
         },
         "\"https://gitlab.com/sstp-project/sstp-client\":\"sstp-client\"": {
             "pkg:deb/debian/sstp-client": 1
@@ -29294,7 +29308,7 @@
             "pkg:deb/debian/log4net": 1
         },
         "\"https://odbc.postgresql.org/\":\"psqlodbc\"": {
-            "pkg:deb/debian/psqlodbc": 20
+            "pkg:deb/debian/psqlodbc": 23
         },
         "\"https://packagehub.suse.com/\":\"pam\"": {
             "pkg:deb/debian/pam": 1
@@ -30735,6 +30749,9 @@
         "\"https://repo.maven.apache.org/maven2\":\"org.postgresql:postgresql\"": {
             "pkg:deb/debian/libpgjava": 11
         },
+        "\"https://repo.maven.apache.org/maven2\":\"org/apache:wss4j:wss4j-ws-security-common\"": {
+            "pkg:deb/debian/wss4j": 1
+        },
         "\"https://repo.maven.apache.org/maven2\":\"pkg://maven/org.eclipse.jetty/jetty-http\"": {
             "pkg:deb/debian/jetty12": 1,
             "pkg:deb/debian/jetty9": 1
@@ -31791,6 +31808,9 @@
         "pkg:github/OP-TEE/optee_os": {
             "pkg:deb/debian/optee-os": 3
         },
+        "pkg:github/OSGeo/libgeotiff": {
+            "pkg:deb/debian/libgeotiff": 2
+        },
         "pkg:github/OpenKermit/ckermit": {
             "pkg:deb/debian/ckermit": 11
         },
@@ -31928,7 +31948,7 @@
             "pkg:deb/debian/mp4v2": 1
         },
         "pkg:github/erlang/otp": {
-            "pkg:deb/debian/erlang": 68,
+            "pkg:deb/debian/erlang": 74,
             "pkg:deb/debian/erlang-hex": 1,
             "pkg:deb/debian/rebar3": 1
         },
@@ -32181,6 +32201,9 @@
         "pkg:github/michaelrsweet/pdfio": {
             "pkg:deb/debian/ippsample": 1,
             "pkg:deb/debian/pdfio": 1
+        },
+        "pkg:github/mikebrady/shairport-sync": {
+            "pkg:deb/debian/shairport-sync": 2
         },
         "pkg:github/miniupnp/miniupnp": {
             "pkg:deb/debian/miniupnpc": 2
@@ -32547,6 +32570,9 @@
         },
         "pkg:golang/github.com/seaweedfs/seaweedfs": {
             "pkg:deb/debian/seaweedfs": 3
+        },
+        "pkg:golang/github.com/sigstore/rekor": {
+            "pkg:deb/debian/rekor": 1
         },
         "pkg:golang/github.com/traefik/traefik": {
             "pkg:deb/debian/traefik": 1
@@ -32944,6 +32970,9 @@
         "pkg:maven/org.xerial.snappy/snappy-java": {
             "pkg:deb/debian/snappy-java": 2
         },
+        "pkg:maven/org/apache/wss4j:wss4j-ws-security-common": {
+            "pkg:deb/debian/wss4j": 1
+        },
         "pkg:npm/%40modelcontextprotocol/inspector": {
             "pkg:deb/debian/node-open": 1
         },
@@ -33131,6 +33160,9 @@
         "pkg:otp/asn1?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
             "pkg:deb/debian/erlang": 1
         },
+        "pkg:otp/compiler?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
+            "pkg:deb/debian/erlang": 1
+        },
         "pkg:otp/eldap?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
             "pkg:deb/debian/erlang": 1
         },
@@ -33141,7 +33173,7 @@
             "pkg:deb/debian/erlang": 1
         },
         "pkg:otp/erts?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
-            "pkg:deb/debian/erlang": 10
+            "pkg:deb/debian/erlang": 12
         },
         "pkg:otp/ftp?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
             "pkg:deb/debian/erlang": 1
@@ -33164,7 +33196,7 @@
             "pkg:deb/debian/elixir-lang": 1
         },
         "pkg:otp/public_key?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
-            "pkg:deb/debian/erlang": 5
+            "pkg:deb/debian/erlang": 6
         },
         "pkg:otp/rebar3?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Frebar3\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Frebar3.git": {
             "pkg:deb/debian/erlang": 1,
@@ -33175,10 +33207,10 @@
             "pkg:deb/debian/erlang": 2
         },
         "pkg:otp/ssh?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
-            "pkg:deb/debian/erlang": 12
+            "pkg:deb/debian/erlang": 13
         },
         "pkg:otp/ssl?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
-            "pkg:deb/debian/erlang": 12
+            "pkg:deb/debian/erlang": 13
         },
         "pkg:otp/stdlib?repository_url=https:%2F%2Fgithub.com%2Ferlang%2Fotp\u0026vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ferlang%2Fotp.git": {
             "pkg:deb/debian/erlang": 4,
@@ -33388,7 +33420,7 @@
             "pkg:deb/debian/qpid-proton": 4
         },
         "pkg:software-id/erlang.org/otp": {
-            "pkg:deb/debian/erlang": 68,
+            "pkg:deb/debian/erlang": 74,
             "pkg:deb/debian/erlang-hex": 1,
             "pkg:deb/debian/rebar3": 1
         },
