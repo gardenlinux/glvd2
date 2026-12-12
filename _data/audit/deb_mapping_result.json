@@ -2527,6 +2527,9 @@
         "\"beetbox\":\"beets\"": {
             "pkg:deb/debian/beets": 1
         },
+        "\"belledonnecommunications\":\"linphone-sdk\"": {
+            "pkg:deb/debian/mediastreamer2": 1
+        },
         "\"bencollins\":\"jwt_c_library\"": {
             "pkg:deb/debian/libjwt": 1
         },
@@ -3564,6 +3567,9 @@
         "\"davegamble/cjson\":\"cjson\"": {
             "pkg:deb/debian/cjson": 1
         },
+        "\"david-a-wheeler\":\"flawfinder\"": {
+            "pkg:deb/debian/flawfinder": 1
+        },
         "\"davidfstr\":\"rdiscount\"": {
             "pkg:deb/debian/discount": 1
         },
@@ -4252,6 +4258,9 @@
         },
         "\"enterprisedb\":\"pglogical\"": {
             "pkg:deb/debian/pglogical": 5
+        },
+        "\"enterprisedb\":\"pldebugger\"": {
+            "pkg:deb/debian/pldebugger": 1
         },
         "\"enterprisedb\":\"repmgr\"": {
             "pkg:deb/debian/repmgr": 3
@@ -8105,7 +8114,7 @@
             "pkg:deb/debian/weasyprint": 5
         },
         "\"kpdecker\":\"jsdiff\"": {
-            "pkg:deb/debian/node-diff": 1
+            "pkg:deb/debian/node-diff": 2
         },
         "\"kriszyp\":\"kriszyp/json-schema\"": {
             "pkg:deb/debian/node-json-schema": 1
@@ -8290,6 +8299,9 @@
             "pkg:deb/debian/libcoap": 3,
             "pkg:deb/debian/libcoap2": 3,
             "pkg:deb/debian/libcoap3": 5
+        },
+        "\"libcsp\":\"libcsp\"": {
+            "pkg:deb/debian/libscp": 1
         },
         "\"libdata-uuid-perl\":\"libdata-uuid-perl\"": {
             "pkg:deb/debian/libdata-uuid-perl": 1
@@ -14987,7 +14999,7 @@
             "pkg:deb/debian/prosody": 4
         },
         "\"protobufjs\":\"protobuf.js\"": {
-            "pkg:deb/debian/node-protobufjs": 14
+            "pkg:deb/debian/node-protobufjs": 18
         },
         "\"protobufjs\":\"protobufjs\"": {
             "pkg:deb/debian/node-protobufjs": 1
@@ -15406,6 +15418,9 @@
         "\"qos.ch\":\"logback\"": {
             "pkg:deb/debian/logback": 1
         },
+        "\"qpdf\":\"qpdf\"": {
+            "pkg:deb/debian/qpdf": 1
+        },
         "\"qpdf_project\":\"qpdf\"": {
             "pkg:deb/debian/qpdf": 1
         },
@@ -15421,10 +15436,12 @@
             "pkg:deb/debian/qt3d-opensource-src": 1,
             "pkg:deb/debian/qt6-3d": 1,
             "pkg:deb/debian/qt6-base": 1,
+            "pkg:deb/debian/qt6-connectivity": 1,
             "pkg:deb/debian/qt6-httpserver": 1,
             "pkg:deb/debian/qt6-multimedia": 1,
             "pkg:deb/debian/qt6-websockets": 2,
             "pkg:deb/debian/qtbase-opensource-src": 1,
+            "pkg:deb/debian/qtconnectivity-opensource-src": 1,
             "pkg:deb/debian/qtwebsockets-opensource-src": 2
         },
         "\"qt\":\"qt insight tracker\"": {
@@ -16157,7 +16174,7 @@
             "pkg:deb/debian/rhonabwy": 1
         },
         "\"ribose\":\"rnp\"": {
-            "pkg:deb/debian/rnp": 7
+            "pkg:deb/debian/rnp": 18
         },
         "\"rjarry\":\"aerc\"": {
             "pkg:deb/debian/aerc": 1
@@ -20075,7 +20092,7 @@
             "pkg:deb/debian/wpa": 1
         },
         "\"w1.fi\":\"wpa_supplicant\"": {
-            "pkg:deb/debian/wpa": 2
+            "pkg:deb/debian/wpa": 3
         },
         "\"warmcat\":\"libwebsocket\"": {
             "pkg:deb/debian/libwebsockets": 1
@@ -22811,6 +22828,9 @@
         "cpe:2.3:a:kovidgoyal:kitty:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/kitty": 7
         },
+        "cpe:2.3:a:kpdecker:jsdiff:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/node-diff": 1
+        },
         "cpe:2.3:a:kubernetes:kubelet:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/kubernetes": 2
         },
@@ -24317,7 +24337,7 @@
             "pkg:deb/debian/logback": 1
         },
         "cpe:2.3:a:qpdf_project:qpdf:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/qpdf": 1
+            "pkg:deb/debian/qpdf": 2
         },
         "cpe:2.3:a:qt:qt3d:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/qt3d-opensource-src": 1,
@@ -24334,7 +24354,7 @@
             "pkg:deb/debian/qt6-3d": 1,
             "pkg:deb/debian/qt6-5compat": 9,
             "pkg:deb/debian/qt6-base": 22,
-            "pkg:deb/debian/qt6-connectivity": 2,
+            "pkg:deb/debian/qt6-connectivity": 3,
             "pkg:deb/debian/qt6-declarative": 4,
             "pkg:deb/debian/qt6-httpserver": 1,
             "pkg:deb/debian/qt6-imageformats": 1,
@@ -24343,7 +24363,7 @@
             "pkg:deb/debian/qt6-websockets": 2,
             "pkg:deb/debian/qtbase-opensource-src": 25,
             "pkg:deb/debian/qtbase-opensource-src-gles": 7,
-            "pkg:deb/debian/qtconnectivity-opensource-src": 2,
+            "pkg:deb/debian/qtconnectivity-opensource-src": 3,
             "pkg:deb/debian/qtdeclarative-opensource-src": 2,
             "pkg:deb/debian/qtdeclarative-opensource-src-gles": 1,
             "pkg:deb/debian/qtimageformats-opensource-src": 1,
@@ -24362,6 +24382,10 @@
             "pkg:deb/debian/qt6-base": 10,
             "pkg:deb/debian/qtbase-opensource-src": 15,
             "pkg:deb/debian/qtbase-opensource-src-gles": 2
+        },
+        "cpe:2.3:a:qt:qtconnectivity:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/qt6-connectivity": 1,
+            "pkg:deb/debian/qtconnectivity-opensource-src": 1
         },
         "cpe:2.3:a:qt:qtdeclarative:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/qt6-declarative": 1
@@ -25174,7 +25198,7 @@
             "pkg:deb/debian/wpa": 1
         },
         "cpe:2.3:a:w1.fi:wpa_supplicant:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/wpa": 2
+            "pkg:deb/debian/wpa": 3
         },
         "cpe:2.3:a:warmcat:libwebsockets:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libwebsockets": 3
@@ -31800,6 +31824,9 @@
         "pkg:github/ArtifexSoftware/mupdf": {
             "pkg:deb/debian/mupdf": 2
         },
+        "pkg:github/BelledonneCommunications/linphone-sdk": {
+            "pkg:deb/debian/mediastreamer2": 1
+        },
         "pkg:github/Blosc/c-blosc2": {
             "pkg:deb/debian/c-blosc2": 1
         },
@@ -32408,6 +32435,9 @@
         },
         "pkg:github/pypy/pypy": {
             "pkg:deb/debian/pypy3": 1
+        },
+        "pkg:github/qpdf/qpdf": {
+            "pkg:deb/debian/qpdf": 1
         },
         "pkg:github/quickjs-ng/quickjs": {
             "pkg:deb/debian/quickjs-ng": 3
@@ -33074,6 +33104,9 @@
         },
         "pkg:npm/cookies": {
             "pkg:deb/debian/node-cookies": 1
+        },
+        "pkg:npm/diff": {
+            "pkg:deb/debian/node-diff": 1
         },
         "pkg:npm/dompurify": {
             "pkg:deb/debian/node-dompurify": 20

@@ -6133,6 +6133,14 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/flawfinder": {
+        "VendorProductIDs": [
+            "\"david-a-wheeler\":\"flawfinder\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/flexget": {
         "VendorProductIDs": [
             "\"flexget\":\"flexget\""
@@ -16527,6 +16535,14 @@
         ],
         "PackageURLs": null
     },
+    "pkg:deb/debian/libscp": {
+        "VendorProductIDs": [
+            "\"libcsp\":\"libcsp\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/libscram-java": {
         "VendorProductIDs": [
             "\"ongres\":\"scram\""
@@ -19075,6 +19091,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/mediastreamer2": {
+        "VendorProductIDs": [
+            "\"belledonnecommunications\":\"linphone-sdk\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/BelledonneCommunications/linphone-sdk"
+        ]
+    },
     "pkg:deb/debian/mediawiki": {
         "VendorProductIDs": [
             "\"guzzle\":\"guzzle\"",
@@ -21334,9 +21360,13 @@
         "VendorProductIDs": [
             "\"kpdecker\":\"jsdiff\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:kpdecker:jsdiff:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:npm/diff"
+        ]
     },
     "pkg:deb/debian/node-dompurify": {
         "VendorProductIDs": [
@@ -27243,6 +27273,14 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/pldebugger": {
+        "VendorProductIDs": [
+            "\"enterprisedb\":\"pldebugger\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/plexus-archiver": {
         "VendorProductIDs": [
             "\"codehaus\":\"plexus-archiver\""
@@ -29962,13 +30000,16 @@
     },
     "pkg:deb/debian/qpdf": {
         "VendorProductIDs": [
+            "\"qpdf\":\"qpdf\"",
             "\"qpdf_project\":\"qpdf\""
         ],
         "CPEs": [
             "cpe:2.3:a:qpdf_project:qpdf:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/qpdf/qpdf"
+        ]
     },
     "pkg:deb/debian/qpid-cpp": {
         "VendorProductIDs": [
@@ -30081,10 +30122,12 @@
     },
     "pkg:deb/debian/qt6-connectivity": {
         "VendorProductIDs": [
+            "\"qt\":\"qt framework\"",
             "\"qt\":\"qt\""
         ],
         "CPEs": [
-            "cpe:2.3:a:qt:qt:*:*:*:*:*:*:*:*"
+            "cpe:2.3:a:qt:qt:*:*:*:*:*:*:*:*",
+            "cpe:2.3:a:qt:qtconnectivity:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
         "PackageURLs": null
@@ -30198,10 +30241,12 @@
     },
     "pkg:deb/debian/qtconnectivity-opensource-src": {
         "VendorProductIDs": [
+            "\"qt\":\"qt framework\"",
             "\"qt\":\"qt\""
         ],
         "CPEs": [
-            "cpe:2.3:a:qt:qt:*:*:*:*:*:*:*:*"
+            "cpe:2.3:a:qt:qt:*:*:*:*:*:*:*:*",
+            "cpe:2.3:a:qt:qtconnectivity:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
         "PackageURLs": null
