@@ -11474,6 +11474,7 @@
             "\"https://github.com/canonical/lxd\":\"lxd\""
         ],
         "PackageURLs": [
+            "pkg:golang/github.com/lxc/incus/v6/cmd/incusd",
             "pkg:golang/github.com/lxc/incus/v7/cmd/incus",
             "pkg:golang/github.com/lxc/incus/v7/cmd/incusd"
         ]
@@ -17454,7 +17455,9 @@
         "PackageIDs": [
             "\"https://cpan.org/modules\":\"XML-LibXML\""
         ],
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:cpan/XML-LibXML"
+        ]
     },
     "pkg:deb/debian/libxml-parser-perl": {
         "VendorProductIDs": [
@@ -17464,7 +17467,9 @@
         "PackageIDs": [
             "\"https://cpan.org/modules\":\"XML-Parser\""
         ],
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:cpan/XML-Parser"
+        ]
     },
     "pkg:deb/debian/libxml-security-java": {
         "VendorProductIDs": [
@@ -29620,11 +29625,16 @@
     },
     "pkg:deb/debian/python-zeep": {
         "VendorProductIDs": [
-            "\"mvantellingen\":\"python-zeep\""
+            "\"mvantellingen\":\"python-zeep\"",
+            "\"mvantellingen\":\"zeep\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:python-zeep:zeep:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/zeep"
+        ]
     },
     "pkg:deb/debian/python-zeroconf": {
         "VendorProductIDs": [
@@ -33504,6 +33514,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/sane-airscan": {
+        "VendorProductIDs": [
+            "\"alexpevzner\":\"sane-airscan\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/alexpevzner/sane-airscan"
+        ]
+    },
     "pkg:deb/debian/sane-backends": {
         "VendorProductIDs": [
             "\"sane-project\":\"sane_backends\""
@@ -36183,6 +36203,16 @@
             "\"https://github.com/redhat-performance/tuned\":\"tuned\""
         ],
         "PackageURLs": null
+    },
+    "pkg:deb/debian/turbogears2": {
+        "VendorProductIDs": [
+            "\"turbogears\":\"tg2\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/turbogears2"
+        ]
     },
     "pkg:deb/debian/tuxguitar": {
         "VendorProductIDs": [
