@@ -13675,6 +13675,18 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/lhasa": {
+        "VendorProductIDs": [
+            "\"fragglet\":\"lhasa\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:lhasa_project:lhasa:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/fragglet/lhasa"
+        ]
+    },
     "pkg:deb/debian/lib3mf": {
         "VendorProductIDs": [
             "\"n/a\":\"3mf\""
@@ -17149,9 +17161,12 @@
     },
     "pkg:deb/debian/libtomcrypt": {
         "VendorProductIDs": [
+            "\"dropbear ssh project\":\"dropbear ssh\"",
             "\"openssl\":\"openssl\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": null
     },
@@ -29373,6 +29388,16 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/python-pymeasure": {
+        "VendorProductIDs": [
+            "\"pymeasure\":\"pymeasure\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/pymeasure"
+        ]
     },
     "pkg:deb/debian/python-pyramid": {
         "VendorProductIDs": [

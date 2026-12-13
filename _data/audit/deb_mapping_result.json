@@ -2385,7 +2385,7 @@
             "pkg:deb/debian/rust-astral-tokio-tar": 3
         },
         "\"astral-sh\":\"uv\"": {
-            "pkg:deb/debian/uv": 7
+            "pkg:deb/debian/uv": 8
         },
         "\"astropy\":\"astropy\"": {
             "pkg:deb/debian/astropy": 1
@@ -3996,7 +3996,8 @@
             "pkg:deb/debian/liblist-someutils-xs-perl": 1
         },
         "\"dropbear ssh project\":\"dropbear ssh\"": {
-            "pkg:deb/debian/dropbear": 2
+            "pkg:deb/debian/dropbear": 2,
+            "pkg:deb/debian/libtomcrypt": 1
         },
         "\"droundy\":\"append-only-vec\"": {
             "pkg:deb/debian/rust-append-only-vec": 1
@@ -4290,7 +4291,7 @@
             "pkg:deb/debian/fastdds": 1
         },
         "\"eprosima\":\"fast-dds\"": {
-            "pkg:deb/debian/fastdds": 37
+            "pkg:deb/debian/fastdds": 38
         },
         "\"eprosima\":\"fast_dds\"": {
             "pkg:deb/debian/fastdds": 6
@@ -4755,6 +4756,9 @@
         },
         "\"fractal\":\"string::compare::constanttime\"": {
             "pkg:deb/debian/libstring-compare-constanttime-perl": 1
+        },
+        "\"fragglet\":\"lhasa\"": {
+            "pkg:deb/debian/lhasa": 1
         },
         "\"free software foundation\":\"grub-legacy\"": {
             "pkg:deb/debian/grub": 1
@@ -15207,6 +15211,9 @@
         "\"pymatgen\":\"pymatgen\"": {
             "pkg:deb/debian/pymatgen": 2
         },
+        "\"pymeasure\":\"pymeasure\"": {
+            "pkg:deb/debian/python-pymeasure": 1
+        },
         "\"pymumu\":\"smartdns\"": {
             "pkg:deb/debian/smartdns": 1
         },
@@ -19202,7 +19209,7 @@
             "pkg:deb/debian/nodejs": 1
         },
         "\"thephpleague\":\"commonmark\"": {
-            "pkg:deb/debian/php-league-commonmark": 20
+            "pkg:deb/debian/php-league-commonmark": 21
         },
         "\"thephpleague\":\"flysystem\"": {
             "pkg:deb/debian/php-league-flysystem": 2
@@ -21797,7 +21804,8 @@
             "pkg:deb/debian/python-kafka": 2
         },
         "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/dropbear": 2
+            "pkg:deb/debian/dropbear": 2,
+            "pkg:deb/debian/libtomcrypt": 1
         },
         "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/drupal7": 2
@@ -22898,6 +22906,9 @@
         },
         "cpe:2.3:a:lepture:authlib:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/python-authlib": 1
+        },
+        "cpe:2.3:a:lhasa_project:lhasa:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/lhasa": 1
         },
         "cpe:2.3:a:libaom:libaom:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/aom": 1
@@ -25018,7 +25029,7 @@
             "pkg:deb/debian/nodejs": 1
         },
         "cpe:2.3:a:thephpleague:commonmark:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/php-league-commonmark": 15
+            "pkg:deb/debian/php-league-commonmark": 16
         },
         "cpe:2.3:a:theupdateframework:go-tuf:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/golang-github-endophage-gotuf": 1,
@@ -32128,6 +32139,9 @@
         "pkg:github/fontforge/fontforge": {
             "pkg:deb/debian/fontforge": 2
         },
+        "pkg:github/fragglet/lhasa": {
+            "pkg:deb/debian/lhasa": 1
+        },
         "pkg:github/freeDiameter/freeDiameter": {
             "pkg:deb/debian/freediameter": 2
         },
@@ -33524,6 +33538,9 @@
         "pkg:pypi/pyload-ng": {
             "pkg:deb/debian/pyload": 7
         },
+        "pkg:pypi/pymeasure": {
+            "pkg:deb/debian/python-pymeasure": 1
+        },
         "pkg:pypi/pymupdf": {
             "pkg:deb/debian/pymupdf": 1
         },
@@ -33583,7 +33600,7 @@
             "pkg:deb/debian/ujson": 1
         },
         "pkg:pypi/uv": {
-            "pkg:deb/debian/uv": 3
+            "pkg:deb/debian/uv": 4
         },
         "pkg:pypi/vllm": {
             "pkg:deb/debian/vllm": 57
