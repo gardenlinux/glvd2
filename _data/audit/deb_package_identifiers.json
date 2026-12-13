@@ -69,6 +69,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/a2ps": {
+        "VendorProductIDs": [
+            "\"gnu\":\"a2ps\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:gnu:a2ps:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/aardvark-dns": {
         "VendorProductIDs": [
             "\"containers\":\"aardvark-dns\""
@@ -9099,14 +9109,19 @@
     },
     "pkg:deb/debian/golang-github-gin-gonic-gin": {
         "VendorProductIDs": [
+            "\"gin-gonic\":\"gin\"",
             "\"github.com/gin-gonic/gin\":\"github.com/gin-gonic/gin\"",
             "\"n/a\":\"github.com/gin-gonic/gin\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:gin-gonic:gin:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": [
             "\"https://pkg.go.dev\":\"github.com/gin-gonic/gin\""
         ],
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:golang/github.com/gin-gonic/gin"
+        ]
     },
     "pkg:deb/debian/golang-github-go-chi-chi": {
         "VendorProductIDs": [
@@ -32613,8 +32628,6 @@
         "PackageURLs": [
             "pkg:cargo/gitoxide",
             "pkg:cargo/gix",
-            "pkg:cargo/gix-config",
-            "pkg:cargo/gix-submodule",
             "pkg:cargo/gix-validate"
         ]
     },
@@ -32635,15 +32648,10 @@
         "VendorProductIDs": [
             "\"gitoxidelabs\":\"gitoxide\""
         ],
-        "CPEs": [
-            "cpe:2.3:a:gitoxidelabs:gitoxide:*:*:*:*:*:*:*:*"
-        ],
+        "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": [
-            "pkg:cargo/gix",
-            "pkg:cargo/gix-config",
-            "pkg:cargo/gix-submodule",
-            "pkg:cargo/gix-validate"
+            "pkg:cargo/gix"
         ]
     },
     "pkg:deb/debian/rust-gix-credentials": {
@@ -32776,10 +32784,7 @@
         "PackageIDs": null,
         "PackageURLs": [
             "pkg:cargo/gitoxide",
-            "pkg:cargo/gix",
-            "pkg:cargo/gix-config",
-            "pkg:cargo/gix-submodule",
-            "pkg:cargo/gix-validate"
+            "pkg:cargo/gix"
         ]
     },
     "pkg:deb/debian/rust-gix-transport": {
@@ -32820,8 +32825,6 @@
         "PackageIDs": null,
         "PackageURLs": [
             "pkg:cargo/gix",
-            "pkg:cargo/gix-config",
-            "pkg:cargo/gix-submodule",
             "pkg:cargo/gix-validate"
         ]
     },
@@ -34911,6 +34914,18 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/strawberry-graphql": {
+        "VendorProductIDs": [
+            "\"strawberry-graphql\":\"strawberry\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:strawberry:strawberry_graphql:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/strawberry-graphql"
+        ]
     },
     "pkg:deb/debian/streamlink": {
         "VendorProductIDs": [

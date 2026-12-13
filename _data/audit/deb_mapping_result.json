@@ -362,7 +362,7 @@
             "pkg:deb/debian/antiword": 2
         },
         "\"adulau\":\"ssldump\"": {
-            "pkg:deb/debian/ssldump": 1
+            "pkg:deb/debian/ssldump": 2
         },
         "\"aertherwide\":\"exiftags\"": {
             "pkg:deb/debian/exiftags": 1
@@ -4600,7 +4600,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 261
+            "pkg:deb/debian/ffmpeg": 262
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -5005,6 +5005,9 @@
         "\"gin-contrib\":\"cors\"": {
             "pkg:deb/debian/golang-github-gin-contrib-cors": 1
         },
+        "\"gin-gonic\":\"gin\"": {
+            "pkg:deb/debian/golang-github-gin-gonic-gin": 1
+        },
         "\"git\":\"git\"": {
             "pkg:deb/debian/git": 30
         },
@@ -5157,7 +5160,7 @@
             "pkg:deb/debian/rust-gix-submodule": 1
         },
         "\"gitoxidelabs\":\"gitoxide\"": {
-            "pkg:deb/debian/rust-gix": 5,
+            "pkg:deb/debian/rust-gix": 6,
             "pkg:deb/debian/rust-gix-commitgraph": 1,
             "pkg:deb/debian/rust-gix-config": 1,
             "pkg:deb/debian/rust-gix-credentials": 1,
@@ -5217,7 +5220,7 @@
             "pkg:deb/debian/glpi": 2
         },
         "\"glpi-project\":\"glpi\"": {
-            "pkg:deb/debian/glpi": 185
+            "pkg:deb/debian/glpi": 186
         },
         "\"glpi-project\":\"glpi-agent\"": {
             "pkg:deb/debian/glpi": 3
@@ -5378,6 +5381,9 @@
         },
         "\"gnu wget\":\"wget\"": {
             "pkg:deb/debian/wget": 1
+        },
+        "\"gnu\":\"a2ps\"": {
+            "pkg:deb/debian/a2ps": 1
         },
         "\"gnu\":\"aspell\"": {
             "pkg:deb/debian/aspell": 4
@@ -8266,7 +8272,7 @@
             "pkg:deb/debian/python-authlib": 1
         },
         "\"lepture\":\"mistune\"": {
-            "pkg:deb/debian/mistune": 30
+            "pkg:deb/debian/mistune": 31
         },
         "\"letodms\":\"letodms\"": {
             "pkg:deb/debian/letodms": 2
@@ -8755,7 +8761,7 @@
             "pkg:deb/debian/lwip": 1
         },
         "\"lxc\":\"incus\"": {
-            "pkg:deb/debian/incus": 108,
+            "pkg:deb/debian/incus": 114,
             "pkg:deb/debian/lxd": 20
         },
         "\"lxc\":\"lxc\"": {
@@ -9393,7 +9399,7 @@
         },
         "\"moby\":\"buildkit\"": {
             "pkg:deb/debian/docker.io": 2,
-            "pkg:deb/debian/golang-github-moby-buildkit": 33
+            "pkg:deb/debian/golang-github-moby-buildkit": 36
         },
         "\"moby\":\"docker engine\"": {
             "pkg:deb/debian/docker.io": 1
@@ -13415,7 +13421,7 @@
             "pkg:deb/debian/nvidia-open-gpu-kernel-modules": 1
         },
         "\"nvm-sh\":\"nvm\"": {
-            "pkg:deb/debian/nvm": 12
+            "pkg:deb/debian/nvm": 22
         },
         "\"nwaples\":\"rardecode\"": {
             "pkg:deb/debian/golang-github-nwaples-rardecode": 1
@@ -13679,7 +13685,7 @@
             "pkg:deb/debian/pdns-recursor": 3
         },
         "\"open5gs\":\"open5gs\"": {
-            "pkg:deb/debian/open5gs": 21
+            "pkg:deb/debian/open5gs": 24
         },
         "\"open62541 project / o6 automation gmbh\":\"open62541\"": {
             "pkg:deb/debian/open62541": 2
@@ -18362,6 +18368,9 @@
         "\"str4d\":\"ed25519-java\"": {
             "pkg:deb/debian/libeddsa-java": 1
         },
+        "\"strawberry-graphql\":\"strawberry\"": {
+            "pkg:deb/debian/strawberry-graphql": 10
+        },
         "\"streamlink\":\"streamlink\"": {
             "pkg:deb/debian/streamlink": 2
         },
@@ -19187,7 +19196,7 @@
             "pkg:deb/debian/nodejs": 1
         },
         "\"thephpleague\":\"commonmark\"": {
-            "pkg:deb/debian/php-league-commonmark": 18
+            "pkg:deb/debian/php-league-commonmark": 20
         },
         "\"thephpleague\":\"flysystem\"": {
             "pkg:deb/debian/php-league-flysystem": 2
@@ -20022,7 +20031,7 @@
             "pkg:deb/debian/vllm": 2
         },
         "\"vllm-project\":\"vllm\"": {
-            "pkg:deb/debian/vllm": 137
+            "pkg:deb/debian/vllm": 138
         },
         "\"vllm-project\":\"vllm-project/vllm\"": {
             "pkg:deb/debian/vllm": 4
@@ -20971,7 +20980,7 @@
             "pkg:deb/debian/adplug": 3
         },
         "cpe:2.3:a:adulau:ssldump:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ssldump": 1
+            "pkg:deb/debian/ssldump": 2
         },
         "cpe:2.3:a:aertherwide:exiftags:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/exiftags": 1
@@ -21946,7 +21955,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ffmpeg": 243
+            "pkg:deb/debian/ffmpeg": 244
         },
         "cpe:2.3:a:filezilla-project:filezilla_client:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/filezilla": 1
@@ -22107,6 +22116,9 @@
         "cpe:2.3:a:gin-contrib:cors:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/golang-github-gin-contrib-cors": 1
         },
+        "cpe:2.3:a:gin-gonic:gin:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/golang-github-gin-gonic-gin": 1
+        },
         "cpe:2.3:a:git-ecosystem:git-credential-manager:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/git-credential-manager": 1
         },
@@ -22140,15 +22152,14 @@
         "cpe:2.3:a:gitoxidelabs:gitoxide:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/rust-gix": 5,
             "pkg:deb/debian/rust-gix-commitgraph": 1,
-            "pkg:deb/debian/rust-gix-config": 1,
             "pkg:deb/debian/rust-gix-credentials": 1,
             "pkg:deb/debian/rust-gix-fs": 2,
             "pkg:deb/debian/rust-gix-pack": 1,
             "pkg:deb/debian/rust-gix-packetline": 1,
-            "pkg:deb/debian/rust-gix-submodule": 2,
+            "pkg:deb/debian/rust-gix-submodule": 1,
             "pkg:deb/debian/rust-gix-transport": 2,
             "pkg:deb/debian/rust-gix-url": 1,
-            "pkg:deb/debian/rust-gix-validate": 2,
+            "pkg:deb/debian/rust-gix-validate": 1,
             "pkg:deb/debian/rust-gix-worktree-state": 1
         },
         "cpe:2.3:a:gitoxidelabs:gix-transport:*:*:*:*:*:*:*:*": {
@@ -22167,7 +22178,7 @@
             "pkg:deb/debian/gleam": 6
         },
         "cpe:2.3:a:glpi-project:glpi:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/glpi": 21
+            "pkg:deb/debian/glpi": 22
         },
         "cpe:2.3:a:glpi-project:glpi_agent:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/glpi": 1
@@ -22196,6 +22207,9 @@
         },
         "cpe:2.3:a:gnome_maps:gnome_maps:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gnome-maps": 1
+        },
+        "cpe:2.3:a:gnu:a2ps:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/a2ps": 1
         },
         "cpe:2.3:a:gnu:aspell:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/aspell": 2
@@ -23020,7 +23034,7 @@
             "pkg:deb/debian/ofono": 2
         },
         "cpe:2.3:a:linuxcontainers:incus:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/incus": 51
+            "pkg:deb/debian/incus": 57
         },
         "cpe:2.3:a:linuxfoundation:onnx:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/onnx": 1
@@ -23224,7 +23238,7 @@
             "pkg:deb/debian/misp": 2
         },
         "cpe:2.3:a:mistune_project:mistune:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/mistune": 11
+            "pkg:deb/debian/mistune": 12
         },
         "cpe:2.3:a:mit:kerberos_5:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/krb5": 6
@@ -23717,7 +23731,7 @@
             "pkg:deb/debian/dovecot": 1
         },
         "cpe:2.3:a:open5gs:open5gs:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/open5gs": 129
+            "pkg:deb/debian/open5gs": 132
         },
         "cpe:2.3:a:open62541:open62541:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/open62541": 6
@@ -24864,6 +24878,9 @@
         "cpe:2.3:a:steveklabnik:request_store:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ruby-request-store": 1
         },
+        "cpe:2.3:a:strawberry:strawberry_graphql:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/strawberry-graphql": 1
+        },
         "cpe:2.3:a:strongswan:strongswan:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/strongswan": 14
         },
@@ -24983,7 +25000,7 @@
             "pkg:deb/debian/nodejs": 1
         },
         "cpe:2.3:a:thephpleague:commonmark:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/php-league-commonmark": 13
+            "pkg:deb/debian/php-league-commonmark": 15
         },
         "cpe:2.3:a:theupdateframework:go-tuf:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/golang-github-endophage-gotuf": 1,
@@ -25180,7 +25197,7 @@
             "pkg:deb/debian/vllm": 11
         },
         "cpe:2.3:a:vllm:vllm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vllm": 58
+            "pkg:deb/debian/vllm": 59
         },
         "cpe:2.3:a:vmware:spring:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libspring-java": 1
@@ -25646,7 +25663,7 @@
             "pkg:deb/debian/libcap2": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"389-ds-base\"": {
-            "pkg:deb/debian/389-ds-base": 49
+            "pkg:deb/debian/389-ds-base": 51
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ImageMagick\"": {
             "pkg:deb/debian/imagemagick": 21
@@ -31352,7 +31369,7 @@
             "pkg:deb/debian/rust-gix-submodule": 1
         },
         "pkg:cargo/gix": {
-            "pkg:deb/debian/rust-gix": 5,
+            "pkg:deb/debian/rust-gix": 6,
             "pkg:deb/debian/rust-gix-config": 1,
             "pkg:deb/debian/rust-gix-submodule": 2,
             "pkg:deb/debian/rust-gix-validate": 2,
@@ -31360,12 +31377,6 @@
         },
         "pkg:cargo/gix-commitgraph": {
             "pkg:deb/debian/rust-gix-commitgraph": 1
-        },
-        "pkg:cargo/gix-config": {
-            "pkg:deb/debian/rust-gix": 1,
-            "pkg:deb/debian/rust-gix-config": 1,
-            "pkg:deb/debian/rust-gix-submodule": 1,
-            "pkg:deb/debian/rust-gix-validate": 1
         },
         "pkg:cargo/gix-credentials": {
             "pkg:deb/debian/rust-gix-credentials": 1
@@ -31385,12 +31396,6 @@
         "pkg:cargo/gix-packetline": {
             "pkg:deb/debian/rust-gix-packetline": 1
         },
-        "pkg:cargo/gix-submodule": {
-            "pkg:deb/debian/rust-gix": 1,
-            "pkg:deb/debian/rust-gix-config": 1,
-            "pkg:deb/debian/rust-gix-submodule": 1,
-            "pkg:deb/debian/rust-gix-validate": 1
-        },
         "pkg:cargo/gix-transport": {
             "pkg:deb/debian/rust-gix-transport": 2,
             "pkg:deb/debian/rust-gix-url": 1
@@ -31400,10 +31405,8 @@
             "pkg:deb/debian/rust-gix-url": 1
         },
         "pkg:cargo/gix-validate": {
-            "pkg:deb/debian/rust-gix": 2,
-            "pkg:deb/debian/rust-gix-config": 1,
-            "pkg:deb/debian/rust-gix-submodule": 1,
-            "pkg:deb/debian/rust-gix-validate": 2
+            "pkg:deb/debian/rust-gix": 1,
+            "pkg:deb/debian/rust-gix-validate": 1
         },
         "pkg:cargo/gix-worktree": {
             "pkg:deb/debian/rust-gix-worktree-state": 1
@@ -31518,7 +31521,7 @@
             "pkg:deb/debian/php-getid3": 2
         },
         "pkg:composer/league/commonmark": {
-            "pkg:deb/debian/php-league-commonmark": 12
+            "pkg:deb/debian/php-league-commonmark": 14
         },
         "pkg:composer/limesurvey/limesurvey": {
             "pkg:deb/debian/limesurvey": 3
@@ -32081,7 +32084,7 @@
             "pkg:deb/debian/elixir-ex-aws": 1
         },
         "pkg:github/ffmpeg/ffmpeg": {
-            "pkg:deb/debian/ffmpeg": 183
+            "pkg:deb/debian/ffmpeg": 184
         },
         "pkg:github/fltk/fltk": {
             "pkg:deb/debian/fltk1.1": 3,
@@ -32129,7 +32132,7 @@
             "pkg:deb/debian/gleam": 6
         },
         "pkg:github/glpi-project/glpi": {
-            "pkg:deb/debian/glpi": 4
+            "pkg:deb/debian/glpi": 5
         },
         "pkg:github/gnome/libxml2": {
             "pkg:deb/debian/libxml2": 4
@@ -32379,7 +32382,7 @@
             "pkg:deb/debian/ollama": 1
         },
         "pkg:github/open5gs/open5gs": {
-            "pkg:deb/debian/open5gs": 6
+            "pkg:deb/debian/open5gs": 9
         },
         "pkg:github/open62541/open62541": {
             "pkg:deb/debian/open62541": 1
@@ -32616,6 +32619,9 @@
         "pkg:golang/github.com/getkin/kin-openapi": {
             "pkg:deb/debian/golang-github-getkin-kin-openapi": 1
         },
+        "pkg:golang/github.com/gin-gonic/gin": {
+            "pkg:deb/debian/golang-github-gin-gonic-gin": 1
+        },
         "pkg:golang/github.com/go-chi/chi": {
             "pkg:deb/debian/golang-github-go-chi-chi": 1
         },
@@ -32644,7 +32650,7 @@
             "pkg:deb/debian/incus": 4
         },
         "pkg:golang/github.com/lxc/incus/v7/cmd/incusd": {
-            "pkg:deb/debian/incus": 63
+            "pkg:deb/debian/incus": 69
         },
         "pkg:golang/github.com/oauth2-proxy/oauth2-proxy/v7": {
             "pkg:deb/debian/oauth2-proxy": 1
@@ -33434,7 +33440,7 @@
             "pkg:deb/debian/matrix-synapse": 1
         },
         "pkg:pypi/mistune": {
-            "pkg:deb/debian/mistune": 11
+            "pkg:deb/debian/mistune": 12
         },
         "pkg:pypi/mopidy": {
             "pkg:deb/debian/mopidy": 1
@@ -33509,6 +33515,9 @@
         "pkg:pypi/starlette": {
             "pkg:deb/debian/starlette": 1
         },
+        "pkg:pypi/strawberry-graphql": {
+            "pkg:deb/debian/strawberry-graphql": 1
+        },
         "pkg:pypi/svglib": {
             "pkg:deb/debian/python-svglib": 1
         },
@@ -33537,7 +33546,7 @@
             "pkg:deb/debian/uv": 3
         },
         "pkg:pypi/vllm": {
-            "pkg:deb/debian/vllm": 56
+            "pkg:deb/debian/vllm": 57
         },
         "pkg:pypi/wcmatch": {
             "pkg:deb/debian/python-wcmatch": 1
