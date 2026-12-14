@@ -2354,6 +2354,9 @@
         "\"artifex\":\"ghostxps\"": {
             "pkg:deb/debian/ghostscript": 1
         },
+        "\"artifex\":\"mujs\"": {
+            "pkg:deb/debian/mujs": 1
+        },
         "\"artifex\":\"mupdf\"": {
             "pkg:deb/debian/mupdf": 5
         },
@@ -2597,7 +2600,7 @@
             "pkg:deb/debian/binutils": 1
         },
         "\"binwiederhier\":\"ntfy\"": {
-            "pkg:deb/debian/ntfy": 2
+            "pkg:deb/debian/ntfy": 4
         },
         "\"biopython\":\"biopython\"": {
             "pkg:deb/debian/python-biopython": 1
@@ -3007,6 +3010,9 @@
         },
         "\"cbeust\":\"testng\"": {
             "pkg:deb/debian/testng": 1
+        },
+        "\"celery\":\"celery\"": {
+            "pkg:deb/debian/celery": 1
         },
         "\"centos\":\"centos\"": {
             "pkg:deb/debian/linux": 1
@@ -4607,7 +4613,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 263
+            "pkg:deb/debian/ffmpeg": 291
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -5651,15 +5657,9 @@
             "pkg:deb/debian/golang-1.23": 1
         },
         "\"go standard library\":\"encoding/json\"": {
-            "pkg:deb/debian/golang-1.19": 1,
-            "pkg:deb/debian/golang-1.24": 1,
-            "pkg:deb/debian/golang-1.26": 1,
             "pkg:deb/debian/golang-1.27": 1
         },
         "\"go standard library\":\"encoding/json/v2\"": {
-            "pkg:deb/debian/golang-1.19": 1,
-            "pkg:deb/debian/golang-1.24": 1,
-            "pkg:deb/debian/golang-1.26": 1,
             "pkg:deb/debian/golang-1.27": 1
         },
         "\"go standard library\":\"encoding/pem\"": {
@@ -11128,7 +11128,7 @@
             "pkg:deb/debian/libpng1.6": 1
         },
         "\"n/a\":\"libraw\"": {
-            "pkg:deb/debian/libraw": 26
+            "pkg:deb/debian/libraw": 27
         },
         "\"n/a\":\"librecad\"": {
             "pkg:deb/debian/librecad": 3
@@ -14159,6 +14159,7 @@
             "pkg:deb/debian/openjdk-25": 75,
             "pkg:deb/debian/openjdk-26": 10,
             "pkg:deb/debian/openjdk-27": 51,
+            "pkg:deb/debian/openjdk-7": 1,
             "pkg:deb/debian/openjdk-8": 86,
             "pkg:deb/debian/openjfx": 3
         },
@@ -19580,7 +19581,7 @@
             "pkg:deb/debian/turbogears2": 1
         },
         "\"turbogears\":\"tg2\"": {
-            "pkg:deb/debian/turbogears2": 2
+            "pkg:deb/debian/turbogears2": 3
         },
         "\"tuxera\":\"ntfs-3g\"": {
             "pkg:deb/debian/ntfs-3g": 2
@@ -20394,7 +20395,7 @@
             "pkg:deb/debian/wireshark": 2
         },
         "\"wireshark foundation\":\"wireshark\"": {
-            "pkg:deb/debian/wireshark": 222
+            "pkg:deb/debian/wireshark": 223
         },
         "\"wireshark\":\"wireshark\"": {
             "pkg:deb/debian/wireshark": 11
@@ -21329,7 +21330,7 @@
             "pkg:deb/debian/ghostscript": 16
         },
         "cpe:2.3:a:artifex:mujs:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/mujs": 1
+            "pkg:deb/debian/mujs": 2
         },
         "cpe:2.3:a:artifex:mupdf:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mupdf": 8
@@ -21550,6 +21551,9 @@
         },
         "cpe:2.3:a:ccextractor:ccextractor:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ccextractor": 2
+        },
+        "cpe:2.3:a:celeryproject:celery:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/celery": 1
         },
         "cpe:2.3:a:cesanta:mongoose:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mongoose": 12,
@@ -22988,7 +22992,7 @@
             "pkg:deb/debian/libpng1.6": 1
         },
         "cpe:2.3:a:libraw:libraw:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/libraw": 8
+            "pkg:deb/debian/libraw": 9
         },
         "cpe:2.3:a:librdf:raptor_rdf_syntax_library:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/raptor2": 3
@@ -29811,15 +29815,9 @@
             "pkg:deb/debian/golang-1.23": 1
         },
         "\"https://pkg.go.dev\":\"encoding/json\"": {
-            "pkg:deb/debian/golang-1.19": 1,
-            "pkg:deb/debian/golang-1.24": 1,
-            "pkg:deb/debian/golang-1.26": 1,
             "pkg:deb/debian/golang-1.27": 1
         },
         "\"https://pkg.go.dev\":\"encoding/json/v2\"": {
-            "pkg:deb/debian/golang-1.19": 1,
-            "pkg:deb/debian/golang-1.24": 1,
-            "pkg:deb/debian/golang-1.26": 1,
             "pkg:deb/debian/golang-1.27": 1
         },
         "\"https://pkg.go.dev\":\"encoding/pem\"": {
@@ -32008,7 +32006,7 @@
             "pkg:deb/debian/erlang-idna": 1
         },
         "pkg:github/binwiederhier/ntfy": {
-            "pkg:deb/debian/ntfy": 1
+            "pkg:deb/debian/ntfy": 3
         },
         "pkg:github/bitwarden/server": {
             "pkg:deb/debian/bitwarden": 7
@@ -33430,6 +33428,9 @@
         "pkg:pypi/bleach": {
             "pkg:deb/debian/python-bleach": 2
         },
+        "pkg:pypi/celery": {
+            "pkg:deb/debian/celery": 1
+        },
         "pkg:pypi/crank": {
             "pkg:deb/debian/turbogears2": 1
         },
@@ -33594,7 +33595,7 @@
             "pkg:deb/debian/tryton-server": 3
         },
         "pkg:pypi/turbogears2": {
-            "pkg:deb/debian/turbogears2": 2
+            "pkg:deb/debian/turbogears2": 3
         },
         "pkg:pypi/ujson": {
             "pkg:deb/debian/ujson": 1

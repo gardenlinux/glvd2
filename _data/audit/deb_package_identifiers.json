@@ -2681,11 +2681,16 @@
     },
     "pkg:deb/debian/celery": {
         "VendorProductIDs": [
+            "\"celery\":\"celery\"",
             "\"n/a\":\"celery\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:celeryproject:celery:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/celery"
+        ]
     },
     "pkg:deb/debian/ceph": {
         "VendorProductIDs": [
@@ -8188,8 +8193,6 @@
             "\"go standard library\":\"database/sql\"",
             "\"go standard library\":\"encoding/asn1\"",
             "\"go standard library\":\"encoding/gob\"",
-            "\"go standard library\":\"encoding/json\"",
-            "\"go standard library\":\"encoding/json/v2\"",
             "\"go standard library\":\"encoding/pem\"",
             "\"go standard library\":\"encoding/xml\"",
             "\"go standard library\":\"go/build/constraint\"",
@@ -8260,8 +8263,6 @@
             "\"https://pkg.go.dev\":\"database/sql\"",
             "\"https://pkg.go.dev\":\"encoding/asn1\"",
             "\"https://pkg.go.dev\":\"encoding/gob\"",
-            "\"https://pkg.go.dev\":\"encoding/json\"",
-            "\"https://pkg.go.dev\":\"encoding/json/v2\"",
             "\"https://pkg.go.dev\":\"encoding/pem\"",
             "\"https://pkg.go.dev\":\"encoding/xml\"",
             "\"https://pkg.go.dev\":\"go/build/constraint\"",
@@ -8519,8 +8520,6 @@
             "\"go standard library\":\"crypto/x509\"",
             "\"go standard library\":\"database/sql\"",
             "\"go standard library\":\"encoding/asn1\"",
-            "\"go standard library\":\"encoding/json\"",
-            "\"go standard library\":\"encoding/json/v2\"",
             "\"go standard library\":\"encoding/pem\"",
             "\"go standard library\":\"encoding/xml\"",
             "\"go standard library\":\"html/template\"",
@@ -8563,8 +8562,6 @@
             "\"https://pkg.go.dev\":\"crypto/x509\"",
             "\"https://pkg.go.dev\":\"database/sql\"",
             "\"https://pkg.go.dev\":\"encoding/asn1\"",
-            "\"https://pkg.go.dev\":\"encoding/json\"",
-            "\"https://pkg.go.dev\":\"encoding/json/v2\"",
             "\"https://pkg.go.dev\":\"encoding/pem\"",
             "\"https://pkg.go.dev\":\"encoding/xml\"",
             "\"https://pkg.go.dev\":\"golang.org/x/mod/sumdb\"",
@@ -8658,8 +8655,6 @@
             "\"go standard library\":\"crypto/tls\"",
             "\"go standard library\":\"crypto/x509\"",
             "\"go standard library\":\"encoding/asn1\"",
-            "\"go standard library\":\"encoding/json\"",
-            "\"go standard library\":\"encoding/json/v2\"",
             "\"go standard library\":\"encoding/xml\"",
             "\"go standard library\":\"html/template\"",
             "\"go standard library\":\"internal/syscall/unix\"",
@@ -8692,8 +8687,6 @@
             "\"https://pkg.go.dev\":\"crypto/tls\"",
             "\"https://pkg.go.dev\":\"crypto/x509\"",
             "\"https://pkg.go.dev\":\"encoding/asn1\"",
-            "\"https://pkg.go.dev\":\"encoding/json\"",
-            "\"https://pkg.go.dev\":\"encoding/json/v2\"",
             "\"https://pkg.go.dev\":\"encoding/xml\"",
             "\"https://pkg.go.dev\":\"golang.org/x/mod/sumdb\"",
             "\"https://pkg.go.dev\":\"golang.org/x/mod/sumdb/tlog\"",
@@ -20028,6 +20021,7 @@
     "pkg:deb/debian/mujs": {
         "VendorProductIDs": [
             "\"artifex software\":\"mujs\"",
+            "\"artifex\":\"mujs\"",
             "\"mujs\":\"mujs\"",
             "\"n/a\":\"mujs\""
         ],
@@ -24722,6 +24716,7 @@
             "\"n/a\":\"java javase:6u131;7u121;8u112;javaseembedded:8u111\"",
             "\"n/a\":\"java javase:6u131;7u121;8u112;javaseembedded:8u111;jrockit:r28.3.12\"",
             "\"oracle corporation\":\"java\"",
+            "\"oracle corporation\":\"oracle java se\"",
             "\"oracle\":\"java se embedded\"",
             "\"oracle\":\"java se\"",
             "\"oracle\":\"jrockit\""
