@@ -6598,7 +6598,7 @@
             "pkg:deb/debian/h2database": 1
         },
         "\"h2o\":\"h2o\"": {
-            "pkg:deb/debian/h2o": 13
+            "pkg:deb/debian/h2o": 14
         },
         "\"h2o\":\"picotls\"": {
             "pkg:deb/debian/picotls": 2
@@ -8102,7 +8102,7 @@
             "pkg:deb/debian/koji": 1
         },
         "\"konstanty bialkowski\":\"libmodplug\"": {
-            "pkg:deb/debian/libmodplug": 4
+            "pkg:deb/debian/libmodplug": 5
         },
         "\"konstanty\":\"libmodplug\"": {
             "pkg:deb/debian/libmodplug": 1
@@ -8626,7 +8626,7 @@
             "pkg:deb/debian/linux": 43
         },
         "\"linux\":\"linux\"": {
-            "pkg:deb/debian/linux": 21065,
+            "pkg:deb/debian/linux": 21057,
             "pkg:deb/debian/xen": 4
         },
         "\"linux\":\"linux_kernel\"": {
@@ -14047,7 +14047,7 @@
             "pkg:deb/debian/openvpn": 1
         },
         "\"openvpn\":\"openvpn\"": {
-            "pkg:deb/debian/openvpn": 33
+            "pkg:deb/debian/openvpn": 34
         },
         "\"openvpn\":\"openvpn2\"": {
             "pkg:deb/debian/openvpn": 1
@@ -18184,7 +18184,7 @@
             "pkg:deb/debian/ruby-protocol-http1": 1
         },
         "\"soerennb\":\"extplorer\"": {
-            "pkg:deb/debian/extplorer": 4
+            "pkg:deb/debian/extplorer": 5
         },
         "\"sound exchange\":\"libsox\"": {
             "pkg:deb/debian/sox": 1
@@ -21955,7 +21955,7 @@
             "pkg:deb/debian/node-express": 2
         },
         "cpe:2.3:a:extplorer:extplorer:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/extplorer": 2
+            "pkg:deb/debian/extplorer": 3
         },
         "cpe:2.3:a:eza:eza:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/rust-eza": 1
@@ -22873,7 +22873,7 @@
             "pkg:deb/debian/libmodplug": 1
         },
         "cpe:2.3:a:konstanty_bialkowski:libmodplug:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/libmodplug": 4
+            "pkg:deb/debian/libmodplug": 5
         },
         "cpe:2.3:a:kovidgoyal:calibre:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/calibre": 1
@@ -25696,7 +25696,7 @@
             "pkg:deb/debian/linux": 6
         },
         "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/linux": 21057
+            "pkg:deb/debian/linux": 21049
         },
         "cpe:2.3:o:linux_mint:xreader:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xreader": 2
@@ -27055,7 +27055,7 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 51
+            "pkg:deb/debian/qemu": 54
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
             "pkg:deb/debian/qemu": 50
@@ -31937,7 +31937,7 @@
             "pkg:deb/debian/imagemagick": 3
         },
         "pkg:github/Konstanty/libmodplug": {
-            "pkg:deb/debian/libmodplug": 3
+            "pkg:deb/debian/libmodplug": 4
         },
         "pkg:github/LASzip/LASzip": {
             "pkg:deb/debian/laszip": 1
