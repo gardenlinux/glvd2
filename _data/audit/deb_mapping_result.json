@@ -4984,7 +4984,7 @@
             "pkg:deb/debian/llama.cpp": 41
         },
         "\"ggml-org\":\"whisper.cpp\"": {
-            "pkg:deb/debian/whisper.cpp": 5
+            "pkg:deb/debian/whisper.cpp": 6
         },
         "\"ghidra\":\"ghidra\"": {
             "pkg:deb/debian/ghidra": 1
@@ -7173,7 +7173,7 @@
         },
         "\"imagemagick\":\"imagemagick\"": {
             "pkg:deb/debian/graphicsmagick": 5,
-            "pkg:deb/debian/imagemagick": 310
+            "pkg:deb/debian/imagemagick": 311
         },
         "\"immutable-js\":\"immutable-js\"": {
             "pkg:deb/debian/node-immutable": 3
@@ -8457,9 +8457,9 @@
             "pkg:deb/debian/retroarch": 2
         },
         "\"libsdl-org\":\"sdl_image\"": {
-            "pkg:deb/debian/libsdl2-image": 2,
-            "pkg:deb/debian/libsdl3-image": 3,
-            "pkg:deb/debian/sdl-image1.2": 2
+            "pkg:deb/debian/libsdl2-image": 4,
+            "pkg:deb/debian/libsdl3-image": 5,
+            "pkg:deb/debian/sdl-image1.2": 4
         },
         "\"libsdl-org\":\"sdl_mixer\"": {
             "pkg:deb/debian/libsdl3-mixer": 2
@@ -9392,7 +9392,7 @@
             "pkg:deb/debian/starman": 1
         },
         "\"mkj\":\"dropbear\"": {
-            "pkg:deb/debian/dropbear": 1
+            "pkg:deb/debian/dropbear": 2
         },
         "\"mkucej\":\"i-librarian-free\"": {
             "pkg:deb/debian/i-librarian": 2
@@ -10435,6 +10435,9 @@
         "\"n/a\":\"freediameter\"": {
             "pkg:deb/debian/freediameter": 1
         },
+        "\"n/a\":\"freeimage\"": {
+            "pkg:deb/debian/freeimage": 1
+        },
         "\"n/a\":\"freeradius\"": {
             "pkg:deb/debian/freeradius": 3
         },
@@ -11128,7 +11131,7 @@
             "pkg:deb/debian/libpng1.6": 1
         },
         "\"n/a\":\"libraw\"": {
-            "pkg:deb/debian/libraw": 27
+            "pkg:deb/debian/libraw": 28
         },
         "\"n/a\":\"librecad\"": {
             "pkg:deb/debian/librecad": 3
@@ -11480,6 +11483,9 @@
         "\"n/a\":\"nextcloud server\"": {
             "pkg:deb/debian/nextcloud": 6,
             "pkg:deb/debian/nextcloud-server": 34
+        },
+        "\"n/a\":\"nfdump\"": {
+            "pkg:deb/debian/nfdump": 1
         },
         "\"n/a\":\"nginx web server, nginx plus\"": {
             "pkg:deb/debian/nginx": 1
@@ -14805,6 +14811,9 @@
         },
         "\"plataformatec\":\"devise ruby gem\"": {
             "pkg:deb/debian/ruby-devise": 1
+        },
+        "\"plougher\":\"squashfs-tools\"": {
+            "pkg:deb/debian/squashfs-tools": 1
         },
         "\"pluginsglpi\":\"addressing\"": {
             "pkg:deb/debian/glpi": 1
@@ -19410,6 +19419,9 @@
         "\"tmux\":\"tmux\"": {
             "pkg:deb/debian/tmux": 1
         },
+        "\"tmuxinator\":\"tmuxinator\"": {
+            "pkg:deb/debian/tmuxinator": 4
+        },
         "\"tobyink\":\"sub::handlesvia\"": {
             "pkg:deb/debian/libsub-handlesvia-perl": 1
         },
@@ -20014,7 +20026,7 @@
             "pkg:deb/debian/vifm": 2
         },
         "\"vim\":\"vim\"": {
-            "pkg:deb/debian/vim": 74
+            "pkg:deb/debian/vim": 75
         },
         "\"vim\":\"vim/vim\"": {
             "pkg:deb/debian/vim": 159
@@ -22046,6 +22058,9 @@
         "cpe:2.3:a:freediameter:freediameter:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/freediameter": 2
         },
+        "cpe:2.3:a:freeimage:freeimage:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/freeimage": 1
+        },
         "cpe:2.3:a:freeimage_project:freeimage:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/freeimage": 23
         },
@@ -22116,7 +22131,7 @@
             "pkg:deb/debian/llama.cpp": 11
         },
         "cpe:2.3:a:ggml-org:whisper.cpp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/whisper.cpp": 4
+            "pkg:deb/debian/whisper.cpp": 5
         },
         "cpe:2.3:a:ggml:llama.cpp:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/llama.cpp": 22
@@ -22623,7 +22638,7 @@
         },
         "cpe:2.3:a:imagemagick:imagemagick:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/graphicsmagick": 4,
-            "pkg:deb/debian/imagemagick": 154
+            "pkg:deb/debian/imagemagick": 155
         },
         "cpe:2.3:a:influxdata:influxdb:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/influxdb": 1
@@ -22992,7 +23007,7 @@
             "pkg:deb/debian/libpng1.6": 1
         },
         "cpe:2.3:a:libraw:libraw:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/libraw": 9
+            "pkg:deb/debian/libraw": 10
         },
         "cpe:2.3:a:librdf:raptor_rdf_syntax_library:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/raptor2": 3
@@ -23005,6 +23020,11 @@
         },
         "cpe:2.3:a:libreoffice:libreoffice:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libreoffice": 1
+        },
+        "cpe:2.3:a:libsdl-org:sdl_image:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/libsdl2-image": 2,
+            "pkg:deb/debian/libsdl3-image": 2,
+            "pkg:deb/debian/sdl-image1.2": 2
         },
         "cpe:2.3:a:libsdl:sdl_image:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libsdl2-image": 1,
@@ -23517,6 +23537,9 @@
         },
         "cpe:2.3:a:nextcloud:server:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/nextcloud-server": 2
+        },
+        "cpe:2.3:a:nfdump:nfdump:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/nfdump": 1
         },
         "cpe:2.3:a:nghttp2:nghttp2:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/nghttp2": 2
@@ -24187,6 +24210,9 @@
         },
         "cpe:2.3:a:plantuml:plantuml:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/plantuml": 1
+        },
+        "cpe:2.3:a:plougher:squashfs-tools:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/squashfs-tools": 1
         },
         "cpe:2.3:a:pluxml:pluxml:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/pluxml": 2
@@ -25215,7 +25241,7 @@
             "pkg:deb/debian/vlc": 5
         },
         "cpe:2.3:a:vim:vim:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vim": 3
+            "pkg:deb/debian/vim": 4
         },
         "cpe:2.3:a:virtualenv:virtualenv:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/python-virtualenv": 1
@@ -28299,6 +28325,9 @@
         "\"https://cpan.org/modules\":\"IO-Socket-SSL\"": {
             "pkg:deb/debian/libio-socket-ssl-perl": 2
         },
+        "\"https://cpan.org/modules\":\"Image-ExifTool\"": {
+            "pkg:deb/debian/libimage-exiftool-perl": 1
+        },
         "\"https://cpan.org/modules\":\"Imager\"": {
             "pkg:deb/debian/libimager-perl": 11
         },
@@ -28438,7 +28467,7 @@
             "pkg:deb/debian/libtie-hash-regex-perl": 1
         },
         "\"https://cpan.org/modules\":\"TimeDate\"": {
-            "pkg:deb/debian/libtimedate-perl": 1
+            "pkg:deb/debian/libtimedate-perl": 3
         },
         "\"https://cpan.org/modules\":\"URI\"": {
             "pkg:deb/debian/liburi-perl": 1
@@ -31699,6 +31728,9 @@
         "pkg:cpan/IO-Socket-SSL": {
             "pkg:deb/debian/libio-socket-ssl-perl": 2
         },
+        "pkg:cpan/Image-ExifTool": {
+            "pkg:deb/debian/libimage-exiftool-perl": 1
+        },
         "pkg:cpan/Imager": {
             "pkg:deb/debian/libimager-perl": 7
         },
@@ -31775,7 +31807,7 @@
             "pkg:deb/debian/libtie-hash-regex-perl": 1
         },
         "pkg:cpan/TimeDate": {
-            "pkg:deb/debian/libtimedate-perl": 1
+            "pkg:deb/debian/libtimedate-perl": 3
         },
         "pkg:cpan/URI": {
             "pkg:deb/debian/liburi-perl": 1
@@ -31839,6 +31871,9 @@
         "pkg:gem/thrift": {
             "pkg:deb/debian/thrift": 3
         },
+        "pkg:gem/tmuxinator": {
+            "pkg:deb/debian/tmuxinator": 4
+        },
         "pkg:generic/libdca?vcs_url=git%2Bhttps://code.videolan.org/videolan/libdca.git": {
             "pkg:deb/debian/libdca": 2
         },
@@ -31899,7 +31934,7 @@
             "pkg:deb/debian/scrcpy": 1
         },
         "pkg:github/ImageMagick/ImageMagick": {
-            "pkg:deb/debian/imagemagick": 2
+            "pkg:deb/debian/imagemagick": 3
         },
         "pkg:github/Konstanty/libmodplug": {
             "pkg:deb/debian/libmodplug": 3
@@ -32359,6 +32394,9 @@
         "pkg:github/mircomir/jxrlib": {
             "pkg:deb/debian/jxrlib": 6
         },
+        "pkg:github/mkj/dropbear": {
+            "pkg:deb/debian/dropbear": 1
+        },
         "pkg:github/moodle/moodle": {
             "pkg:deb/debian/moodle": 4
         },
@@ -32600,7 +32638,7 @@
             "pkg:deb/debian/vlc": 2
         },
         "pkg:github/vim/vim": {
-            "pkg:deb/debian/vim": 1
+            "pkg:deb/debian/vim": 2
         },
         "pkg:github/vlang/v": {
             "pkg:deb/debian/vlang": 2

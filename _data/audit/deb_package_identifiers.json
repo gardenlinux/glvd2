@@ -4673,7 +4673,9 @@
         "PackageIDs": [
             "\"https://github.com/mkj/dropbear/\":\"dropbear\""
         ],
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/mkj/dropbear"
+        ]
     },
     "pkg:deb/debian/druid": {
         "VendorProductIDs": [
@@ -6453,9 +6455,11 @@
     "pkg:deb/debian/freeimage": {
         "VendorProductIDs": [
             "\"freeimage\":\"freeimage\"",
-            "\"freeimage_project\":\"freeimage\""
+            "\"freeimage_project\":\"freeimage\"",
+            "\"n/a\":\"freeimage\""
         ],
         "CPEs": [
+            "cpe:2.3:a:freeimage:freeimage:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:freeimage_project:freeimage:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": [
@@ -15298,8 +15302,12 @@
             "\"n/a\":\"exiftool\""
         ],
         "CPEs": null,
-        "PackageIDs": null,
-        "PackageURLs": null
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Image-ExifTool\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/Image-ExifTool"
+        ]
     },
     "pkg:deb/debian/libimager-perl": {
         "VendorProductIDs": [
@@ -16617,6 +16625,7 @@
             "\"talos\":\"simple direct media\""
         ],
         "CPEs": [
+            "cpe:2.3:a:libsdl-org:sdl_image:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:libsdl:sdl_image:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
@@ -16627,6 +16636,7 @@
             "\"libsdl-org\":\"sdl_image\""
         ],
         "CPEs": [
+            "cpe:2.3:a:libsdl-org:sdl_image:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:libsdl:sdl_image:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
@@ -20938,9 +20948,12 @@
     },
     "pkg:deb/debian/nfdump": {
         "VendorProductIDs": [
+            "\"n/a\":\"nfdump\"",
             "\"nfdump\":\"nfdump\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:nfdump:nfdump:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": null
     },
@@ -33804,6 +33817,7 @@
             "\"talos\":\"simple direct media\""
         ],
         "CPEs": [
+            "cpe:2.3:a:libsdl-org:sdl_image:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:libsdl:sdl_image:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
@@ -34766,6 +34780,16 @@
         "PackageURLs": [
             "pkg:pypi/sqlparse"
         ]
+    },
+    "pkg:deb/debian/squashfs-tools": {
+        "VendorProductIDs": [
+            "\"plougher\":\"squashfs-tools\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:plougher:squashfs-tools:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": null
     },
     "pkg:deb/debian/squid": {
         "VendorProductIDs": [
@@ -35974,6 +35998,16 @@
         ],
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/tmuxinator": {
+        "VendorProductIDs": [
+            "\"tmuxinator\":\"tmuxinator\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:gem/tmuxinator"
+        ]
     },
     "pkg:deb/debian/tnef": {
         "VendorProductIDs": null,
