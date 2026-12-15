@@ -1735,7 +1735,7 @@
             "pkg:deb/debian/tika": 2
         },
         "\"apache software foundation\":\"apache tika\"": {
-            "pkg:deb/debian/tika": 15
+            "pkg:deb/debian/tika": 20
         },
         "\"apache software foundation\":\"apache tiles\"": {
             "pkg:deb/debian/tiles": 1
@@ -2802,7 +2802,7 @@
             "pkg:deb/debian/rust-rustix": 1
         },
         "\"bytecodealliance\":\"wasmtime\"": {
-            "pkg:deb/debian/rust-wasmtime": 87
+            "pkg:deb/debian/rust-wasmtime": 88
         },
         "\"byvoid\":\"opencc\"": {
             "pkg:deb/debian/opencc": 1
@@ -3547,7 +3547,7 @@
             "pkg:deb/debian/vaultwarden": 20
         },
         "\"danielgatis\":\"rembg\"": {
-            "pkg:deb/debian/rembg": 1
+            "pkg:deb/debian/rembg": 5
         },
         "\"danifus\":\"pyzipper\"": {
             "pkg:deb/debian/python-pyzipper": 1
@@ -4071,7 +4071,7 @@
             "pkg:deb/debian/duplicity": 1
         },
         "\"dynaconf\":\"dynaconf\"": {
-            "pkg:deb/debian/python-dynaconf": 1
+            "pkg:deb/debian/python-dynaconf": 2
         },
         "\"earthscope\":\"libmseed\"": {
             "pkg:deb/debian/libmseed": 1
@@ -4949,7 +4949,7 @@
             "pkg:deb/debian/scrcpy": 1
         },
         "\"geopy\":\"geopy\"": {
-            "pkg:deb/debian/geopy": 1
+            "pkg:deb/debian/geopy": 2
         },
         "\"geopython\":\"owslib\"": {
             "pkg:deb/debian/owslib": 1
@@ -14379,6 +14379,10 @@
         "\"osrg\":\"gobgp\"": {
             "pkg:deb/debian/gobgp": 14
         },
+        "\"ossc-db\":\"pg_hint_plan\"": {
+            "pkg:deb/debian/pg-hint-plan-17": 1,
+            "pkg:deb/debian/pg-hint-plan-19": 1
+        },
         "\"osticket\":\"osticket/osticket\"": {
             "pkg:deb/debian/osticket": 7
         },
@@ -14532,7 +14536,7 @@
             "pkg:deb/debian/pdfsam": 5
         },
         "\"pdm-project\":\"pdm\"": {
-            "pkg:deb/debian/pdm": 4
+            "pkg:deb/debian/pdm": 5
         },
         "\"peazip\":\"peazip\"": {
             "pkg:deb/debian/peazip": 5
@@ -15502,6 +15506,7 @@
             "pkg:deb/debian/qt6-declarative": 4,
             "pkg:deb/debian/qt6-imageformats": 1,
             "pkg:deb/debian/qt6-svg": 4,
+            "pkg:deb/debian/qt6-websockets": 1,
             "pkg:deb/debian/qtbase-opensource-src": 25,
             "pkg:deb/debian/qtbase-opensource-src-gles": 7,
             "pkg:deb/debian/qtconnectivity-opensource-src": 2,
@@ -16585,7 +16590,7 @@
         "\"samba\":\"samba\"": {
             "pkg:deb/debian/cifs-utils": 1,
             "pkg:deb/debian/heimdal": 2,
-            "pkg:deb/debian/samba": 28
+            "pkg:deb/debian/samba": 29
         },
         "\"samboy\":\"maradns\"": {
             "pkg:deb/debian/maradns": 1
@@ -21546,7 +21551,7 @@
             "pkg:deb/debian/rust-rustix": 1
         },
         "cpe:2.3:a:bytecodealliance:wasmtime:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/rust-wasmtime": 40
+            "pkg:deb/debian/rust-wasmtime": 41
         },
         "cpe:2.3:a:c-ares:c-ares:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/c-ares": 1
@@ -21736,6 +21741,9 @@
         "cpe:2.3:a:dani-garcia:vaultwarden:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/vaultwarden": 1
         },
+        "cpe:2.3:a:danielgatis:rembg:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/rembg": 1
+        },
         "cpe:2.3:a:dask:dask:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/dask": 2
         },
@@ -21861,6 +21869,9 @@
         },
         "cpe:2.3:a:dulwich_project:dulwich:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/dulwich": 5
+        },
+        "cpe:2.3:a:dynaconf:dynaconf:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/python-dynaconf": 1
         },
         "cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/jetty": 2,
@@ -24469,7 +24480,7 @@
             "pkg:deb/debian/qt6-imageformats": 1,
             "pkg:deb/debian/qt6-multimedia": 1,
             "pkg:deb/debian/qt6-svg": 4,
-            "pkg:deb/debian/qt6-websockets": 2,
+            "pkg:deb/debian/qt6-websockets": 3,
             "pkg:deb/debian/qtbase-opensource-src": 25,
             "pkg:deb/debian/qtbase-opensource-src-gles": 7,
             "pkg:deb/debian/qtconnectivity-opensource-src": 3,
@@ -24513,7 +24524,7 @@
             "pkg:deb/debian/qt6-webengine": 1
         },
         "cpe:2.3:a:qt:qtwebsockets:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/qt6-websockets": 2,
+            "pkg:deb/debian/qt6-websockets": 3,
             "pkg:deb/debian/qtwebsockets-opensource-src": 2
         },
         "cpe:2.3:a:quic-go_project:quic-go:*:*:*:*:*:*:*:*": {
@@ -27100,10 +27111,10 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 61
+            "pkg:deb/debian/qemu": 63
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
-            "pkg:deb/debian/qemu": 50
+            "pkg:deb/debian/qemu": 52
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-rhev\"": {
             "pkg:deb/debian/qemu": 5
@@ -27175,13 +27186,13 @@
             "pkg:deb/debian/rust-sequoia-sq": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba\"": {
-            "pkg:deb/debian/samba": 39
+            "pkg:deb/debian/samba": 40
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba-winbind\"": {
             "pkg:deb/debian/samba": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"samba4\"": {
-            "pkg:deb/debian/samba": 37
+            "pkg:deb/debian/samba": 38
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sbc\"": {
             "pkg:deb/debian/sbc": 1
@@ -28011,7 +28022,7 @@
             "pkg:deb/debian/cups": 4
         },
         "\"https://catalog.redhat.com/software/containers/\":\"dbus-main\"": {
-            "pkg:deb/debian/dbus": 2
+            "pkg:deb/debian/dbus": 3
         },
         "\"https://catalog.redhat.com/software/containers/\":\"dnf5-main\"": {
             "pkg:deb/debian/dnf5": 1
@@ -29259,7 +29270,7 @@
             "pkg:deb/debian/samba": 1
         },
         "\"https://gitlab.com/samba-team/samba\":\"samba\"": {
-            "pkg:deb/debian/samba": 13
+            "pkg:deb/debian/samba": 14
         },
         "\"https://gitlab.com/sstp-project/sstp-client\":\"sstp-client\"": {
             "pkg:deb/debian/sstp-client": 1
@@ -30872,6 +30883,12 @@
             "pkg:deb/debian/thrift": 10
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-core\"": {
+            "pkg:deb/debian/tika": 2
+        },
+        "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-grpc\"": {
+            "pkg:deb/debian/tika": 1
+        },
+        "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-parser-ocr-module\"": {
             "pkg:deb/debian/tika": 1
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-parser-pdf-module\"": {
@@ -30885,6 +30902,9 @@
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-server\"": {
             "pkg:deb/debian/tika": 1
+        },
+        "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-server-core\"": {
+            "pkg:deb/debian/tika": 2
         },
         "\"https://repo.maven.apache.org/maven2\":\"org.apache.wss4j:wss4j-ws-security-common\"": {
             "pkg:deb/debian/wss4j": 2
@@ -31592,7 +31612,7 @@
             "pkg:deb/debian/rust-wasmtime": 29
         },
         "pkg:cargo/wasmtime-wasi": {
-            "pkg:deb/debian/rust-wasmtime": 7
+            "pkg:deb/debian/rust-wasmtime": 8
         },
         "pkg:cargo/wasmtime-wasi-http": {
             "pkg:deb/debian/rust-wasmtime": 4
@@ -32546,6 +32566,10 @@
         "pkg:github/osTicket/osTicket": {
             "pkg:deb/debian/osticket": 1
         },
+        "pkg:github/ossc-db/pg_hint_plan": {
+            "pkg:deb/debian/pg-hint-plan-17": 1,
+            "pkg:deb/debian/pg-hint-plan-19": 1
+        },
         "pkg:github/p7zip-project/p7zip": {
             "pkg:deb/debian/7zip": 6,
             "pkg:deb/debian/p7zip": 6
@@ -33110,6 +33134,18 @@
         "pkg:maven/org.apache.thrift/libthrift": {
             "pkg:deb/debian/thrift": 6
         },
+        "pkg:maven/org.apache.tika/tika-core": {
+            "pkg:deb/debian/tika": 1
+        },
+        "pkg:maven/org.apache.tika/tika-grpc": {
+            "pkg:deb/debian/tika": 1
+        },
+        "pkg:maven/org.apache.tika/tika-parser-ocr-module": {
+            "pkg:deb/debian/tika": 1
+        },
+        "pkg:maven/org.apache.tika/tika-server-core": {
+            "pkg:deb/debian/tika": 2
+        },
         "pkg:maven/org.apache.wss4j/wss4j-ws-security-common": {
             "pkg:deb/debian/wss4j": 2
         },
@@ -33553,6 +33589,9 @@
         "pkg:pypi/dulwich": {
             "pkg:deb/debian/dulwich": 5
         },
+        "pkg:pypi/dynaconf": {
+            "pkg:deb/debian/python-dynaconf": 1
+        },
         "pkg:pypi/ezdxf": {
             "pkg:deb/debian/ezdxf": 1
         },
@@ -33564,6 +33603,9 @@
         },
         "pkg:pypi/flexget": {
             "pkg:deb/debian/flexget": 1
+        },
+        "pkg:pypi/geopy": {
+            "pkg:deb/debian/geopy": 1
         },
         "pkg:pypi/gitpython": {
             "pkg:deb/debian/python-git": 28
@@ -33634,6 +33676,9 @@
         "pkg:pypi/pdfminer.six": {
             "pkg:deb/debian/pdfminer": 2
         },
+        "pkg:pypi/pdm": {
+            "pkg:deb/debian/pdm": 1
+        },
         "pkg:pypi/pocketsphinx": {
             "pkg:deb/debian/pocketsphinx": 1
         },
@@ -33664,6 +33709,9 @@
         },
         "pkg:pypi/python-jose": {
             "pkg:deb/debian/python-jose": 2
+        },
+        "pkg:pypi/rembg": {
+            "pkg:deb/debian/rembg": 1
         },
         "pkg:pypi/reportlab": {
             "pkg:deb/debian/python-reportlab": 2

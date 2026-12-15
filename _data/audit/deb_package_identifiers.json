@@ -7114,7 +7114,9 @@
         ],
         "CPEs": null,
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/geopy"
+        ]
     },
     "pkg:deb/debian/geos": {
         "VendorProductIDs": [
@@ -25858,7 +25860,9 @@
             "cpe:2.3:a:frostming:unearth:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/pdm"
+        ]
     },
     "pkg:deb/debian/pdns": {
         "VendorProductIDs": [
@@ -26009,6 +26013,26 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/pg-hint-plan-17": {
+        "VendorProductIDs": [
+            "\"ossc-db\":\"pg_hint_plan\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/ossc-db/pg_hint_plan"
+        ]
+    },
+    "pkg:deb/debian/pg-hint-plan-19": {
+        "VendorProductIDs": [
+            "\"ossc-db\":\"pg_hint_plan\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/ossc-db/pg_hint_plan"
+        ]
     },
     "pkg:deb/debian/pg-partman": {
         "VendorProductIDs": [
@@ -28857,9 +28881,13 @@
         "VendorProductIDs": [
             "\"dynaconf\":\"dynaconf\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:dynaconf:dynaconf:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/dynaconf"
+        ]
     },
     "pkg:deb/debian/python-ecdsa": {
         "VendorProductIDs": [
@@ -30323,7 +30351,8 @@
     },
     "pkg:deb/debian/qt6-websockets": {
         "VendorProductIDs": [
-            "\"qt\":\"qt framework\""
+            "\"qt\":\"qt framework\"",
+            "\"qt\":\"qt\""
         ],
         "CPEs": [
             "cpe:2.3:a:qt:qt:*:*:*:*:*:*:*:*",
@@ -31001,9 +31030,13 @@
         "VendorProductIDs": [
             "\"danielgatis\":\"rembg\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:danielgatis:rembg:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/rembg"
+        ]
     },
     "pkg:deb/debian/remctl": {
         "VendorProductIDs": [
@@ -35893,12 +35926,20 @@
         "CPEs": null,
         "PackageIDs": [
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-core\"",
+            "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-grpc\"",
+            "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-parser-ocr-module\"",
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-parser-pdf-module\"",
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-parser-scientific-module\"",
             "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-parsers\"",
-            "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-server\""
+            "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-server\"",
+            "\"https://repo.maven.apache.org/maven2\":\"org.apache.tika:tika-server-core\""
         ],
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:maven/org.apache.tika/tika-core",
+            "pkg:maven/org.apache.tika/tika-grpc",
+            "pkg:maven/org.apache.tika/tika-parser-ocr-module",
+            "pkg:maven/org.apache.tika/tika-server-core"
+        ]
     },
     "pkg:deb/debian/tikiwiki": {
         "VendorProductIDs": [
