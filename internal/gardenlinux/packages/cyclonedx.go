@@ -18,9 +18,31 @@ const syftSourceProperty = "syft:metadata:source"
 // errNoComponents is returned when an SBOM contains no components.
 var errNoComponents = errors.New("sbom has no components")
 
+// DebComponent is a deb component of an SBOM together with its source-resolved package.
+type DebComponent struct {
+	Component cdx.Component
+	Package   Package
+}
+
 // PackageListFromSBOM projects a CycloneDX SBOM to its source-resolved deb packages.
 // Non-deb components are skipped; an unclassifiable component is an error to avoid potential coverage gaps.
 func PackageListFromSBOM(bom *cdx.BOM) ([]Package, error) {
+	debs, err := DebComponentsFromSBOM(bom)
+	if err != nil {
+		return nil, err
+	}
+
+	pkgs := make([]Package, 0, len(debs))
+	for _, deb := range debs {
+		pkgs = append(pkgs, deb.Package)
+	}
+
+	return pkgs, nil
+}
+
+// DebComponentsFromSBOM returns the deb components of a CycloneDX SBOM in SBOM order,
+// each with its source-resolved package. It applies the same checks as [PackageListFromSBOM].
+func DebComponentsFromSBOM(bom *cdx.BOM) ([]DebComponent, error) {
 	var rawComponents []cdx.Component
 	if bom.Components != nil {
 		rawComponents = *bom.Components
@@ -34,17 +56,17 @@ func PackageListFromSBOM(bom *cdx.BOM) ([]Package, error) {
 		return nil, err
 	}
 
-	pkgs := make([]Package, 0, len(components.Deb))
+	debs := make([]DebComponent, 0, len(components.Deb))
 	for _, cc := range components.Deb {
 		pkg, err := debPackageOf(cc)
 		if err != nil {
 			return nil, err
 		}
 
-		pkgs = append(pkgs, pkg)
+		debs = append(debs, DebComponent{Component: cc.Component, Package: pkg})
 	}
 
-	return pkgs, nil
+	return debs, nil
 }
 
 // VendoredFromSBOM projects a CycloneDX SBOM to its vendored-inclusion groups:

@@ -3,7 +3,12 @@ package config
 import (
 	"errors"
 	"fmt"
+	"net/url"
+	"regexp"
 )
+
+// issueRepositoryPattern matches a GitHub "owner/repo" name.
+var issueRepositoryPattern = regexp.MustCompile(`^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$`)
 
 // Validate checks that all required fields are non-empty.
 func Validate(cfg *AppConfig) error {
@@ -46,5 +51,29 @@ func Validate(cfg *AppConfig) error {
 		}
 	}
 
+	// The site base URL is optional. If set, it must be usable as a prefix for links.
+	if cfg.SiteBaseURL != "" {
+		if err := validateSiteBaseURL(cfg.SiteBaseURL); err != nil {
+			errs = append(errs, err)
+		}
+	}
+
+	// The issue repository is optional. If set, it must be a GitHub "owner/repo" name.
+	if cfg.IssueRepository != "" && !issueRepositoryPattern.MatchString(cfg.IssueRepository) {
+		errs = append(errs, fmt.Errorf("issue_repository must be of the form owner/repo, got %q", cfg.IssueRepository))
+	}
+
 	return errors.Join(errs...)
+}
+
+func validateSiteBaseURL(raw string) error {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return fmt.Errorf("site_base_url is not a valid URL: %w", err)
+	}
+	if (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return fmt.Errorf("site_base_url must be an absolute http(s) URL, got %q", raw)
+	}
+
+	return nil
 }

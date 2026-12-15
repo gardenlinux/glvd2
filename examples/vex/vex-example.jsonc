@@ -1,0 +1,78 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9b2d4f6a-1c3e-4a5b-8d7f-0e1a2b3c4d5e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T10:55:00Z",
+    "component": { // refers to our flavor
+      "type": "operating-system",
+      "bom-ref": "gardenlinux-1877.31",
+      "name": "gardenlinux",
+      "version": "1877.31",
+      "purl": "pkg:generic/gardenlinux@1877.31"
+    }
+  },
+  "components": [ // optional
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/gardenlinux/openssl@3.0.15-1",
+      "name": "openssl",
+      "version": "3.0.15-1~deb12u1",
+      "purl": "pkg:deb/gardenlinux/openssl@3.0.15-1"
+    }
+  ],
+  "vulnerabilities": [ // mandatory
+    {
+      "id": "CVE-2024-XXXXX",
+      "source": {
+        "name": "Debian Security Tracker",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2024-XXXXX"
+      },
+      "description": "this is an severe CVE and end of times as we know it",
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-XXXXX"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],      
+      "analysis": {
+        "state": "not_affected",  // possible values see https://cyclonedx.org/docs/1.6/json/#vulnerabilities_items_analysis_state
+        "justification": "requires_configuration", // possible values see https://cyclonedx.org/docs/1.6/json/#vulnerabilities_items_analysis_justification
+        "detail": "The vulnerable feature is disabled in the default configuration shipped with this image.",
+        "response": ["will_not_fix", "can_not_fix"], // possible values see https://cyclonedx.org/docs/1.6/json/#vulnerabilities_items_analysis_response
+        "firstIssued": "2026-12-08T12:00:00Z",
+        "lastUpdated": "2026-12-08T12:00:00Z"
+      },
+      "affects": [
+        {
+          "ref": "pkg:deb/gardenlinux/openssl@3.0.15-1",
+          "versions": [
+            {
+              "version": "2.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [ // kv-store
+        // maybe link to github-issue?
+        {
+          "name": "github-issue-url",
+          "value": "https://github.com/gardenlinux/xyz"
+        },
+        {
+          "name": "glvd2-backlink",
+          "value": "https://something.cloudfront.net/cves/CVE-2024-XXXXX/index.html"
+        }
+      ]
+    }
+  ]
+}

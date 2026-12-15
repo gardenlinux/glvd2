@@ -56,6 +56,19 @@ func TestLoadAppConfig_PathDefaults(t *testing.T) {
 	}
 }
 
+func TestLoadAppConfig_IssueRepositoryDefault(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "default.yaml"), []byte("{}\n"), 0o600))
+
+	s, err := config.LoadAppConfig(dir)
+	require.NoError(t, err)
+
+	assert.Equal(t, "gardenlinux/glvd2", s.IssueRepository)
+	assert.Empty(t, s.SiteBaseURL)
+}
+
 func TestLoadAppConfig_PathOverrides(t *testing.T) {
 	t.Parallel()
 

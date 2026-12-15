@@ -62,6 +62,21 @@ func projectCVEToFlavor(
 	}, nil
 }
 
+// ScopeDecisionToFlavor restricts a release decision to the packages of one flavor.
+// It lets other outputs (e.g. VEX) share the scoping used by the site.
+func ScopeDecisionToFlavor(
+	rd assessment.ReleaseDecision,
+	release, flavor string,
+	inv flavorinventory.Inventory,
+) (assessment.ReleaseDecision, error) {
+	return scopeDecisionToFlavor(rd, release, flavor, inv)
+}
+
+// ContributingSourcePackages returns the sorted source-package keys that contribute to a decision's result.
+func ContributingSourcePackages(rd assessment.ReleaseDecision) []string {
+	return contributingSourcePackages(rd)
+}
+
 // scopeDecisionToFlavor returns a decision whose auto and manual package maps keep only the keys
 // whose source package PURL is a member of the flavor, using namespace-tolerant matching.
 func scopeDecisionToFlavor(
