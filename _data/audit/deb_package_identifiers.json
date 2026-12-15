@@ -25982,6 +25982,7 @@
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"perl:5.32\"",
             "\"https://cpan.org/modules\":\"Archive-Tar\"",
             "\"https://cpan.org/modules\":\"CPAN-Meta-YAML\"",
+            "\"https://cpan.org/modules\":\"File-Path\"",
             "\"https://cpan.org/modules\":\"HTTP-Tiny\"",
             "\"https://cpan.org/modules\":\"IO-Compress\"",
             "\"https://cpan.org/modules\":\"Module-Load\"",
@@ -25994,6 +25995,7 @@
         ],
         "PackageURLs": [
             "pkg:cpan/CPAN-Meta-YAML",
+            "pkg:cpan/File-Path",
             "pkg:cpan/Module-Load",
             "pkg:cpan/libnet",
             "pkg:cpan/perl",
@@ -27091,7 +27093,9 @@
             "\"mhuertos\":\"phpldapadmin\"",
             "\"phpldapadmin\":\"phpldapadmin\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:phpldapadmin_project:phpldapadmin:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": null
     },
@@ -31832,6 +31836,14 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/ruby-mustache": {
+        "VendorProductIDs": [
+            "\"mustache\":\"mustache\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/ruby-mysql": {
         "VendorProductIDs": [
             "\"tomita masahiro\":\"ruby-mysql\""
@@ -33188,7 +33200,9 @@
             "cpe:2.3:a:rpgp:rpgp:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:cargo/pgp"
+        ]
     },
     "pkg:deb/debian/rust-pleaser": {
         "VendorProductIDs": [

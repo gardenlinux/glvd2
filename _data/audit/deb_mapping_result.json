@@ -2633,7 +2633,7 @@
             "pkg:deb/debian/mtr": 1
         },
         "\"blender foundation\":\"blender\"": {
-            "pkg:deb/debian/blender": 5
+            "pkg:deb/debian/blender": 6
         },
         "\"blender\":\"blender\"": {
             "pkg:deb/debian/blender": 22
@@ -6394,7 +6394,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "\"gpac\":\"gpac\"": {
-            "pkg:deb/debian/gpac": 129
+            "pkg:deb/debian/gpac": 131
         },
         "\"gpac\":\"gpac/gpac\"": {
             "pkg:deb/debian/gpac": 47
@@ -9377,7 +9377,7 @@
             "pkg:deb/debian/krb5": 1
         },
         "\"mit\":\"krb5\"": {
-            "pkg:deb/debian/krb5": 10
+            "pkg:deb/debian/krb5": 17
         },
         "\"mitmproxy\":\"mitmproxy\"": {
             "pkg:deb/debian/mitmproxy": 4
@@ -9826,6 +9826,9 @@
         },
         "\"musl-libc\":\"musl\"": {
             "pkg:deb/debian/musl": 2
+        },
+        "\"mustache\":\"mustache\"": {
+            "pkg:deb/debian/ruby-mustache": 1
         },
         "\"mutt\":\"mutt\"": {
             "pkg:deb/debian/mutt": 11,
@@ -12576,7 +12579,7 @@
             "pkg:deb/debian/fastd": 1
         },
         "\"net-snmp\":\"net-snmp\"": {
-            "pkg:deb/debian/net-snmp": 9
+            "pkg:deb/debian/net-snmp": 11
         },
         "\"netapp\":\"active_iq_unified_manager\"": {
             "pkg:deb/debian/bouncycastle": 1,
@@ -14682,7 +14685,7 @@
             "pkg:deb/debian/phpipam": 19
         },
         "\"phpldapadmin\":\"phpldapadmin\"": {
-            "pkg:deb/debian/phpldapadmin": 3
+            "pkg:deb/debian/phpldapadmin": 4
         },
         "\"phplist\":\"phplist\"": {
             "pkg:deb/debian/phplist": 1
@@ -16281,7 +16284,7 @@
             "pkg:deb/debian/rpcbind": 2
         },
         "\"rpgp\":\"rpgp\"": {
-            "pkg:deb/debian/rust-pgp": 2
+            "pkg:deb/debian/rust-pgp": 3
         },
         "\"rpm-software-management\":\"popt\"": {
             "pkg:deb/debian/popt": 3
@@ -22475,7 +22478,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "cpe:2.3:a:gpac:gpac:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/gpac": 182
+            "pkg:deb/debian/gpac": 184
         },
         "cpe:2.3:a:gpsd_project:gpsd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gpsd": 2
@@ -23508,7 +23511,7 @@
             "pkg:deb/debian/neovim": 1
         },
         "cpe:2.3:a:net-snmp:net-snmp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/net-snmp": 5
+            "pkg:deb/debian/net-snmp": 7
         },
         "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/bouncycastle": 1,
@@ -24187,6 +24190,9 @@
         },
         "cpe:2.3:a:phpipam:phpipam:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/phpipam": 15
+        },
+        "cpe:2.3:a:phpldapadmin_project:phpldapadmin:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/phpldapadmin": 1
         },
         "cpe:2.3:a:phplist:phplist:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/phplist": 1
@@ -25764,7 +25770,7 @@
             "pkg:deb/debian/libcap2": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"389-ds-base\"": {
-            "pkg:deb/debian/389-ds-base": 51
+            "pkg:deb/debian/389-ds-base": 52
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ImageMagick\"": {
             "pkg:deb/debian/imagemagick": 21
@@ -26347,7 +26353,7 @@
             "pkg:deb/debian/keycloak": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 161
+            "pkg:deb/debian/keycloak": 163
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"krb5\"": {
             "pkg:deb/debian/krb5": 13
@@ -27124,7 +27130,7 @@
             "pkg:deb/debian/resteasy": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rh-sso7-keycloak\"": {
-            "pkg:deb/debian/keycloak": 55
+            "pkg:deb/debian/keycloak": 57
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rhoso-openvswitch\"": {
             "pkg:deb/debian/openvswitch": 1
@@ -27145,10 +27151,10 @@
             "pkg:deb/debian/rsync": 9
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rsyslog\"": {
-            "pkg:deb/debian/rsyslog": 18
+            "pkg:deb/debian/rsyslog": 19
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rsyslog7\"": {
-            "pkg:deb/debian/rsyslog": 18
+            "pkg:deb/debian/rsyslog": 19
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"ruby3.3\"": {
             "pkg:deb/debian/ruby3.3": 1
@@ -28308,6 +28314,9 @@
         "\"https://cpan.org/modules\":\"File-Find-Rule\"": {
             "pkg:deb/debian/libfile-find-rule-perl": 1
         },
+        "\"https://cpan.org/modules\":\"File-Path\"": {
+            "pkg:deb/debian/perl": 4
+        },
         "\"https://cpan.org/modules\":\"FindBin-libs\"": {
             "pkg:deb/debian/libfindbin-libs-perl": 2
         },
@@ -28564,7 +28573,7 @@
         },
         "\"https://cpan.org/modules\":\"perl\"": {
             "pkg:deb/debian/libcpan-meta-yaml-perl": 1,
-            "pkg:deb/debian/perl": 11,
+            "pkg:deb/debian/perl": 15,
             "pkg:deb/debian/podlators-perl": 1
         },
         "\"https://cpan.org/modules\":\"podlators\"": {
@@ -31552,6 +31561,9 @@
         "pkg:cargo/onefetch": {
             "pkg:deb/debian/rust-onefetch": 1
         },
+        "pkg:cargo/pgp": {
+            "pkg:deb/debian/rust-pgp": 1
+        },
         "pkg:cargo/procs": {
             "pkg:deb/debian/rust-procs": 1
         },
@@ -31743,6 +31755,9 @@
         "pkg:cpan/ExtUtils-Typemaps-Default": {
             "pkg:deb/debian/libextutils-typemaps-default-perl": 3
         },
+        "pkg:cpan/File-Path": {
+            "pkg:deb/debian/perl": 4
+        },
         "pkg:cpan/FindBin-libs": {
             "pkg:deb/debian/libfindbin-libs-perl": 2
         },
@@ -31883,7 +31898,7 @@
         },
         "pkg:cpan/perl": {
             "pkg:deb/debian/libcpan-meta-yaml-perl": 1,
-            "pkg:deb/debian/perl": 8,
+            "pkg:deb/debian/perl": 12,
             "pkg:deb/debian/podlators-perl": 1
         },
         "pkg:cpan/podlators": {
@@ -32258,7 +32273,7 @@
             "pkg:deb/debian/libxml2": 4
         },
         "pkg:github/gpac/gpac": {
-            "pkg:deb/debian/gpac": 105
+            "pkg:deb/debian/gpac": 107
         },
         "pkg:github/gphoto/libgphoto2": {
             "pkg:deb/debian/libgphoto2": 1
@@ -32461,7 +32476,7 @@
             "pkg:deb/debian/ghidra": 19
         },
         "pkg:github/net-snmp/net-snmp": {
-            "pkg:deb/debian/net-snmp": 2
+            "pkg:deb/debian/net-snmp": 4
         },
         "pkg:github/netbox-community/netbox": {
             "pkg:deb/debian/netbox": 3
