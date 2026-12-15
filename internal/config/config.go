@@ -54,6 +54,8 @@ type AppConfig struct {
 	LastCommitOfRunAnchor    string           `mapstructure:"last_commit_of_run_anchor"`
 	GLRDReleasesURL          string           `mapstructure:"glrd_releases_url"`
 	SiteOutDir               string           `mapstructure:"site_out_dir"`
+	SiteBaseURL              string           `mapstructure:"site_base_url"`
+	IssueRepository          string           `mapstructure:"issue_repository"`
 	Screening                Screening        `mapstructure:"screening"`
 	Push                     Push             `mapstructure:"push"`
 	Committer                Committer        `mapstructure:"committer"`
@@ -80,6 +82,8 @@ func LoadAppConfig(configDir string) (*AppConfig, error) {
 	v.SetDefault("last_commit_of_run_anchor", "GLVD2-Last-Commit-Of-Run: true")
 	v.SetDefault("glrd_releases_url", "https://gardenlinux-glrd.s3.eu-central-1.amazonaws.com/releases-minor.json")
 	v.SetDefault("site_out_dir", "./_data/site")
+	v.SetDefault("site_base_url", "")
+	v.SetDefault("issue_repository", "gardenlinux/glvd2")
 	v.SetDefault("screening.escalation_window", defaultEscalationWindow.String())
 	v.SetDefault("push.remote", "origin")
 	v.SetDefault("push.branch", "main")

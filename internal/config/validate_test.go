@@ -91,3 +91,77 @@ func TestValidate_ValidationErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestValidate_IssueRepository(t *testing.T) {
+	t.Parallel()
+
+	for _, ok := range []string{"", "gardenlinux/glvd2", "my-org/repo_1.x"} {
+		cfg := validConfig()
+		cfg.IssueRepository = ok
+		require.NoError(t, config.Validate(cfg), "issue_repository %q", ok)
+	}
+
+	for _, bad := range []string{"glvd2", "a/b/c", "/repo", "owner/", "owner/re po"} {
+		cfg := validConfig()
+		cfg.IssueRepository = bad
+		require.ErrorContains(t, config.Validate(cfg), "issue_repository", "issue_repository %q", bad)
+	}
+}
+
+func validConfig() *config.AppConfig {
+	return &config.AppConfig{
+		SBOMAnalysisDir: "a",
+		SBOMSanityChecks: config.SBOMSanityChecks{
+			MinFlavors:                  1,
+			MinSourcePackagesPerFlavor:  1,
+			MinSourcePackagesPerRelease: 1,
+		},
+		CVEListV5SubRepoPath:     "a",
+		DebSecTrackerSubRepoPath: "a",
+		InternalSqliteDBPath:     "a",
+		PkgBuildStoreDir:         "a",
+		AuditDir:                 "a",
+		AssessmentsDir:           "a",
+		BaselineCommitAnchor:     "a",
+		LastCommitOfRunAnchor:    "a",
+		GLRDReleasesURL:          "a",
+		Screening:                config.Screening{EscalationWindow: time.Hour},
+	}
+}
+
+func TestValidate_SiteBaseURL(t *testing.T) {
+	t.Parallel()
+
+	valid := func() *config.AppConfig {
+		return &config.AppConfig{
+			SBOMAnalysisDir: "./_data/sbom-analysis",
+			SBOMSanityChecks: config.SBOMSanityChecks{
+				MinFlavors:                  1,
+				MinSourcePackagesPerFlavor:  1,
+				MinSourcePackagesPerRelease: 1,
+			},
+			CVEListV5SubRepoPath:     "a",
+			DebSecTrackerSubRepoPath: "a",
+			InternalSqliteDBPath:     "a",
+			PkgBuildStoreDir:         "a",
+			AuditDir:                 "a",
+			AssessmentsDir:           "a",
+			BaselineCommitAnchor:     "a",
+			LastCommitOfRunAnchor:    "a",
+			GLRDReleasesURL:          "a",
+			Screening:                config.Screening{EscalationWindow: time.Hour},
+		}
+	}
+
+	for _, ok := range []string{"", "https://glvd.example.org", "http://localhost:8080/glvd/"} {
+		cfg := valid()
+		cfg.SiteBaseURL = ok
+		require.NoError(t, config.Validate(cfg), "site_base_url %q", ok)
+	}
+
+	for _, bad := range []string{"glvd.example.org", "ftp://glvd.example.org", "https://", "/relative"} {
+		cfg := valid()
+		cfg.SiteBaseURL = bad
+		require.ErrorContains(t, config.Validate(cfg), "site_base_url", "site_base_url %q", bad)
+	}
+}

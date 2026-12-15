@@ -94,6 +94,7 @@ func registerSubcommands(root *cobra.Command, cfg *config.AppConfig) {
 		glcve.ReleasePageCmd,
 		glcve.MentionedCVEsCmd,
 		func() *cobra.Command { return database.RegenerateCmd(cfg) },
+		func() *cobra.Command { return newVexCmd(cfg) },
 	}
 	for _, f := range factories {
 		root.AddCommand(f())

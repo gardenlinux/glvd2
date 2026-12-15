@@ -20,6 +20,8 @@ Keep credentials out of this file.
 | `pkgbuild_store_dir` | `./_data/pkg-build` | Cached package-build analyses. |
 | `sbom_analysis_dir` | `./_data/sbom-analysis` | Cached per-release SBOM analyses. |
 | `site_out_dir` | `./_data/site` | Parent directory for rendered sites, one subdirectory per run. |
+| `site_base_url` | empty | Optional public base URL the site is served under, for example `https://glvd.example.org`. Used for links back to the site, such as `glvd2-backlink` in VEX files. Must be an absolute `http(s)` URL. Without it, no such links are written. |
+| `issue_repository` | `gardenlinux/glvd2` | Optional GitHub repository (`owner/repo`) the triage bot files CVE issues in. Used for `github-issue-url` in VEX files. If empty, no such links are written. |
 | `glrd_releases_url` | `https://gardenlinux-glrd.s3.eu-central-1.amazonaws.com/releases-minor.json` | Garden Linux release data. Releases without an end-of-life date, or with one in the future, count as maintained. |
 
 The submodule paths must match `.gitmodules`. The pipeline updates the submodules listed there and only reads from these paths. Moving the assessments directory also moves where the baseline is looked up. See [Data layout](data-layout.md) for what each directory contains.

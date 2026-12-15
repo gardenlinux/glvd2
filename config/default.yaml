@@ -24,6 +24,14 @@ glrd_releases_url: "https://gardenlinux-glrd.s3.eu-central-1.amazonaws.com/relea
 
 site_out_dir: "./_data/site"
 
+# Optional. Public base URL the rendered site is served under, e.g. "https://glvd.example.org".
+# Used for links back to the site, such as in VEX files. Without it, no such links are written.
+site_base_url: ""
+
+# Optional. GitHub repository ("owner/repo") the triage bot files CVE issues in.
+# Used for the issue links in VEX files. If empty, no such links are written.
+issue_repository: "gardenlinux/glvd2"
+
 # CVE relevance screening tunables.
 screening:
   # How long we wait until an unresolved CVE (waiting for its Debian triage) is escalated to a human.
