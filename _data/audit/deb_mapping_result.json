@@ -359,7 +359,7 @@
             "pkg:deb/debian/adplug": 3
         },
         "\"adri van os\":\"antiword\"": {
-            "pkg:deb/debian/antiword": 2
+            "pkg:deb/debian/antiword": 4
         },
         "\"adulau\":\"ssldump\"": {
             "pkg:deb/debian/ssldump": 2
@@ -1399,7 +1399,7 @@
             "pkg:deb/debian/airflow": 1
         },
         "\"apache software foundation\":\"apache airflow\"": {
-            "pkg:deb/debian/airflow": 163
+            "pkg:deb/debian/airflow": 172
         },
         "\"apache software foundation\":\"apache ant\"": {
             "pkg:deb/debian/ant": 3
@@ -2460,7 +2460,7 @@
             "pkg:deb/debian/axel": 1
         },
         "\"axios\":\"axios\"": {
-            "pkg:deb/debian/node-axios": 57
+            "pkg:deb/debian/node-axios": 71
         },
         "\"axios\":\"axios/axios\"": {
             "pkg:deb/debian/node-axios": 1
@@ -3710,6 +3710,9 @@
             "pkg:deb/debian/libspring-security-2.0-java": 1,
             "pkg:deb/debian/libspring-security-java": 1
         },
+        "\"deluge-torrent\":\"deluge\"": {
+            "pkg:deb/debian/deluge": 1
+        },
         "\"denji\":\"ngx_cache_purge\"": {
             "pkg:deb/debian/libnginx-mod-http-cache-purge": 1
         },
@@ -4577,6 +4580,9 @@
             "pkg:deb/debian/node-websocket-driver": 1,
             "pkg:deb/debian/ruby-websocket-driver": 1,
             "pkg:deb/debian/ruby-websocket-extensions": 1
+        },
+        "\"fb55\":\"css-what\"": {
+            "pkg:deb/debian/node-css-what": 3
         },
         "\"fb55\":\"domutils\"": {
             "pkg:deb/debian/node-domutils": 6
@@ -6483,6 +6489,9 @@
         "\"greenbone\":\"gvmd\"": {
             "pkg:deb/debian/gvmd": 1
         },
+        "\"greenwoodsoftware\":\"less\"": {
+            "pkg:deb/debian/less": 1
+        },
         "\"greyclab\":\"cimg\"": {
             "pkg:deb/debian/cimg": 4
         },
@@ -7147,6 +7156,9 @@
         "\"icsharpcode\":\"sharpziplib\"": {
             "pkg:deb/debian/mono": 3
         },
+        "\"id3lib\":\"id3lib\"": {
+            "pkg:deb/debian/id3lib3.8.3": 1
+        },
         "\"identitypython\":\"pysaml2\"": {
             "pkg:deb/debian/python-pysaml2": 4
         },
@@ -7173,7 +7185,7 @@
         },
         "\"imagemagick\":\"imagemagick\"": {
             "pkg:deb/debian/graphicsmagick": 5,
-            "pkg:deb/debian/imagemagick": 311
+            "pkg:deb/debian/imagemagick": 312
         },
         "\"immutable-js\":\"immutable-js\"": {
             "pkg:deb/debian/node-immutable": 3
@@ -8361,7 +8373,7 @@
             "pkg:deb/debian/libgit2": 11
         },
         "\"libgme\":\"game-music-emu\"": {
-            "pkg:deb/debian/game-music-emu": 2
+            "pkg:deb/debian/game-music-emu": 4
         },
         "\"libgwenhywfar\":\"libgwenhywfar\"": {
             "pkg:deb/debian/libgwenhywfar": 1
@@ -9027,7 +9039,7 @@
             "pkg:deb/debian/janus": 2
         },
         "\"memcached\":\"memcached\"": {
-            "pkg:deb/debian/memcached": 7
+            "pkg:deb/debian/memcached": 8
         },
         "\"memorysafety\":\"sudo-rs\"": {
             "pkg:deb/debian/rust-sudo-rs": 1
@@ -9365,7 +9377,7 @@
             "pkg:deb/debian/krb5": 1
         },
         "\"mit\":\"krb5\"": {
-            "pkg:deb/debian/krb5": 4
+            "pkg:deb/debian/krb5": 10
         },
         "\"mitmproxy\":\"mitmproxy\"": {
             "pkg:deb/debian/mitmproxy": 4
@@ -12003,6 +12015,9 @@
             "pkg:deb/debian/raptor": 1,
             "pkg:deb/debian/raptor2": 1
         },
+        "\"n/a\":\"raysan5/raylib\"": {
+            "pkg:deb/debian/raylib": 1
+        },
         "\"n/a\":\"red hat directory server\"": {
             "pkg:deb/debian/389-ds-base": 1
         },
@@ -12591,7 +12606,7 @@
             "pkg:deb/debian/netbox": 4
         },
         "\"netdata\":\"netdata\"": {
-            "pkg:deb/debian/netdata": 11
+            "pkg:deb/debian/netdata": 12
         },
         "\"netfilter\":\"nftables\"": {
             "pkg:deb/debian/golang-github-google-nftables": 1
@@ -12799,7 +12814,7 @@
             "pkg:deb/debian/node-connect": 1
         },
         "\"node-fetch\":\"node-fetch\"": {
-            "pkg:deb/debian/node-fetch": 1
+            "pkg:deb/debian/node-fetch": 2
         },
         "\"node-fetch\":\"node-fetch/node-fetch\"": {
             "pkg:deb/debian/node-fetch": 2
@@ -13126,7 +13141,7 @@
             "pkg:deb/debian/nvidia-graphics-drivers": 3
         },
         "\"nvidia\":\"guest driver\"": {
-            "pkg:deb/debian/nvidia-graphics-drivers": 47,
+            "pkg:deb/debian/nvidia-graphics-drivers": 48,
             "pkg:deb/debian/nvidia-graphics-drivers-legacy-340xx": 47,
             "pkg:deb/debian/nvidia-graphics-drivers-legacy-390xx": 47,
             "pkg:deb/debian/nvidia-graphics-drivers-tesla": 47,
@@ -13239,7 +13254,7 @@
             "pkg:deb/debian/nvidia-open-gpu-kernel-modules": 1
         },
         "\"nvidia\":\"rtx pro, rtx, quadro\"": {
-            "pkg:deb/debian/nvidia-graphics-drivers": 1,
+            "pkg:deb/debian/nvidia-graphics-drivers": 2,
             "pkg:deb/debian/nvidia-graphics-drivers-legacy-340xx": 1,
             "pkg:deb/debian/nvidia-graphics-drivers-legacy-390xx": 1,
             "pkg:deb/debian/nvidia-graphics-drivers-tesla": 1,
@@ -13277,7 +13292,7 @@
             "pkg:deb/debian/nvidia-open-gpu-kernel-modules": 2
         },
         "\"nvidia\":\"tesla\"": {
-            "pkg:deb/debian/nvidia-graphics-drivers": 88,
+            "pkg:deb/debian/nvidia-graphics-drivers": 89,
             "pkg:deb/debian/nvidia-graphics-drivers-legacy-340xx": 86,
             "pkg:deb/debian/nvidia-graphics-drivers-legacy-390xx": 86,
             "pkg:deb/debian/nvidia-graphics-drivers-tesla": 87,
@@ -14047,7 +14062,7 @@
             "pkg:deb/debian/openvpn": 1
         },
         "\"openvpn\":\"openvpn\"": {
-            "pkg:deb/debian/openvpn": 34
+            "pkg:deb/debian/openvpn": 36
         },
         "\"openvpn\":\"openvpn2\"": {
             "pkg:deb/debian/openvpn": 1
@@ -14540,7 +14555,7 @@
         },
         "\"perforce\":\"puppet enterprise\"": {
             "pkg:deb/debian/puppet-agent": 1,
-            "pkg:deb/debian/puppetserver": 2,
+            "pkg:deb/debian/puppetserver": 3,
             "pkg:deb/debian/ruby-puppet-resource-api": 1,
             "pkg:deb/debian/trapperkeeper-authorization-clojure": 1
         },
@@ -14825,7 +14840,7 @@
             "pkg:deb/debian/pluxml": 2
         },
         "\"plv8\":\"plv8\"": {
-            "pkg:deb/debian/plv8": 2
+            "pkg:deb/debian/plv8": 3
         },
         "\"pmqs\":\"compress::raw::zlib\"": {
             "pkg:deb/debian/libcompress-raw-zlib-perl": 1
@@ -14845,7 +14860,7 @@
             "pkg:deb/debian/libpng1.6": 1
         },
         "\"pnpm\":\"pnpm\"": {
-            "pkg:deb/debian/pnpm": 32
+            "pkg:deb/debian/pnpm": 34
         },
         "\"podman\":\"podman\"": {
             "pkg:deb/debian/libpod": 1
@@ -15501,6 +15516,9 @@
             "pkg:deb/debian/qtbase-opensource-src": 1,
             "pkg:deb/debian/qtbase-opensource-src-gles": 1
         },
+        "\"qt\":\"qtwebengine\"": {
+            "pkg:deb/debian/qt6-webengine": 1
+        },
         "\"qtnx\":\"qtnx\"": {
             "pkg:deb/debian/qtnx": 1
         },
@@ -15685,6 +15703,9 @@
         },
         "\"raxnet/ian berry\":\"cacti\"": {
             "pkg:deb/debian/cacti": 1
+        },
+        "\"raysan5\":\"raylib\"": {
+            "pkg:deb/debian/raylib": 3
         },
         "\"rclamp\":\"file::find::rule\"": {
             "pkg:deb/debian/libfile-find-rule-perl": 1
@@ -16230,7 +16251,7 @@
             "pkg:deb/debian/node-rollup": 2
         },
         "\"ronf\":\"asyncssh\"": {
-            "pkg:deb/debian/python-asyncssh": 10
+            "pkg:deb/debian/python-asyncssh": 11
         },
         "\"rordenlab\":\"dcm2niix\"": {
             "pkg:deb/debian/dcm2niix": 1
@@ -19943,7 +19964,7 @@
         "\"valkey\":\"valkey\"": {
             "pkg:deb/debian/redict": 1,
             "pkg:deb/debian/redis": 1,
-            "pkg:deb/debian/valkey": 5
+            "pkg:deb/debian/valkey": 13
         },
         "\"valkey-io\":\"valkey\"": {
             "pkg:deb/debian/redict": 6,
@@ -20060,7 +20081,7 @@
             "pkg:deb/debian/vllm": 2
         },
         "\"vllm-project\":\"vllm\"": {
-            "pkg:deb/debian/vllm": 138
+            "pkg:deb/debian/vllm": 140
         },
         "\"vllm-project\":\"vllm-project/vllm\"": {
             "pkg:deb/debian/vllm": 4
@@ -20127,7 +20148,7 @@
             "pkg:deb/debian/vtk9": 6
         },
         "\"w1.fi\":\"hostapd\"": {
-            "pkg:deb/debian/wpa": 1
+            "pkg:deb/debian/wpa": 2
         },
         "\"w1.fi\":\"wpa_supplicant\"": {
             "pkg:deb/debian/wpa": 3
@@ -21369,7 +21390,7 @@
             "pkg:deb/debian/async-http-client": 1
         },
         "cpe:2.3:a:asyncssh_project:asyncssh:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/python-asyncssh": 5
+            "pkg:deb/debian/python-asyncssh": 6
         },
         "cpe:2.3:a:atheme:atheme:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/atheme-services": 1
@@ -21396,7 +21417,7 @@
             "pkg:deb/debian/axel": 1
         },
         "cpe:2.3:a:axios:axios:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/node-axios": 16
+            "pkg:deb/debian/node-axios": 30
         },
         "cpe:2.3:a:b2evolution:b2evolution:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/b2evolution": 1
@@ -21735,6 +21756,9 @@
         },
         "cpe:2.3:a:dedecms:dedecms:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/racktables": 1
+        },
+        "cpe:2.3:a:deluge-torrent:deluge:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/deluge": 1
         },
         "cpe:2.3:a:denx:u-boot:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/u-boot": 18
@@ -22486,6 +22510,9 @@
         "cpe:2.3:a:graylog:graylog_web_interface:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/graylog2": 7
         },
+        "cpe:2.3:a:greenwoodsoftware:less:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/less": 1
+        },
         "cpe:2.3:a:grocy_project:grocy:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/grocy": 3
         },
@@ -22638,7 +22665,7 @@
         },
         "cpe:2.3:a:imagemagick:imagemagick:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/graphicsmagick": 4,
-            "pkg:deb/debian/imagemagick": 155
+            "pkg:deb/debian/imagemagick": 156
         },
         "cpe:2.3:a:influxdata:influxdb:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/influxdb": 1
@@ -22975,6 +23002,9 @@
         "cpe:2.3:a:libgit2:libgit2:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libgit2": 1
         },
+        "cpe:2.3:a:libgme:game_music_emu:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/game-music-emu": 2
+        },
         "cpe:2.3:a:libheif:libheif:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libheif": 1
         },
@@ -23202,7 +23232,7 @@
             "pkg:deb/debian/janus": 1
         },
         "cpe:2.3:a:memcached:memcached:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/memcached": 5
+            "pkg:deb/debian/memcached": 6
         },
         "cpe:2.3:a:mesa3d:mesa:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mesa": 2
@@ -23502,7 +23532,7 @@
             "pkg:deb/debian/netbox": 23
         },
         "cpe:2.3:a:netdata:netdata:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/netdata": 2
+            "pkg:deb/debian/netdata": 3
         },
         "cpe:2.3:a:netfilter:nftables:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/golang-github-google-nftables": 1
@@ -23584,6 +23614,9 @@
         },
         "cpe:2.3:a:nmap:nmap:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/nmap": 5
+        },
+        "cpe:2.3:a:node-fetch_project:node-fetch:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/node-fetch": 1
         },
         "cpe:2.3:a:node-formidable:formidable:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/node-formidable": 1
@@ -24221,7 +24254,7 @@
             "pkg:deb/debian/plv8": 1
         },
         "cpe:2.3:a:pnpm:pnpm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/pnpm": 4
+            "pkg:deb/debian/pnpm": 6
         },
         "cpe:2.3:a:point_cloud_library:pcl:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/pcl": 1
@@ -24470,6 +24503,9 @@
             "pkg:deb/debian/qt6-svg": 1,
             "pkg:deb/debian/qtsvg-opensource-src": 1
         },
+        "cpe:2.3:a:qt:qtwebengine:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/qt6-webengine": 1
+        },
         "cpe:2.3:a:qt:qtwebsockets:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/qt6-websockets": 2,
             "pkg:deb/debian/qtwebsockets-opensource-src": 2
@@ -24528,6 +24564,9 @@
             "pkg:deb/debian/libclamunrar": 1,
             "pkg:deb/debian/rar": 2,
             "pkg:deb/debian/unrar-nonfree": 2
+        },
+        "cpe:2.3:a:raysan5:raylib:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/raylib": 1
         },
         "cpe:2.3:a:rclone:rclone:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/rclone": 28
@@ -25259,7 +25298,7 @@
             "pkg:deb/debian/vllm": 11
         },
         "cpe:2.3:a:vllm:vllm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vllm": 59
+            "pkg:deb/debian/vllm": 61
         },
         "cpe:2.3:a:vmware:spring:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libspring-java": 1
@@ -25274,7 +25313,7 @@
             "pkg:deb/debian/vsftpd": 2
         },
         "cpe:2.3:a:w1.fi:hostapd:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/wpa": 1
+            "pkg:deb/debian/wpa": 2
         },
         "cpe:2.3:a:w1.fi:wpa_supplicant:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/wpa": 3
@@ -26308,7 +26347,7 @@
             "pkg:deb/debian/keycloak": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 160
+            "pkg:deb/debian/keycloak": 161
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"krb5\"": {
             "pkg:deb/debian/krb5": 13
@@ -27055,7 +27094,7 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 54
+            "pkg:deb/debian/qemu": 61
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
             "pkg:deb/debian/qemu": 50
@@ -28359,7 +28398,7 @@
             "pkg:deb/debian/libmime-tools-perl": 10
         },
         "\"https://cpan.org/modules\":\"Module-Load\"": {
-            "pkg:deb/debian/perl": 1
+            "pkg:deb/debian/perl": 3
         },
         "\"https://cpan.org/modules\":\"Mojo-JWT\"": {
             "pkg:deb/debian/libmojo-jwt-perl": 1
@@ -30367,7 +30406,7 @@
             "pkg:deb/debian/airflow": 62
         },
         "\"https://pypi.python.org\":\"apache-airflow-core\"": {
-            "pkg:deb/debian/airflow": 84
+            "pkg:deb/debian/airflow": 93
         },
         "\"https://pypi.python.org\":\"apache-airflow-providers-cncf-kubernetes\"": {
             "pkg:deb/debian/airflow": 1
@@ -31752,6 +31791,9 @@
         "pkg:cpan/MIME-tools": {
             "pkg:deb/debian/libmime-tools-perl": 10
         },
+        "pkg:cpan/Module-Load": {
+            "pkg:deb/debian/perl": 2
+        },
         "pkg:cpan/Mozilla-CA": {
             "pkg:deb/debian/libmozilla-ca-perl": 1
         },
@@ -31934,7 +31976,7 @@
             "pkg:deb/debian/scrcpy": 1
         },
         "pkg:github/ImageMagick/ImageMagick": {
-            "pkg:deb/debian/imagemagick": 3
+            "pkg:deb/debian/imagemagick": 4
         },
         "pkg:github/Konstanty/libmodplug": {
             "pkg:deb/debian/libmodplug": 4
@@ -32224,6 +32266,9 @@
         "pkg:github/gridcf/gct": {
             "pkg:deb/debian/globus-gss-assist": 1
         },
+        "pkg:github/grobian/antiword": {
+            "pkg:deb/debian/antiword": 2
+        },
         "pkg:github/hackerschoice/dsniff": {
             "pkg:deb/debian/dsniff": 1
         },
@@ -32309,7 +32354,7 @@
             "pkg:deb/debian/geos": 1
         },
         "pkg:github/libgme/game-music-emu": {
-            "pkg:deb/debian/game-music-emu": 2
+            "pkg:deb/debian/game-music-emu": 4
         },
         "pkg:github/libical/libical": {
             "pkg:deb/debian/libical": 1,
@@ -32375,6 +32420,9 @@
         "pkg:github/meetecho/janus-gateway": {
             "pkg:deb/debian/janus": 2
         },
+        "pkg:github/memcached/memcached": {
+            "pkg:deb/debian/memcached": 1
+        },
         "pkg:github/merbanan/rtl_433": {
             "pkg:deb/debian/rtl-433": 2
         },
@@ -32419,7 +32467,7 @@
             "pkg:deb/debian/netbox": 3
         },
         "pkg:github/netdata/netdata": {
-            "pkg:deb/debian/netdata": 1
+            "pkg:deb/debian/netdata": 2
         },
         "pkg:github/netsurf-browser/libnsbmp": {
             "pkg:deb/debian/libnsbmp": 2
@@ -32497,7 +32545,7 @@
             "pkg:deb/debian/phpipam": 2
         },
         "pkg:github/plv8/plv8": {
-            "pkg:deb/debian/plv8": 1
+            "pkg:deb/debian/plv8": 2
         },
         "pkg:github/postgis/address_standardizer": {
             "pkg:deb/debian/address-standardizer": 1
@@ -33178,7 +33226,7 @@
             "pkg:deb/debian/node-open": 1
         },
         "pkg:npm/axios": {
-            "pkg:deb/debian/node-axios": 14
+            "pkg:deb/debian/node-axios": 28
         },
         "pkg:npm/body-parser": {
             "pkg:deb/debian/node-body-parser": 2
@@ -33256,6 +33304,9 @@
             "pkg:deb/debian/node-mocha": 2,
             "pkg:deb/debian/node-postcss": 2
         },
+        "pkg:npm/node-fetch": {
+            "pkg:deb/debian/node-fetch": 1
+        },
         "pkg:npm/node-forge": {
             "pkg:deb/debian/node-node-forge": 1
         },
@@ -33284,7 +33335,7 @@
             "pkg:deb/debian/node-anymatch": 2
         },
         "pkg:npm/pnpm": {
-            "pkg:deb/debian/pnpm": 3
+            "pkg:deb/debian/pnpm": 5
         },
         "pkg:npm/protobufjs": {
             "pkg:deb/debian/node-protobufjs": 1
@@ -33452,13 +33503,13 @@
             "pkg:deb/debian/airflow": 40
         },
         "pkg:pypi/apache-airflow-core": {
-            "pkg:deb/debian/airflow": 84
+            "pkg:deb/debian/airflow": 93
         },
         "pkg:pypi/apache-airflow-task-sdk": {
             "pkg:deb/debian/airflow": 1
         },
         "pkg:pypi/asyncssh": {
-            "pkg:deb/debian/python-asyncssh": 5
+            "pkg:deb/debian/python-asyncssh": 6
         },
         "pkg:pypi/biopython": {
             "pkg:deb/debian/python-biopython": 1
@@ -33471,6 +33522,9 @@
         },
         "pkg:pypi/crank": {
             "pkg:deb/debian/turbogears2": 1
+        },
+        "pkg:pypi/deluge": {
+            "pkg:deb/debian/deluge": 1
         },
         "pkg:pypi/django-allauth": {
             "pkg:deb/debian/django-allauth": 2
@@ -33642,7 +33696,7 @@
             "pkg:deb/debian/uv": 4
         },
         "pkg:pypi/vllm": {
-            "pkg:deb/debian/vllm": 57
+            "pkg:deb/debian/vllm": 59
         },
         "pkg:pypi/wcmatch": {
             "pkg:deb/debian/python-wcmatch": 1

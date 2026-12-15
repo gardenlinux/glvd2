@@ -771,7 +771,9 @@
         ],
         "CPEs": null,
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/grobian/antiword"
+        ]
     },
     "pkg:deb/debian/antlr4": {
         "VendorProductIDs": [
@@ -4045,11 +4047,16 @@
     },
     "pkg:deb/debian/deluge": {
         "VendorProductIDs": [
+            "\"deluge-torrent\":\"deluge\"",
             "\"n/a\":\"deluge-web\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:deluge-torrent:deluge:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:pypi/deluge"
+        ]
     },
     "pkg:deb/debian/derby": {
         "VendorProductIDs": [
@@ -6786,7 +6793,8 @@
             "\"libgme\":\"game-music-emu\""
         ],
         "CPEs": [
-            "cpe:2.3:a:game-music-emu_project:game-music-emu:*:*:*:*:*:*:*:*"
+            "cpe:2.3:a:game-music-emu_project:game-music-emu:*:*:*:*:*:*:*:*",
+            "cpe:2.3:a:libgme:game_music_emu:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
         "PackageURLs": [
@@ -11410,6 +11418,14 @@
         ],
         "PackageURLs": null
     },
+    "pkg:deb/debian/id3lib3.8.3": {
+        "VendorProductIDs": [
+            "\"id3lib\":\"id3lib\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/ignition": {
         "VendorProductIDs": [
             "\"n/a\":\"coreos/ignition\""
@@ -13632,9 +13648,11 @@
     },
     "pkg:deb/debian/less": {
         "VendorProductIDs": [
+            "\"greenwoodsoftware\":\"less\"",
             "\"netapp\":\"less\""
         ],
         "CPEs": [
+            "cpe:2.3:a:greenwoodsoftware:less:*:*:*:*:*:*:*:*",
             "cpe:2.3:a:netapp:less:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
@@ -19215,7 +19233,9 @@
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"memcached\""
         ],
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/memcached/memcached"
+        ]
     },
     "pkg:deb/debian/mercurial": {
         "VendorProductIDs": [
@@ -21382,6 +21402,7 @@
     },
     "pkg:deb/debian/node-css-what": {
         "VendorProductIDs": [
+            "\"fb55\":\"css-what\"",
             "\"n/a\":\"css-what\""
         ],
         "CPEs": null,
@@ -21561,9 +21582,13 @@
             "\"node-fetch\":\"node-fetch\"",
             "\"node-fetch\":\"node-fetch/node-fetch\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:node-fetch_project:node-fetch:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:npm/node-fetch"
+        ]
     },
     "pkg:deb/debian/node-flatted": {
         "VendorProductIDs": [
@@ -25969,6 +25994,7 @@
         ],
         "PackageURLs": [
             "pkg:cpan/CPAN-Meta-YAML",
+            "pkg:cpan/Module-Load",
             "pkg:cpan/libnet",
             "pkg:cpan/perl",
             "pkg:cpan/podlators"
@@ -30281,6 +30307,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/qt6-webengine": {
+        "VendorProductIDs": [
+            "\"qt\":\"qtwebengine\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:qt:qtwebengine:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/qt6-websockets": {
         "VendorProductIDs": [
             "\"qt\":\"qt framework\""
@@ -30742,6 +30778,17 @@
             "\"rawtherapee\":\"rawtherapee\""
         ],
         "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/raylib": {
+        "VendorProductIDs": [
+            "\"n/a\":\"raysan5/raylib\"",
+            "\"raysan5\":\"raylib\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:raysan5:raylib:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
         "PackageURLs": null
     },
