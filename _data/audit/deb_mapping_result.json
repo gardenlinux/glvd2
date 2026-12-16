@@ -3791,6 +3791,9 @@
         "\"dignifiedquire\":\"async-tar\"": {
             "pkg:deb/debian/rust-async-tar": 1
         },
+        "\"dinhvh\":\"libetpan\"": {
+            "pkg:deb/debian/libetpan": 2
+        },
         "\"dirmngr\":\"dirmngr\"": {
             "pkg:deb/debian/dirmngr": 1
         },
@@ -4621,7 +4624,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 291
+            "pkg:deb/debian/ffmpeg": 292
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -7920,9 +7923,6 @@
         },
         "\"kanboard\":\"kanboard\"": {
             "pkg:deb/debian/kanboard": 28
-        },
-        "\"kareadita\":\"kavita\"": {
-            "pkg:deb/debian/mantis": 1
         },
         "\"kaspersky\":\"libvnc\"": {
             "pkg:deb/debian/italc": 1,
@@ -13029,7 +13029,7 @@
             "pkg:deb/debian/nvidia-open-gpu-kernel-modules": 1
         },
         "\"nvidia\":\"cuda toolkit\"": {
-            "pkg:deb/debian/nvidia-cuda-toolkit": 20
+            "pkg:deb/debian/nvidia-cuda-toolkit": 21
         },
         "\"nvidia\":\"geforce\"": {
             "pkg:deb/debian/nvidia-graphics-drivers": 88,
@@ -13161,6 +13161,12 @@
             "pkg:deb/debian/nvidia-graphics-drivers-tesla-550": 47,
             "pkg:deb/debian/nvidia-open-gpu-kernel-modules": 47
         },
+        "\"nvidia\":\"igx thor\"": {
+            "pkg:deb/debian/nvidia-open-gpu-kernel-modules": 1
+        },
+        "\"nvidia\":\"jetson thor series\"": {
+            "pkg:deb/debian/nvidia-open-gpu-kernel-modules": 1
+        },
         "\"nvidia\":\"mellanox dpdk 20.11\"": {
             "pkg:deb/debian/dpdk": 1
         },
@@ -13246,7 +13252,7 @@
             "pkg:deb/debian/nvidia-graphics-drivers-tesla-510": 2
         },
         "\"nvidia\":\"nvjpeg\"": {
-            "pkg:deb/debian/nvidia-cuda-toolkit": 4
+            "pkg:deb/debian/nvidia-cuda-toolkit": 5
         },
         "\"nvidia\":\"nvs_firmware\"": {
             "pkg:deb/debian/nvidia-graphics-drivers": 1,
@@ -13492,6 +13498,9 @@
         },
         "\"oalders\":\"lwp::useragent\"": {
             "pkg:deb/debian/libwww-perl": 1
+        },
+        "\"oath toolkit\":\"oath toolkit\"": {
+            "pkg:deb/debian/oath-toolkit": 1
         },
         "\"oauth2 proxy\":\"oauth2 proxy\"": {
             "pkg:deb/debian/oauth2-proxy": 2
@@ -20618,7 +20627,7 @@
         },
         "\"xen\":\"xen\"": {
             "pkg:deb/debian/linux": 6,
-            "pkg:deb/debian/xen": 144
+            "pkg:deb/debian/xen": 148
         },
         "\"xerial\":\"snappy-java\"": {
             "pkg:deb/debian/snappy-java": 4
@@ -20942,6 +20951,9 @@
         "\"zlib\":\"zlib\"": {
             "pkg:deb/debian/minizip": 1,
             "pkg:deb/debian/zlib": 3
+        },
+        "\"zlib-ng\":\"minizip-ng\"": {
+            "pkg:deb/debian/minizip-ng": 1
         },
         "\"zmartzone iam\":\"mod_auth_openidc\"": {
             "pkg:deb/debian/libapache2-mod-auth-openidc": 1
@@ -23000,6 +23012,9 @@
         },
         "cpe:2.3:a:libesedb_project:libesedb:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libesedb": 1
+        },
+        "cpe:2.3:a:libetpan_project:libetpan:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/libetpan": 2
         },
         "cpe:2.3:a:libexif_project:libexif:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libexif": 3
@@ -27122,16 +27137,19 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 77
+            "pkg:deb/debian/qemu": 81
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
-            "pkg:deb/debian/qemu": 66
+            "pkg:deb/debian/qemu": 70
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-rhev\"": {
             "pkg:deb/debian/qemu": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"quarkus-undertow\"": {
             "pkg:deb/debian/undertow": 8
+        },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"realmd\"": {
+            "pkg:deb/debian/realmd": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"redis\"": {
             "pkg:deb/debian/redis": 4
@@ -27539,6 +27557,7 @@
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk11-openshift-rhel8\"": {
             "pkg:deb/debian/keycloak": 3,
+            "pkg:deb/debian/libjgroups-java": 1,
             "pkg:deb/debian/netty": 7,
             "pkg:deb/debian/resteasy": 2,
             "pkg:deb/debian/resteasy3.0": 2,
@@ -27547,6 +27566,7 @@
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk17-openshift-rhel8\"": {
             "pkg:deb/debian/keycloak": 3,
+            "pkg:deb/debian/libjgroups-java": 1,
             "pkg:deb/debian/netty": 7,
             "pkg:deb/debian/resteasy": 2,
             "pkg:deb/debian/resteasy3.0": 2,
@@ -27555,6 +27575,7 @@
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk8-openshift-rhel8\"": {
             "pkg:deb/debian/keycloak": 3,
+            "pkg:deb/debian/libjgroups-java": 1,
             "pkg:deb/debian/netty": 7,
             "pkg:deb/debian/resteasy": 2,
             "pkg:deb/debian/resteasy3.0": 2,
@@ -27563,6 +27584,9 @@
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-parent\"": {
             "pkg:deb/debian/jbossas4": 3
+        },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jgroups\"": {
+            "pkg:deb/debian/libjgroups-java": 1
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jws5-tomcat\"": {
             "pkg:deb/debian/jss": 1
@@ -32199,6 +32223,9 @@
         },
         "pkg:github/diegonehab/rply": {
             "pkg:deb/debian/python-rply": 1
+        },
+        "pkg:github/dinhvh/libetpan": {
+            "pkg:deb/debian/libetpan": 2
         },
         "pkg:github/dlbeer/quirc": {
             "pkg:deb/debian/quirc": 1
