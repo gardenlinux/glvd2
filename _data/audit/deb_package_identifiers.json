@@ -6561,9 +6561,13 @@
         "VendorProductIDs": [
             "\"signalwire\":\"freeswitch\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:freeswitch:freeswitch:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/signalwire/freeswitch"
+        ]
     },
     "pkg:deb/debian/freetype": {
         "VendorProductIDs": [
@@ -31685,9 +31689,13 @@
         "VendorProductIDs": [
             "\"premailer\":\"css_parser\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:premailer:css_parser:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:gem/css_parser"
+        ]
     },
     "pkg:deb/debian/ruby-dalli": {
         "VendorProductIDs": [

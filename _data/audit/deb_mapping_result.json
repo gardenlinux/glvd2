@@ -1753,8 +1753,8 @@
             "pkg:deb/debian/libcommons-fileupload-java": 1,
             "pkg:deb/debian/tocmat10": 1,
             "pkg:deb/debian/tocmat11": 3,
-            "pkg:deb/debian/tomcat10": 117,
-            "pkg:deb/debian/tomcat11": 96,
+            "pkg:deb/debian/tomcat10": 118,
+            "pkg:deb/debian/tomcat11": 97,
             "pkg:deb/debian/tomcat6": 13,
             "pkg:deb/debian/tomcat7": 29,
             "pkg:deb/debian/tomcat8": 50,
@@ -6399,7 +6399,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "\"gpac\":\"gpac\"": {
-            "pkg:deb/debian/gpac": 131
+            "pkg:deb/debian/gpac": 133
         },
         "\"gpac\":\"gpac/gpac\"": {
             "pkg:deb/debian/gpac": 47
@@ -15024,7 +15024,7 @@
             "pkg:deb/debian/php-nrk-predis": 1
         },
         "\"premailer\":\"css_parser\"": {
-            "pkg:deb/debian/ruby-css-parser": 2
+            "pkg:deb/debian/ruby-css-parser": 3
         },
         "\"preyproject\":\"prey\"": {
             "pkg:deb/debian/prey": 1
@@ -17974,7 +17974,7 @@
             "pkg:deb/debian/signal-desktop": 2
         },
         "\"signalwire\":\"freeswitch\"": {
-            "pkg:deb/debian/freeswitch": 40
+            "pkg:deb/debian/freeswitch": 41
         },
         "\"sigstore\":\"cosign\"": {
             "pkg:deb/debian/cosign": 9,
@@ -18335,7 +18335,7 @@
             "pkg:deb/debian/sqlite3": 1
         },
         "\"sqlite\":\"sqlite\"": {
-            "pkg:deb/debian/sqlite3": 20
+            "pkg:deb/debian/sqlite3": 21
         },
         "\"sqlite\":\"sqlite3\"": {
             "pkg:deb/debian/sqlite3": 1
@@ -18750,7 +18750,7 @@
             "pkg:deb/debian/symfony": 1
         },
         "\"syncthing\":\"syncthing\"": {
-            "pkg:deb/debian/syncthing": 3
+            "pkg:deb/debian/syncthing": 4
         },
         "\"synology\":\"diskstation manager\"": {
             "pkg:deb/debian/netatalk": 1
@@ -22129,6 +22129,9 @@
             "pkg:deb/debian/freerdp2": 198,
             "pkg:deb/debian/freerdp3": 198
         },
+        "cpe:2.3:a:freeswitch:freeswitch:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/freeswitch": 1
+        },
         "cpe:2.3:a:frontaccounting:frontaccounting:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/frontaccounting": 6
         },
@@ -22509,7 +22512,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "cpe:2.3:a:gpac:gpac:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/gpac": 184
+            "pkg:deb/debian/gpac": 186
         },
         "cpe:2.3:a:gpsd_project:gpsd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gpsd": 2
@@ -24347,6 +24350,9 @@
         "cpe:2.3:a:praat:praat:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/praat": 1
         },
+        "cpe:2.3:a:premailer:css_parser:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/ruby-css-parser": 1
+        },
         "cpe:2.3:a:prismjs:prism:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/node-prismjs": 1
         },
@@ -24977,7 +24983,7 @@
             "pkg:deb/debian/libspring-java": 1
         },
         "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/sqlite3": 17
+            "pkg:deb/debian/sqlite3": 18
         },
         "cpe:2.3:a:sqlitedict:sqlitedict:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/sqlitedict": 1
@@ -25057,7 +25063,7 @@
             "pkg:deb/debian/symfony": 1
         },
         "cpe:2.3:a:syncthing:syncthing:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/syncthing": 1
+            "pkg:deb/debian/syncthing": 2
         },
         "cpe:2.3:a:systeminformation:systeminformation:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/node-systeminformation": 1
@@ -26078,7 +26084,7 @@
             "pkg:deb/debian/efivar": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"emacs\"": {
-            "pkg:deb/debian/emacs": 4
+            "pkg:deb/debian/emacs": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"environment-modules\"": {
             "pkg:deb/debian/modules": 1
@@ -31981,6 +31987,9 @@
         "pkg:gem/commonmarker": {
             "pkg:deb/debian/ruby-commonmarker": 1
         },
+        "pkg:gem/css_parser": {
+            "pkg:deb/debian/ruby-css-parser": 1
+        },
         "pkg:gem/httparty": {
             "pkg:deb/debian/ruby-httparty": 1
         },
@@ -32346,7 +32355,7 @@
             "pkg:deb/debian/libxml2": 4
         },
         "pkg:github/gpac/gpac": {
-            "pkg:deb/debian/gpac": 107
+            "pkg:deb/debian/gpac": 109
         },
         "pkg:github/gphoto/libgphoto2": {
             "pkg:deb/debian/libgphoto2": 1
@@ -32705,6 +32714,9 @@
         "pkg:github/shaarli/Shaarli": {
             "pkg:deb/debian/shaarli": 1
         },
+        "pkg:github/signalwire/freeswitch": {
+            "pkg:deb/debian/freeswitch": 1
+        },
         "pkg:github/sleuthkit/sleuthkit": {
             "pkg:deb/debian/sleuthkit": 2
         },
@@ -32712,7 +32724,7 @@
             "pkg:deb/debian/electrum": 1
         },
         "pkg:github/sqlite/sqlite": {
-            "pkg:deb/debian/sqlite3": 4
+            "pkg:deb/debian/sqlite3": 5
         },
         "pkg:github/sshock/AFFLIBv3": {
             "pkg:deb/debian/afflib": 1
@@ -32913,7 +32925,7 @@
             "pkg:deb/debian/rekor": 1
         },
         "pkg:golang/github.com/syncthing/syncthing": {
-            "pkg:deb/debian/syncthing": 1
+            "pkg:deb/debian/syncthing": 2
         },
         "pkg:golang/github.com/traefik/traefik": {
             "pkg:deb/debian/traefik": 1
