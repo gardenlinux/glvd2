@@ -1807,6 +1807,7 @@
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"binutils\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"binutils-main\"",
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"devtoolset-12-binutils\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"gcc-toolset-11-binutils\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"gcc-toolset-12-binutils\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"gcc-toolset-14-binutils\"",
@@ -13110,6 +13111,7 @@
             "\"n/a\":\"keycloak-services\"",
             "\"n/a\":\"resteasy\"",
             "\"red hat\":\"keycloak\"",
+            "\"red hat\":\"new red hat build of keycloak 26.4.19\"",
             "\"red hat\":\"rhbk 26.0.8\"",
             "\"red hat\":\"rhpam 7.13.5 async\"",
             "\"red hat\":\"rhsso 7.6.8\"",
@@ -14141,6 +14143,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/libclone-perl": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Clone\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/Clone"
+        ]
+    },
     "pkg:deb/debian/libcoap": {
         "VendorProductIDs": [
             "\"libcoap\":\"libcoap\"",
@@ -14471,7 +14483,9 @@
         "PackageIDs": [
             "\"https://cpan.org/modules\":\"CryptX\""
         ],
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:cpan/CryptX"
+        ]
     },
     "pkg:deb/debian/libcss-minifier-xs-perl": {
         "VendorProductIDs": [
@@ -14728,6 +14742,16 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/liberror-perl": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Error\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/Error"
+        ]
     },
     "pkg:deb/debian/libesedb": {
         "VendorProductIDs": [
@@ -20565,13 +20589,16 @@
     },
     "pkg:deb/debian/neovim": {
         "VendorProductIDs": [
-            "\"n/a\":\"neovim\""
+            "\"n/a\":\"neovim\"",
+            "\"neovim\":\"neovim\""
         ],
         "CPEs": [
             "cpe:2.3:a:neovim:neovim:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/neovim/neovim"
+        ]
     },
     "pkg:deb/debian/net-snmp": {
         "VendorProductIDs": [
@@ -36117,6 +36144,22 @@
         "PackageIDs": [
             "\"https://github.com/verdammelt/tnef\":\"tnef\""
         ],
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/tocmat10": {
+        "VendorProductIDs": [
+            "\"apache software foundation\":\"apache tomcat\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/tocmat11": {
+        "VendorProductIDs": [
+            "\"apache software foundation\":\"apache tomcat\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
         "PackageURLs": null
     },
     "pkg:deb/debian/tomcat-native": {
