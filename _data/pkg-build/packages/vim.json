@@ -29,6 +29,21 @@
         "upstream_src": false,
         "has_patches": false
       }
+    },
+    "2:9.2.1479-1gl0~bp2150": {
+      "pkg_name": "vim",
+      "version": "2:9.2.1479-1gl0~bp2150",
+      "purl": "pkg:deb/gardenlinux/vim",
+      "repo": "bp-package-vim",
+      "commit": "27457eedf5131504e934f6d3e0a15cb7e4d32a12",
+      "provenance": "taken-from-testing",
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": true,
+        "upstream_src": false,
+        "has_patches": false
+      }
     }
   }
 }

@@ -55,6 +55,37 @@
         "has_patches": true,
         "upstream_version": "6.18.65"
       }
+    },
+    "6.18.67-1gl0~bp2150": {
+      "pkg_name": "linux",
+      "version": "6.18.67-1gl0~bp2150",
+      "purl": "pkg:deb/gardenlinux/linux",
+      "repo": "package-linux",
+      "commit": "69d20b3fa97328c1d75e6097513f3c365a2de6ea",
+      "provenance": "built-from-upstream",
+      "provenance_override": {
+        "automatic": {
+          "provenance": "unknown"
+        },
+        "configured": {
+          "provenance": "built-from-upstream",
+          "reason": "Assess kernel versions using upstream applicability and branch-specific affectedness."
+        }
+      },
+      "fixed_cves": [
+        {
+          "id": "CVE-2026-31688",
+          "kind": "patch-filename"
+        }
+      ],
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": false,
+        "upstream_src": false,
+        "has_patches": true,
+        "upstream_version": "6.18.67"
+      }
     }
   }
 }

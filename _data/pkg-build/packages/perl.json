@@ -16,6 +16,22 @@
         "upstream_version": "5.40.1-8"
       }
     },
+    "5.40.1-8+really5.44.0-3gl0~bp2150": {
+      "pkg_name": "perl",
+      "version": "5.40.1-8+really5.44.0-3gl0~bp2150",
+      "purl": "pkg:deb/gardenlinux/perl",
+      "repo": "package-perl",
+      "commit": "6171516e96c5b41dc054cc5706c7c186d488e2da",
+      "provenance": "patched-from-debian",
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": true,
+        "upstream_src": false,
+        "has_patches": true,
+        "upstream_version": "5.40.1-8"
+      }
+    },
     "5.42.2-3gl0~bp1877": {
       "pkg_name": "perl",
       "version": "5.42.2-3gl0~bp1877",

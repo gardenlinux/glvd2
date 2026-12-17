@@ -26,6 +26,22 @@
         "upstream_version": "2.10.0"
       }
     },
+    "2.11.0-2gl1+bp2150": {
+      "pkg_name": "expat",
+      "version": "2.11.0-2gl1+bp2150",
+      "purl": "pkg:deb/gardenlinux/expat",
+      "repo": "package-expat",
+      "commit": "429ff108d6a0da2a8dc77d1917dc3cfa3a4d530e",
+      "provenance": "taken-from-testing",
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": true,
+        "salsa_src": false,
+        "upstream_src": false,
+        "has_patches": false,
+        "upstream_version": "2.11.0"
+      }
+    },
     "2.9.0-1gl0~bp1877": {
       "pkg_name": "expat",
       "version": "2.9.0-1gl0~bp1877",
