@@ -3979,7 +3979,9 @@
             "cpe:2.3:a:offis:dcmtk:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/dcmtk/dcmtk"
+        ]
     },
     "pkg:deb/debian/dcraw": {
         "VendorProductIDs": [
@@ -7074,6 +7076,16 @@
         "PackageIDs": null,
         "PackageURLs": [
             "pkg:golang/github.com/dundee/gdu/v5"
+        ]
+    },
+    "pkg:deb/debian/geany": {
+        "VendorProductIDs": [
+            "\"geany\":\"geany\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/geany/geany"
         ]
     },
     "pkg:deb/debian/geckodriver": {
@@ -14081,6 +14093,14 @@
             "pkg:cpan/Catalyst-Plugin-Static-Simple"
         ]
     },
+    "pkg:deb/debian/libcddb": {
+        "VendorProductIDs": [
+            "\"libcddb\":\"libcddb\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/libcdio": {
         "VendorProductIDs": [
             "\"gnu\":\"libcdio\""
@@ -15089,11 +15109,14 @@
     },
     "pkg:deb/debian/libgwenhywfar": {
         "VendorProductIDs": [
-            "\"libgwenhywfar\":\"libgwenhywfar\""
+            "\"libgwenhywfar\":\"libgwenhywfar\"",
+            "\"martin preuss\":\"gwenhywfar\""
         ],
         "CPEs": null,
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/aqbanking/gwenhywfar"
+        ]
     },
     "pkg:deb/debian/libgxps": {
         "VendorProductIDs": [
@@ -20811,6 +20834,7 @@
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"eap8-netty\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"eap8-netty-transport-native-epoll\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty\"",
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-buffer\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-base\"",
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec-classes-quic\"",
@@ -20839,6 +20863,7 @@
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk11-openshift-rhel8\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk17-openshift-rhel8\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk8-openshift-rhel8\"",
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-buffer\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-dns\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-haproxy\"",
@@ -20851,7 +20876,8 @@
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-socks\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec-stomp\"",
             "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-handler\"",
-            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-resolver-dns\""
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-resolver-dns\"",
+            "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-transport-classes-kqueue\""
         ],
         "PackageURLs": [
             "pkg:maven/io.netty/netty-codec-classes-quic",
@@ -30747,6 +30773,18 @@
             "pkg:github/radareorg/radare2"
         ]
     },
+    "pkg:deb/debian/radicale": {
+        "VendorProductIDs": [
+            "\"kozea\":\"radicale\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:radicale:radicale:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/radicale"
+        ]
+    },
     "pkg:deb/debian/radsecproxy": {
         "VendorProductIDs": [
             "\"radsecproxy\":\"radsecproxy\""
@@ -30808,6 +30846,14 @@
         "CPEs": [
             "cpe:2.3:a:tencent:rapidjson:*:*:*:*:*:*:*:*"
         ],
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/rapidyaml": {
+        "VendorProductIDs": [
+            "\"biojppm\":\"rapidyaml\""
+        ],
+        "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
     },
@@ -30957,6 +31003,14 @@
     "pkg:deb/debian/readest": {
         "VendorProductIDs": [
             "\"readest\":\"readest\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/readsb": {
+        "VendorProductIDs": [
+            "\"wiedehopf\":\"readsb\""
         ],
         "CPEs": null,
         "PackageIDs": null,
@@ -36186,22 +36240,6 @@
         "PackageIDs": [
             "\"https://github.com/verdammelt/tnef\":\"tnef\""
         ],
-        "PackageURLs": null
-    },
-    "pkg:deb/debian/tocmat10": {
-        "VendorProductIDs": [
-            "\"apache software foundation\":\"apache tomcat\""
-        ],
-        "CPEs": null,
-        "PackageIDs": null,
-        "PackageURLs": null
-    },
-    "pkg:deb/debian/tocmat11": {
-        "VendorProductIDs": [
-            "\"apache software foundation\":\"apache tomcat\""
-        ],
-        "CPEs": null,
-        "PackageIDs": null,
         "PackageURLs": null
     },
     "pkg:deb/debian/tomcat-native": {

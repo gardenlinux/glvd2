@@ -1441,7 +1441,7 @@
             "pkg:deb/debian/commons-beanutils": 1
         },
         "\"apache software foundation\":\"apache commons codec\"": {
-            "pkg:deb/debian/libcommons-codec-java": 1
+            "pkg:deb/debian/libcommons-codec-java": 2
         },
         "\"apache software foundation\":\"apache commons compress\"": {
             "pkg:deb/debian/libcommons-compress-java": 10
@@ -1751,10 +1751,8 @@
         },
         "\"apache software foundation\":\"apache tomcat\"": {
             "pkg:deb/debian/libcommons-fileupload-java": 1,
-            "pkg:deb/debian/tocmat10": 1,
-            "pkg:deb/debian/tocmat11": 3,
-            "pkg:deb/debian/tomcat10": 118,
-            "pkg:deb/debian/tomcat11": 97,
+            "pkg:deb/debian/tomcat10": 119,
+            "pkg:deb/debian/tomcat11": 100,
             "pkg:deb/debian/tomcat6": 13,
             "pkg:deb/debian/tomcat7": 29,
             "pkg:deb/debian/tomcat8": 50,
@@ -1957,9 +1955,9 @@
             "pkg:deb/debian/subversion": 1
         },
         "\"apache\":\"tomcat\"": {
-            "pkg:deb/debian/tomcat10": 7,
-            "pkg:deb/debian/tomcat8": 3,
-            "pkg:deb/debian/tomcat9": 8
+            "pkg:deb/debian/tomcat10": 6,
+            "pkg:deb/debian/tomcat8": 2,
+            "pkg:deb/debian/tomcat9": 7
         },
         "\"apache\":\"tomcat_connectors\"": {
             "pkg:deb/debian/libapache-mod-jk": 1
@@ -2037,8 +2035,8 @@
             "pkg:deb/debian/wpewebkit": 9
         },
         "\"apple\":\"ipados\"": {
-            "pkg:deb/debian/webkit2gtk": 19,
-            "pkg:deb/debian/wpewebkit": 19
+            "pkg:deb/debian/webkit2gtk": 20,
+            "pkg:deb/debian/wpewebkit": 20
         },
         "\"apple\":\"iphone_os\"": {
             "pkg:deb/debian/webkit2gtk": 11,
@@ -2603,6 +2601,9 @@
         },
         "\"binwiederhier\":\"ntfy\"": {
             "pkg:deb/debian/ntfy": 4
+        },
+        "\"biojppm\":\"rapidyaml\"": {
+            "pkg:deb/debian/rapidyaml": 1
         },
         "\"biopython\":\"biopython\"": {
             "pkg:deb/debian/python-biopython": 1
@@ -4932,6 +4933,9 @@
         "\"gdraheim\":\"zziplib\"": {
             "pkg:deb/debian/zziplib": 2
         },
+        "\"geany\":\"geany\"": {
+            "pkg:deb/debian/geany": 1
+        },
         "\"geekman\":\"tinysvcmdns\"": {
             "pkg:deb/debian/shairport-sync": 1
         },
@@ -5247,7 +5251,7 @@
             "pkg:deb/debian/glpi": 2
         },
         "\"glpi-project\":\"glpi\"": {
-            "pkg:deb/debian/glpi": 186
+            "pkg:deb/debian/glpi": 187
         },
         "\"glpi-project\":\"glpi-agent\"": {
             "pkg:deb/debian/glpi": 3
@@ -7571,7 +7575,7 @@
             "pkg:deb/debian/jasperreports": 2
         },
         "\"jazzband\":\"tablib\"": {
-            "pkg:deb/debian/python-tablib": 1
+            "pkg:deb/debian/python-tablib": 2
         },
         "\"jbardin\":\"scp.py\"": {
             "pkg:deb/debian/python-scp": 1
@@ -8140,6 +8144,9 @@
         "\"kozea\":\"cairosvg\"": {
             "pkg:deb/debian/cairosvg": 4
         },
+        "\"kozea\":\"radicale\"": {
+            "pkg:deb/debian/radicale": 1
+        },
         "\"kozea\":\"weasyprint\"": {
             "pkg:deb/debian/weasyprint": 5
         },
@@ -8324,6 +8331,9 @@
         },
         "\"libbpg\":\"libbpg\"": {
             "pkg:deb/debian/ffmpeg": 1
+        },
+        "\"libcddb\":\"libcddb\"": {
+            "pkg:deb/debian/libcddb": 1
         },
         "\"libcoap\":\"libcoap\"": {
             "pkg:deb/debian/libcoap": 3,
@@ -8595,10 +8605,10 @@
             "pkg:deb/debian/limesurvey": 1
         },
         "\"limesurvey\":\"limesurvey community edition\"": {
-            "pkg:deb/debian/limesurvey": 12
+            "pkg:deb/debian/limesurvey": 16
         },
         "\"limesurvey\":\"limesurvey\"": {
-            "pkg:deb/debian/limesurvey": 22
+            "pkg:deb/debian/limesurvey": 18
         },
         "\"linaro/op-tee\":\"op-tee\"": {
             "pkg:deb/debian/optee-os": 7
@@ -8640,7 +8650,7 @@
             "pkg:deb/debian/linux": 43
         },
         "\"linux\":\"linux\"": {
-            "pkg:deb/debian/linux": 21057,
+            "pkg:deb/debian/linux": 21369,
             "pkg:deb/debian/xen": 4
         },
         "\"linux\":\"linux_kernel\"": {
@@ -8893,6 +8903,9 @@
         },
         "\"marshmallow-code\":\"marshmallow\"": {
             "pkg:deb/debian/python-marshmallow": 1
+        },
+        "\"martin preuss\":\"gwenhywfar\"": {
+            "pkg:deb/debian/libgwenhywfar": 2
         },
         "\"masqmail\":\"masqmail\"": {
             "pkg:deb/debian/masqmail": 1
@@ -11744,7 +11757,7 @@
             "pkg:deb/debian/pgagent": 1
         },
         "\"n/a\":\"pgbouncer\"": {
-            "pkg:deb/debian/pgbouncer": 13
+            "pkg:deb/debian/pgbouncer": 23
         },
         "\"n/a\":\"pglogical\"": {
             "pkg:deb/debian/pglogical": 1
@@ -13577,7 +13590,7 @@
             "pkg:deb/debian/dcmtk": 5
         },
         "\"offis\":\"dcmtk\"": {
-            "pkg:deb/debian/dcmtk": 21
+            "pkg:deb/debian/dcmtk": 23
         },
         "\"offis.de\":\"dcmtk\"": {
             "pkg:deb/debian/dcmtk": 1
@@ -14079,7 +14092,7 @@
             "pkg:deb/debian/openvpn": 1
         },
         "\"openvpn\":\"openvpn\"": {
-            "pkg:deb/debian/openvpn": 36
+            "pkg:deb/debian/openvpn": 37
         },
         "\"openvpn\":\"openvpn2\"": {
             "pkg:deb/debian/openvpn": 1
@@ -15880,7 +15893,7 @@
             "pkg:deb/debian/libyang": 2
         },
         "\"red hat\":\"new red hat build of keycloak 26.4.19\"": {
-            "pkg:deb/debian/keycloak": 2
+            "pkg:deb/debian/keycloak": 10
         },
         "\"red hat\":\"newlib\"": {
             "pkg:deb/debian/newlib": 8,
@@ -20106,7 +20119,7 @@
             "pkg:deb/debian/vllm": 2
         },
         "\"vllm-project\":\"vllm\"": {
-            "pkg:deb/debian/vllm": 140
+            "pkg:deb/debian/vllm": 141
         },
         "\"vllm-project\":\"vllm-project/vllm\"": {
             "pkg:deb/debian/vllm": 4
@@ -20339,6 +20352,9 @@
         "\"wi-fi alliance\":\"wpa_supplicant with sae support\"": {
             "pkg:deb/debian/wpa": 5
         },
+        "\"wiedehopf\":\"readsb\"": {
+            "pkg:deb/debian/readsb": 4
+        },
         "\"wikimedia foundation\":\"abusefilter\"": {
             "pkg:deb/debian/mediawiki": 3
         },
@@ -20453,7 +20469,7 @@
             "pkg:deb/debian/wireshark": 2
         },
         "\"wireshark foundation\":\"wireshark\"": {
-            "pkg:deb/debian/wireshark": 223
+            "pkg:deb/debian/wireshark": 224
         },
         "\"wireshark\":\"wireshark\"": {
             "pkg:deb/debian/wireshark": 11
@@ -20627,7 +20643,7 @@
         },
         "\"xen\":\"xen\"": {
             "pkg:deb/debian/linux": 6,
-            "pkg:deb/debian/xen": 148
+            "pkg:deb/debian/xen": 156
         },
         "\"xerial\":\"snappy-java\"": {
             "pkg:deb/debian/snappy-java": 4
@@ -21314,9 +21330,9 @@
             "pkg:deb/debian/subversion": 1
         },
         "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/tomcat10": 7,
-            "pkg:deb/debian/tomcat8": 2,
-            "pkg:deb/debian/tomcat9": 7
+            "pkg:deb/debian/tomcat10": 6,
+            "pkg:deb/debian/tomcat8": 1,
+            "pkg:deb/debian/tomcat9": 6
         },
         "cpe:2.3:a:apache:tomcat_connectors:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libapache-mod-jk": 1
@@ -23139,10 +23155,10 @@
             "pkg:deb/debian/lighttpd": 2
         },
         "cpe:2.3:a:limesurvey:limesurvey:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/limesurvey": 20
+            "pkg:deb/debian/limesurvey": 16
         },
         "cpe:2.3:a:limesurvey:limesurvey_community_edition:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/limesurvey": 12
+            "pkg:deb/debian/limesurvey": 16
         },
         "cpe:2.3:a:linux:kernel:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/linux": 2
@@ -23824,7 +23840,7 @@
             "pkg:deb/debian/odoo": 3
         },
         "cpe:2.3:a:offis:dcmtk:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/dcmtk": 17
+            "pkg:deb/debian/dcmtk": 19
         },
         "cpe:2.3:a:offlineimap:offlineimap:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/offlineimap3": 1
@@ -24593,6 +24609,9 @@
         "cpe:2.3:a:radareorg:radare2:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/radare2": 10
         },
+        "cpe:2.3:a:radicale:radicale:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/radicale": 1
+        },
         "cpe:2.3:a:rails:rails:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/rails": 5
         },
@@ -25341,7 +25360,7 @@
             "pkg:deb/debian/cron": 1
         },
         "cpe:2.3:a:vllm-project:vllm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vllm": 11
+            "pkg:deb/debian/vllm": 12
         },
         "cpe:2.3:a:vllm:vllm:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/vllm": 61
@@ -25781,7 +25800,7 @@
             "pkg:deb/debian/linux": 6
         },
         "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/linux": 21049
+            "pkg:deb/debian/linux": 21361
         },
         "cpe:2.3:o:linux_mint:xreader:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xreader": 2
@@ -26099,7 +26118,7 @@
             "pkg:deb/debian/erlang": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"evince\"": {
-            "pkg:deb/debian/evince": 2
+            "pkg:deb/debian/evince": 4
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"evolution\"": {
             "pkg:deb/debian/evolution": 1
@@ -26396,7 +26415,7 @@
             "pkg:deb/debian/keycloak": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 163
+            "pkg:deb/debian/keycloak": 171
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"krb5\"": {
             "pkg:deb/debian/krb5": 13
@@ -26640,6 +26659,9 @@
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty\"": {
             "pkg:deb/debian/netty": 18
         },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-buffer\"": {
+            "pkg:deb/debian/netty": 4
+        },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-codec\"": {
             "pkg:deb/debian/netty": 2
         },
@@ -26698,7 +26720,7 @@
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler\"": {
-            "pkg:deb/debian/netty": 5
+            "pkg:deb/debian/netty": 8
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-handler-proxy\"": {
             "pkg:deb/debian/netty": 1
@@ -26710,7 +26732,7 @@
             "pkg:deb/debian/netty": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-transport-classes-kqueue\"": {
-            "pkg:deb/debian/netty": 1
+            "pkg:deb/debian/netty": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"netty-transport-sctp\"": {
             "pkg:deb/debian/netty": 1
@@ -27143,10 +27165,10 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 81
+            "pkg:deb/debian/qemu": 88
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
-            "pkg:deb/debian/qemu": 70
+            "pkg:deb/debian/qemu": 77
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-rhev\"": {
             "pkg:deb/debian/qemu": 5
@@ -27176,7 +27198,7 @@
             "pkg:deb/debian/resteasy": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rh-sso7-keycloak\"": {
-            "pkg:deb/debian/keycloak": 57
+            "pkg:deb/debian/keycloak": 64
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rhoso-openvswitch\"": {
             "pkg:deb/debian/openvswitch": 1
@@ -27384,7 +27406,7 @@
             "pkg:deb/debian/wildfly": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"wildfly-controller\"": {
-            "pkg:deb/debian/wildfly": 1
+            "pkg:deb/debian/wildfly": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"wildfly-controller-client\"": {
             "pkg:deb/debian/wildfly": 1
@@ -27564,29 +27586,29 @@
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk11-openshift-rhel8\"": {
             "pkg:deb/debian/keycloak": 3,
             "pkg:deb/debian/libjgroups-java": 1,
-            "pkg:deb/debian/netty": 7,
+            "pkg:deb/debian/netty": 8,
             "pkg:deb/debian/resteasy": 2,
             "pkg:deb/debian/resteasy3.0": 2,
             "pkg:deb/debian/undertow": 4,
-            "pkg:deb/debian/wildfly": 2
+            "pkg:deb/debian/wildfly": 3
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk17-openshift-rhel8\"": {
             "pkg:deb/debian/keycloak": 3,
             "pkg:deb/debian/libjgroups-java": 1,
-            "pkg:deb/debian/netty": 7,
+            "pkg:deb/debian/netty": 8,
             "pkg:deb/debian/resteasy": 2,
             "pkg:deb/debian/resteasy3.0": 2,
             "pkg:deb/debian/undertow": 5,
-            "pkg:deb/debian/wildfly": 2
+            "pkg:deb/debian/wildfly": 3
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-7/eap74-els-openjdk8-openshift-rhel8\"": {
             "pkg:deb/debian/keycloak": 3,
             "pkg:deb/debian/libjgroups-java": 1,
-            "pkg:deb/debian/netty": 7,
+            "pkg:deb/debian/netty": 8,
             "pkg:deb/debian/resteasy": 2,
             "pkg:deb/debian/resteasy3.0": 2,
             "pkg:deb/debian/undertow": 5,
-            "pkg:deb/debian/wildfly": 2
+            "pkg:deb/debian/wildfly": 3
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"jboss-eap-parent\"": {
             "pkg:deb/debian/jbossas4": 3
@@ -27651,6 +27673,9 @@
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"mod_proxy_cluster\"": {
             "pkg:deb/debian/libapache2-mod-cluster": 2
         },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-buffer\"": {
+            "pkg:deb/debian/netty": 4
+        },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-codec\"": {
             "pkg:deb/debian/netty": 1
         },
@@ -27685,9 +27710,12 @@
             "pkg:deb/debian/netty": 2
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-handler\"": {
-            "pkg:deb/debian/netty": 2
+            "pkg:deb/debian/netty": 5
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-resolver-dns\"": {
+            "pkg:deb/debian/netty": 1
+        },
+        "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"netty-transport-classes-kqueue\"": {
             "pkg:deb/debian/netty": 1
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"networkmanager\"": {
@@ -27768,7 +27796,7 @@
             "pkg:deb/debian/wildfly": 1
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"wildfly-controller\"": {
-            "pkg:deb/debian/wildfly": 1
+            "pkg:deb/debian/wildfly": 2
         },
         "\"https://access.redhat.com/jbossnetwork/restricted/listSoftware.html\":\"wildfly-controller-client\"": {
             "pkg:deb/debian/wildfly": 1
@@ -30611,7 +30639,7 @@
             "pkg:deb/debian/commons-beanutils": 1
         },
         "\"https://repo.maven.apache.org/maven2\":\"commons-codec:commons-codec\"": {
-            "pkg:deb/debian/libcommons-codec-java": 1
+            "pkg:deb/debian/libcommons-codec-java": 2
         },
         "\"https://repo.maven.apache.org/maven2\":\"commons-configuration:commons-configuration\"": {
             "pkg:deb/debian/commons-configuration": 1,
@@ -32161,6 +32189,9 @@
         "pkg:github/apitrace/apitrace": {
             "pkg:deb/debian/apitrace": 1
         },
+        "pkg:github/aqbanking/gwenhywfar": {
+            "pkg:deb/debian/libgwenhywfar": 2
+        },
         "pkg:github/arkq/bluez-alsa": {
             "pkg:deb/debian/bluez-alsa": 1
         },
@@ -32223,6 +32254,9 @@
         },
         "pkg:github/davea42/libdwarf-code": {
             "pkg:deb/debian/dwarfutils": 1
+        },
+        "pkg:github/dcmtk/dcmtk": {
+            "pkg:deb/debian/dcmtk": 2
         },
         "pkg:github/deadtrickster/ssl_verify_fun.erl": {
             "pkg:deb/debian/rebar3": 1
@@ -32338,6 +32372,9 @@
         },
         "pkg:github/gdraheim/zziplib": {
             "pkg:deb/debian/zziplib": 2
+        },
+        "pkg:github/geany/geany": {
+            "pkg:deb/debian/geany": 1
         },
         "pkg:github/ggml-org/llama.cpp": {
             "pkg:deb/debian/llama.cpp": 12
@@ -33007,7 +33044,7 @@
             "pkg:deb/debian/libokhttp-java": 1
         },
         "pkg:maven/commons-codec/commons-codec": {
-            "pkg:deb/debian/libcommons-codec-java": 1
+            "pkg:deb/debian/libcommons-codec-java": 2
         },
         "pkg:maven/io.netty/netty-codec-classes-quic": {
             "pkg:deb/debian/netty": 1
@@ -33778,6 +33815,9 @@
         "pkg:pypi/python-jose": {
             "pkg:deb/debian/python-jose": 2
         },
+        "pkg:pypi/radicale": {
+            "pkg:deb/debian/radicale": 1
+        },
         "pkg:pypi/rembg": {
             "pkg:deb/debian/rembg": 1
         },
@@ -33803,7 +33843,7 @@
             "pkg:deb/debian/python-svglib": 1
         },
         "pkg:pypi/tablib": {
-            "pkg:deb/debian/python-tablib": 1
+            "pkg:deb/debian/python-tablib": 2
         },
         "pkg:pypi/thrift": {
             "pkg:deb/debian/thrift": 6
