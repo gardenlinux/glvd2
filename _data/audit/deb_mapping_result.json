@@ -2927,8 +2927,8 @@
             "pkg:deb/debian/linux": 1
         },
         "\"canonical\":\"lxd\"": {
-            "pkg:deb/debian/incus": 28,
-            "pkg:deb/debian/lxd": 87
+            "pkg:deb/debian/incus": 30,
+            "pkg:deb/debian/lxd": 88
         },
         "\"canonical\":\"ppp\"": {
             "pkg:deb/debian/ppp": 1
@@ -4811,7 +4811,7 @@
             "pkg:deb/debian/libinput": 1
         },
         "\"freedesktop\":\"poppler\"": {
-            "pkg:deb/debian/poppler": 11
+            "pkg:deb/debian/poppler": 17
         },
         "\"freedesktop\":\"xdg-utils\"": {
             "pkg:deb/debian/xdg-utils": 1
@@ -14004,7 +14004,7 @@
             "pkg:deb/debian/python-keystonemiddleware": 3
         },
         "\"openstack\":\"manila\"": {
-            "pkg:deb/debian/manila": 1
+            "pkg:deb/debian/manila": 2
         },
         "\"openstack\":\"mistral\"": {
             "pkg:deb/debian/mistral": 6
@@ -18396,6 +18396,9 @@
         "\"sstp project\":\"sstp-client\"": {
             "pkg:deb/debian/sstp-client": 1
         },
+        "\"sstp-project\":\"sstp-client\"": {
+            "pkg:deb/debian/sstp-client": 1
+        },
         "\"stalwartlabs\":\"mail-server\"": {
             "pkg:deb/debian/stalwart": 2
         },
@@ -22124,7 +22127,7 @@
             "pkg:deb/debian/libinput": 1
         },
         "cpe:2.3:a:freedesktop:poppler:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/poppler": 11
+            "pkg:deb/debian/poppler": 17
         },
         "cpe:2.3:a:freedesktop:xdg-utils:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/xdg-utils": 1
@@ -23996,7 +23999,7 @@
             "pkg:deb/debian/python-keystonemiddleware": 3
         },
         "cpe:2.3:a:openstack:manila:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/manila": 1
+            "pkg:deb/debian/manila": 2
         },
         "cpe:2.3:a:openstack:neutron:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/neutron": 4
@@ -27165,10 +27168,10 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 88
+            "pkg:deb/debian/qemu": 92
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
-            "pkg:deb/debian/qemu": 77
+            "pkg:deb/debian/qemu": 81
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-rhev\"": {
             "pkg:deb/debian/qemu": 5
@@ -27340,7 +27343,7 @@
             "pkg:deb/debian/tuned": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"udisks2\"": {
-            "pkg:deb/debian/udisks2": 4
+            "pkg:deb/debian/udisks2": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"unbound\"": {
             "pkg:deb/debian/unbound": 9
@@ -28079,7 +28082,7 @@
             "pkg:deb/debian/binutils": 7
         },
         "\"https://catalog.redhat.com/software/containers/\":\"busybox-main\"": {
-            "pkg:deb/debian/busybox": 12
+            "pkg:deb/debian/busybox": 13
         },
         "\"https://catalog.redhat.com/software/containers/\":\"cpio-main\"": {
             "pkg:deb/debian/cpio": 1
@@ -28139,7 +28142,7 @@
             "pkg:deb/debian/tiff": 4
         },
         "\"https://catalog.redhat.com/software/containers/\":\"libtirpc-main\"": {
-            "pkg:deb/debian/libtirpc": 1
+            "pkg:deb/debian/libtirpc": 2
         },
         "\"https://catalog.redhat.com/software/containers/\":\"libvpx\"": {
             "pkg:deb/debian/libvpx": 1
@@ -28302,7 +28305,7 @@
             "pkg:deb/debian/libcatalyst-plugin-static-simple-perl": 1
         },
         "\"https://cpan.org/modules\":\"Clone\"": {
-            "pkg:deb/debian/libclone-perl": 2
+            "pkg:deb/debian/libclone-perl": 8
         },
         "\"https://cpan.org/modules\":\"Compress-Raw-Zlib\"": {
             "pkg:deb/debian/libcompress-raw-zlib-perl": 1
@@ -31815,7 +31818,7 @@
             "pkg:deb/debian/libcatalyst-plugin-static-simple-perl": 1
         },
         "pkg:cpan/Clone": {
-            "pkg:deb/debian/libclone-perl": 2
+            "pkg:deb/debian/libclone-perl": 8
         },
         "pkg:cpan/Convert-ASN1": {
             "pkg:deb/debian/libconvert-asn1-perl": 8

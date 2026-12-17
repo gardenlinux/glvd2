@@ -35116,7 +35116,8 @@
     },
     "pkg:deb/debian/sstp-client": {
         "VendorProductIDs": [
-            "\"sstp project\":\"sstp-client\""
+            "\"sstp project\":\"sstp-client\"",
+            "\"sstp-project\":\"sstp-client\""
         ],
         "CPEs": null,
         "PackageIDs": [
