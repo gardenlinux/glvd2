@@ -6908,6 +6908,9 @@
         "\"hercules\":\"augeas\"": {
             "pkg:deb/debian/augeas": 1
         },
+        "\"heroine virtual\":\"libmpeg3\"": {
+            "pkg:deb/debian/libmpeg3": 1
+        },
         "\"hewlett packard enterprise\":\"helion eucalyptus\"": {
             "pkg:deb/debian/eucalyptus": 1
         },
@@ -12923,6 +12926,9 @@
         "\"npm\":\"cli\"": {
             "pkg:deb/debian/npm": 5
         },
+        "\"npm\":\"node-semver\"": {
+            "pkg:deb/debian/node-semver": 1
+        },
         "\"npm\":\"node-tar\"": {
             "pkg:deb/debian/node-tar": 5
         },
@@ -14232,7 +14238,7 @@
             "pkg:deb/debian/openjfx": 3
         },
         "\"oracle corporation\":\"oracle vm virtualbox\"": {
-            "pkg:deb/debian/virtualbox": 155
+            "pkg:deb/debian/virtualbox": 159
         },
         "\"oracle corporation\":\"vm virtualbox\"": {
             "pkg:deb/debian/virtualbox": 279,
@@ -18692,56 +18698,89 @@
         "\"symfony\":\"symfony\"": {
             "pkg:deb/debian/symfony": 55
         },
+        "\"symfony\":\"symfony/browser-kit\"": {
+            "pkg:deb/debian/symfony": 2
+        },
+        "\"symfony\":\"symfony/cache\"": {
+            "pkg:deb/debian/symfony": 2
+        },
         "\"symfony\":\"symfony/doctrine-bridge\"": {
             "pkg:deb/debian/symfony": 1
         },
+        "\"symfony\":\"symfony/dom-crawler\"": {
+            "pkg:deb/debian/symfony": 1
+        },
+        "\"symfony\":\"symfony/error-handler\"": {
+            "pkg:deb/debian/symfony": 1
+        },
         "\"symfony\":\"symfony/expression-language\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 3
         },
         "\"symfony\":\"symfony/filesystem\"": {
             "pkg:deb/debian/symfony": 1
         },
-        "\"symfony\":\"symfony/framework-bundle\"": {
+        "\"symfony\":\"symfony/form\"": {
             "pkg:deb/debian/symfony": 3
         },
-        "\"symfony\":\"symfony/html-sanitizer\"": {
-            "pkg:deb/debian/symfony": 1
-        },
-        "\"symfony\":\"symfony/http-client\"": {
+        "\"symfony\":\"symfony/framework-bundle\"": {
             "pkg:deb/debian/symfony": 4
         },
+        "\"symfony\":\"symfony/html-sanitizer\"": {
+            "pkg:deb/debian/symfony": 7
+        },
+        "\"symfony\":\"symfony/http-client\"": {
+            "pkg:deb/debian/symfony": 12
+        },
         "\"symfony\":\"symfony/http-foundation\"": {
-            "pkg:deb/debian/symfony": 3
+            "pkg:deb/debian/symfony": 11
         },
         "\"symfony\":\"symfony/http-kernel\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 8
         },
         "\"symfony\":\"symfony/json-path\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 4
         },
         "\"symfony\":\"symfony/mailer\"": {
+            "pkg:deb/debian/symfony": 4
+        },
+        "\"symfony\":\"symfony/mime\"": {
+            "pkg:deb/debian/symfony": 5
+        },
+        "\"symfony\":\"symfony/monolog-bridge\"": {
+            "pkg:deb/debian/symfony": 1
+        },
+        "\"symfony\":\"symfony/psr-http-message-bridge\"": {
+            "pkg:deb/debian/symfony": 2
+        },
+        "\"symfony\":\"symfony/redis-messenger\"": {
             "pkg:deb/debian/symfony": 2
         },
         "\"symfony\":\"symfony/routing\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 5
         },
         "\"symfony\":\"symfony/security-bundle\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 5
         },
         "\"symfony\":\"symfony/security-core\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 3
         },
         "\"symfony\":\"symfony/security-guard\"": {
             "pkg:deb/debian/symfony": 1
         },
         "\"symfony\":\"symfony/security-http\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 4
         },
         "\"symfony\":\"symfony/serializer\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 9
+        },
+        "\"symfony\":\"symfony/smsense-notifier\"": {
+            "pkg:deb/debian/symfony": 1
         },
         "\"symfony\":\"symfony/symfony\"": {
-            "pkg:deb/debian/symfony": 27
+            "pkg:deb/debian/symfony": 92
+        },
+        "\"symfony\":\"symfony/webhook\"": {
+            "pkg:deb/debian/symfony": 1
         },
         "\"symfony\":\"twig\"": {
             "pkg:deb/debian/php-twig": 1,
@@ -20354,6 +20393,9 @@
         },
         "\"wi-fi alliance\":\"wpa_supplicant with sae support\"": {
             "pkg:deb/debian/wpa": 5
+        },
+        "\"wide project\":\"wide-dhcpv6\"": {
+            "pkg:deb/debian/wide-dhcpv6": 1
         },
         "\"wiedehopf\":\"readsb\"": {
             "pkg:deb/debian/readsb": 4
@@ -24147,7 +24189,7 @@
             "pkg:deb/debian/openjdk-8": 1
         },
         "cpe:2.3:a:oracle:vm_virtualbox:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/virtualbox": 146
+            "pkg:deb/debian/virtualbox": 150
         },
         "cpe:2.3:a:orangehrm:orangehrm:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/orangehrm": 1
@@ -26003,6 +26045,9 @@
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"crun-wasm\"": {
             "pkg:deb/debian/crun": 2
         },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"cryptsetup\"": {
+            "pkg:deb/debian/cryptsetup": 8
+        },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"cups\"": {
             "pkg:deb/debian/cups": 5
         },
@@ -26031,7 +26076,7 @@
             "pkg:deb/debian/dnsmasq": 14
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"dogtag-pki\"": {
-            "pkg:deb/debian/dogtag-pki": 7
+            "pkg:deb/debian/dogtag-pki": 9
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"dovecot\"": {
             "pkg:deb/debian/dovecot": 7
@@ -26418,7 +26463,7 @@
             "pkg:deb/debian/keycloak": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 171
+            "pkg:deb/debian/keycloak": 172
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"krb5\"": {
             "pkg:deb/debian/krb5": 13
@@ -27168,10 +27213,10 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 92
+            "pkg:deb/debian/qemu": 109
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
-            "pkg:deb/debian/qemu": 81
+            "pkg:deb/debian/qemu": 98
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-rhev\"": {
             "pkg:deb/debian/qemu": 5
@@ -27201,7 +27246,7 @@
             "pkg:deb/debian/resteasy": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rh-sso7-keycloak\"": {
-            "pkg:deb/debian/keycloak": 64
+            "pkg:deb/debian/keycloak": 65
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"rhoso-openvswitch\"": {
             "pkg:deb/debian/openvswitch": 1
@@ -28305,7 +28350,7 @@
             "pkg:deb/debian/libcatalyst-plugin-static-simple-perl": 1
         },
         "\"https://cpan.org/modules\":\"Clone\"": {
-            "pkg:deb/debian/libclone-perl": 8
+            "pkg:deb/debian/libclone-perl": 9
         },
         "\"https://cpan.org/modules\":\"Compress-Raw-Zlib\"": {
             "pkg:deb/debian/libcompress-raw-zlib-perl": 1
@@ -29746,56 +29791,89 @@
         "\"https://packagist.org\":\"apache/thrift\"": {
             "pkg:deb/debian/thrift": 11
         },
+        "\"https://packagist.org\":\"symfony/browser-kit\"": {
+            "pkg:deb/debian/symfony": 2
+        },
+        "\"https://packagist.org\":\"symfony/cache\"": {
+            "pkg:deb/debian/symfony": 2
+        },
         "\"https://packagist.org\":\"symfony/doctrine-bridge\"": {
             "pkg:deb/debian/symfony": 1
         },
+        "\"https://packagist.org\":\"symfony/dom-crawler\"": {
+            "pkg:deb/debian/symfony": 1
+        },
+        "\"https://packagist.org\":\"symfony/error-handler\"": {
+            "pkg:deb/debian/symfony": 1
+        },
         "\"https://packagist.org\":\"symfony/expression-language\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 3
         },
         "\"https://packagist.org\":\"symfony/filesystem\"": {
             "pkg:deb/debian/symfony": 1
         },
-        "\"https://packagist.org\":\"symfony/framework-bundle\"": {
+        "\"https://packagist.org\":\"symfony/form\"": {
             "pkg:deb/debian/symfony": 3
         },
-        "\"https://packagist.org\":\"symfony/html-sanitizer\"": {
-            "pkg:deb/debian/symfony": 1
-        },
-        "\"https://packagist.org\":\"symfony/http-client\"": {
+        "\"https://packagist.org\":\"symfony/framework-bundle\"": {
             "pkg:deb/debian/symfony": 4
         },
+        "\"https://packagist.org\":\"symfony/html-sanitizer\"": {
+            "pkg:deb/debian/symfony": 7
+        },
+        "\"https://packagist.org\":\"symfony/http-client\"": {
+            "pkg:deb/debian/symfony": 12
+        },
         "\"https://packagist.org\":\"symfony/http-foundation\"": {
-            "pkg:deb/debian/symfony": 3
+            "pkg:deb/debian/symfony": 11
         },
         "\"https://packagist.org\":\"symfony/http-kernel\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 8
         },
         "\"https://packagist.org\":\"symfony/json-path\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 4
         },
         "\"https://packagist.org\":\"symfony/mailer\"": {
+            "pkg:deb/debian/symfony": 4
+        },
+        "\"https://packagist.org\":\"symfony/mime\"": {
+            "pkg:deb/debian/symfony": 5
+        },
+        "\"https://packagist.org\":\"symfony/monolog-bridge\"": {
+            "pkg:deb/debian/symfony": 1
+        },
+        "\"https://packagist.org\":\"symfony/psr-http-message-bridge\"": {
+            "pkg:deb/debian/symfony": 2
+        },
+        "\"https://packagist.org\":\"symfony/redis-messenger\"": {
             "pkg:deb/debian/symfony": 2
         },
         "\"https://packagist.org\":\"symfony/routing\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 5
         },
         "\"https://packagist.org\":\"symfony/security-bundle\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 5
         },
         "\"https://packagist.org\":\"symfony/security-core\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 3
         },
         "\"https://packagist.org\":\"symfony/security-guard\"": {
             "pkg:deb/debian/symfony": 1
         },
         "\"https://packagist.org\":\"symfony/security-http\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 4
         },
         "\"https://packagist.org\":\"symfony/serializer\"": {
-            "pkg:deb/debian/symfony": 2
+            "pkg:deb/debian/symfony": 9
+        },
+        "\"https://packagist.org\":\"symfony/smsense-notifier\"": {
+            "pkg:deb/debian/symfony": 1
         },
         "\"https://packagist.org\":\"symfony/symfony\"": {
-            "pkg:deb/debian/symfony": 27
+            "pkg:deb/debian/symfony": 92
+        },
+        "\"https://packagist.org\":\"symfony/webhook\"": {
+            "pkg:deb/debian/symfony": 1
         },
         "\"https://packagist.org\":\"twig/html-extra\"": {
             "pkg:deb/debian/php-twig": 1
@@ -31818,7 +31896,7 @@
             "pkg:deb/debian/libcatalyst-plugin-static-simple-perl": 1
         },
         "pkg:cpan/Clone": {
-            "pkg:deb/debian/libclone-perl": 8
+            "pkg:deb/debian/libclone-perl": 9
         },
         "pkg:cpan/Convert-ASN1": {
             "pkg:deb/debian/libconvert-asn1-perl": 8
@@ -32011,6 +32089,12 @@
         "pkg:cpan/podlators": {
             "pkg:deb/debian/perl": 1,
             "pkg:deb/debian/podlators-perl": 1
+        },
+        "pkg:deb/debian/libmpeg3": {
+            "pkg:deb/debian/libmpeg3": 1
+        },
+        "pkg:deb/debian/wide-dhcpv6": {
+            "pkg:deb/debian/wide-dhcpv6": 1
         },
         "pkg:gem/activestorage": {
             "pkg:deb/debian/rails": 1

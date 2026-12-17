@@ -3702,7 +3702,9 @@
             "\"n/a\":\"cryptsetup\""
         ],
         "CPEs": null,
-        "PackageIDs": null,
+        "PackageIDs": [
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"cryptsetup\""
+        ],
         "PackageURLs": null
     },
     "pkg:deb/debian/cups": {
@@ -15905,6 +15907,16 @@
             "pkg:cpan/Mozilla-CA"
         ]
     },
+    "pkg:deb/debian/libmpeg3": {
+        "VendorProductIDs": [
+            "\"heroine virtual\":\"libmpeg3\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:deb/debian/libmpeg3"
+        ]
+    },
     "pkg:deb/debian/libmseed": {
         "VendorProductIDs": [
             "\"earthscope\":\"libmseed\""
@@ -22543,7 +22555,8 @@
     },
     "pkg:deb/debian/node-semver": {
         "VendorProductIDs": [
-            "\"n/a\":\"semver\""
+            "\"n/a\":\"semver\"",
+            "\"npm\":\"node-semver\""
         ],
         "CPEs": null,
         "PackageIDs": null,
@@ -35446,9 +35459,14 @@
             "\"symfony\":\"runtime\"",
             "\"symfony\":\"security-http\"",
             "\"symfony\":\"symfony\"",
+            "\"symfony\":\"symfony/browser-kit\"",
+            "\"symfony\":\"symfony/cache\"",
             "\"symfony\":\"symfony/doctrine-bridge\"",
+            "\"symfony\":\"symfony/dom-crawler\"",
+            "\"symfony\":\"symfony/error-handler\"",
             "\"symfony\":\"symfony/expression-language\"",
             "\"symfony\":\"symfony/filesystem\"",
+            "\"symfony\":\"symfony/form\"",
             "\"symfony\":\"symfony/framework-bundle\"",
             "\"symfony\":\"symfony/html-sanitizer\"",
             "\"symfony\":\"symfony/http-client\"",
@@ -35456,13 +35474,19 @@
             "\"symfony\":\"symfony/http-kernel\"",
             "\"symfony\":\"symfony/json-path\"",
             "\"symfony\":\"symfony/mailer\"",
+            "\"symfony\":\"symfony/mime\"",
+            "\"symfony\":\"symfony/monolog-bridge\"",
+            "\"symfony\":\"symfony/psr-http-message-bridge\"",
+            "\"symfony\":\"symfony/redis-messenger\"",
             "\"symfony\":\"symfony/routing\"",
             "\"symfony\":\"symfony/security-bundle\"",
             "\"symfony\":\"symfony/security-core\"",
             "\"symfony\":\"symfony/security-guard\"",
             "\"symfony\":\"symfony/security-http\"",
             "\"symfony\":\"symfony/serializer\"",
+            "\"symfony\":\"symfony/smsense-notifier\"",
             "\"symfony\":\"symfony/symfony\"",
+            "\"symfony\":\"symfony/webhook\"",
             "\"symfony\":\"twig-bridge\"",
             "\"symfony\":\"twilio-notifier\"",
             "\"symfony\":\"web-profiler-bundle\"",
@@ -35475,9 +35499,14 @@
             "cpe:2.3:a:symphony_php_framework:symphony_process:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": [
+            "\"https://packagist.org\":\"symfony/browser-kit\"",
+            "\"https://packagist.org\":\"symfony/cache\"",
             "\"https://packagist.org\":\"symfony/doctrine-bridge\"",
+            "\"https://packagist.org\":\"symfony/dom-crawler\"",
+            "\"https://packagist.org\":\"symfony/error-handler\"",
             "\"https://packagist.org\":\"symfony/expression-language\"",
             "\"https://packagist.org\":\"symfony/filesystem\"",
+            "\"https://packagist.org\":\"symfony/form\"",
             "\"https://packagist.org\":\"symfony/framework-bundle\"",
             "\"https://packagist.org\":\"symfony/html-sanitizer\"",
             "\"https://packagist.org\":\"symfony/http-client\"",
@@ -35485,13 +35514,19 @@
             "\"https://packagist.org\":\"symfony/http-kernel\"",
             "\"https://packagist.org\":\"symfony/json-path\"",
             "\"https://packagist.org\":\"symfony/mailer\"",
+            "\"https://packagist.org\":\"symfony/mime\"",
+            "\"https://packagist.org\":\"symfony/monolog-bridge\"",
+            "\"https://packagist.org\":\"symfony/psr-http-message-bridge\"",
+            "\"https://packagist.org\":\"symfony/redis-messenger\"",
             "\"https://packagist.org\":\"symfony/routing\"",
             "\"https://packagist.org\":\"symfony/security-bundle\"",
             "\"https://packagist.org\":\"symfony/security-core\"",
             "\"https://packagist.org\":\"symfony/security-guard\"",
             "\"https://packagist.org\":\"symfony/security-http\"",
             "\"https://packagist.org\":\"symfony/serializer\"",
+            "\"https://packagist.org\":\"symfony/smsense-notifier\"",
             "\"https://packagist.org\":\"symfony/symfony\"",
+            "\"https://packagist.org\":\"symfony/webhook\"",
             "\"https://packagist.org/packages/symfony/config\":\"symfony/config\"",
             "\"https://packagist.org/packages/symfony/expression-language\":\"symfony/expression-language\"",
             "\"https://packagist.org/packages/symfony/html-sanitizer\":\"symfony/html-sanitizer\"",
@@ -37830,6 +37865,16 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/wide-dhcpv6": {
+        "VendorProductIDs": [
+            "\"wide project\":\"wide-dhcpv6\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:deb/debian/wide-dhcpv6"
+        ]
     },
     "pkg:deb/debian/wildfly": {
         "VendorProductIDs": [
