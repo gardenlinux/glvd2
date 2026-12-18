@@ -1709,7 +1709,7 @@
             "pkg:deb/debian/lucene-solr": 27
         },
         "\"apache software foundation\":\"apache spamassassin\"": {
-            "pkg:deb/debian/spamassassin": 6
+            "pkg:deb/debian/spamassassin": 66
         },
         "\"apache software foundation\":\"apache spark\"": {
             "pkg:deb/debian/apache-spark": 13
@@ -1760,7 +1760,7 @@
             "pkg:deb/debian/tomcat9": 142
         },
         "\"apache software foundation\":\"apache traffic server\"": {
-            "pkg:deb/debian/trafficserver": 111
+            "pkg:deb/debian/trafficserver": 150
         },
         "\"apache software foundation\":\"apache uima\"": {
             "pkg:deb/debian/uimaj": 1
@@ -4625,7 +4625,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 295
+            "pkg:deb/debian/ffmpeg": 301
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -4826,7 +4826,7 @@
             "pkg:deb/debian/spice-gtk": 1
         },
         "\"freediameter\":\"freediameter\"": {
-            "pkg:deb/debian/freediameter": 2
+            "pkg:deb/debian/freediameter": 3
         },
         "\"freeimage\":\"freeimage\"": {
             "pkg:deb/debian/freeimage": 1
@@ -6794,11 +6794,23 @@
         "\"haproxy technologies\":\"kubernetes ingress controller enterprise\"": {
             "pkg:deb/debian/haproxy": 1
         },
+        "\"haproxy\":\"haproxy aloha\"": {
+            "pkg:deb/debian/haproxy": 2
+        },
         "\"haproxy\":\"haproxy enterprise edition\"": {
             "pkg:deb/debian/haproxy": 2
         },
+        "\"haproxy\":\"haproxy enterprise\"": {
+            "pkg:deb/debian/haproxy": 2
+        },
+        "\"haproxy\":\"haproxy kubernetes ingress controller\"": {
+            "pkg:deb/debian/haproxy": 2
+        },
+        "\"haproxy\":\"haproxy unified gateway for kubernetes\"": {
+            "pkg:deb/debian/haproxy": 2
+        },
         "\"haproxy\":\"haproxy\"": {
-            "pkg:deb/debian/haproxy": 11
+            "pkg:deb/debian/haproxy": 13
         },
         "\"haproxy\":\"kubernetes ingress controller enterprise\"": {
             "pkg:deb/debian/haproxy": 1
@@ -8066,7 +8078,7 @@
             "pkg:deb/debian/keycloak": 15
         },
         "\"keycloak\":\"keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 3
+            "pkg:deb/debian/keycloak": 4
         },
         "\"keystone\":\"keystone\"": {
             "pkg:deb/debian/keystone": 1
@@ -14656,6 +14668,9 @@
         "\"pgrouting\":\"pgrouting\"": {
             "pkg:deb/debian/pgrouting": 1
         },
+        "\"phaag\":\"nfdump\"": {
+            "pkg:deb/debian/nfdump": 1
+        },
         "\"philip hazel\":\"sdop\"": {
             "pkg:deb/debian/sdop": 1
         },
@@ -15661,6 +15676,9 @@
         "\"racket\":\"racket\"": {
             "pkg:deb/debian/racket": 1
         },
+        "\"racktables development team\":\"racktables\"": {
+            "pkg:deb/debian/racktables": 1
+        },
         "\"radare\":\"radare2\"": {
             "pkg:deb/debian/radare2": 3
         },
@@ -15903,7 +15921,7 @@
             "pkg:deb/debian/keycloak": 10
         },
         "\"red hat\":\"new red hat build of keycloak 26.6.10\"": {
-            "pkg:deb/debian/keycloak": 20
+            "pkg:deb/debian/keycloak": 1
         },
         "\"red hat\":\"newlib\"": {
             "pkg:deb/debian/newlib": 8,
@@ -20465,15 +20483,24 @@
             "pkg:deb/debian/mediawiki": 1
         },
         "\"wikimedia foundation\":\"mediawiki - abusefilter extension\"": {
-            "pkg:deb/debian/mediawiki": 8
-        },
-        "\"wikimedia foundation\":\"mediawiki - centralauth extension\"": {
-            "pkg:deb/debian/mediawiki": 1
-        },
-        "\"wikimedia foundation\":\"mediawiki - checkuser extension\"": {
             "pkg:deb/debian/mediawiki": 11
         },
+        "\"wikimedia foundation\":\"mediawiki - campaignevents extension\"": {
+            "pkg:deb/debian/mediawiki": 1
+        },
+        "\"wikimedia foundation\":\"mediawiki - centralauth extension\"": {
+            "pkg:deb/debian/mediawiki": 2
+        },
+        "\"wikimedia foundation\":\"mediawiki - checkuser extension\"": {
+            "pkg:deb/debian/mediawiki": 12
+        },
         "\"wikimedia foundation\":\"mediawiki - echo extension\"": {
+            "pkg:deb/debian/mediawiki": 1
+        },
+        "\"wikimedia foundation\":\"mediawiki - eventbus extension\"": {
+            "pkg:deb/debian/mediawiki": 1
+        },
+        "\"wikimedia foundation\":\"mediawiki - globaluserpage extension\"": {
             "pkg:deb/debian/mediawiki": 1
         },
         "\"wikimedia foundation\":\"mediawiki - math extension\"": {
@@ -20491,6 +20518,18 @@
         "\"wikimedia foundation\":\"mediawiki - oathauth extension\"": {
             "pkg:deb/debian/mediawiki": 3
         },
+        "\"wikimedia foundation\":\"mediawiki - oauth extension\"": {
+            "pkg:deb/debian/mediawiki": 1
+        },
+        "\"wikimedia foundation\":\"mediawiki - readinglists extension\"": {
+            "pkg:deb/debian/mediawiki": 1
+        },
+        "\"wikimedia foundation\":\"mediawiki - sitematrix extension\"": {
+            "pkg:deb/debian/mediawiki": 1
+        },
+        "\"wikimedia foundation\":\"mediawiki - syntaxhighlight_geshi extension\"": {
+            "pkg:deb/debian/mediawiki": 1
+        },
         "\"wikimedia foundation\":\"mediawiki - translate extension\"": {
             "pkg:deb/debian/mediawiki": 1
         },
@@ -20501,7 +20540,7 @@
             "pkg:deb/debian/mediawiki": 1
         },
         "\"wikimedia foundation\":\"mediawiki\"": {
-            "pkg:deb/debian/mediawiki": 77
+            "pkg:deb/debian/mediawiki": 81
         },
         "\"wikimedia foundation\":\"mediawiki/services/parsoid\"": {
             "pkg:deb/debian/mediawiki": 4
@@ -22153,7 +22192,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ffmpeg": 248
+            "pkg:deb/debian/ffmpeg": 254
         },
         "cpe:2.3:a:filezilla-project:filezilla_client:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/filezilla": 1
@@ -22218,7 +22257,7 @@
             "pkg:deb/debian/xdg-utils": 1
         },
         "cpe:2.3:a:freediameter:freediameter:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/freediameter": 2
+            "pkg:deb/debian/freediameter": 3
         },
         "cpe:2.3:a:freeimage:freeimage:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/freeimage": 1
@@ -26508,7 +26547,7 @@
             "pkg:deb/debian/keycloak": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 172
+            "pkg:deb/debian/keycloak": 174
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"krb5\"": {
             "pkg:deb/debian/krb5": 13
@@ -27258,10 +27297,10 @@
             "pkg:deb/debian/pyasn1": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm\"": {
-            "pkg:deb/debian/qemu": 109
+            "pkg:deb/debian/qemu": 112
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-ma\"": {
-            "pkg:deb/debian/qemu": 98
+            "pkg:deb/debian/qemu": 101
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"qemu-kvm-rhev\"": {
             "pkg:deb/debian/qemu": 5
@@ -28685,7 +28724,7 @@
             "pkg:deb/debian/libsub-handlesvia-perl": 1
         },
         "\"https://cpan.org/modules\":\"Template-Toolkit\"": {
-            "pkg:deb/debian/libtemplate-perl": 1
+            "pkg:deb/debian/libtemplate-perl": 13
         },
         "\"https://cpan.org/modules\":\"Text-CSV_XS\"": {
             "pkg:deb/debian/libtext-csv-xs-perl": 9
@@ -29164,7 +29203,7 @@
             "pkg:deb/debian/keycloak": 3
         },
         "\"https://github.com/keycloak/keycloak\":\"org.keycloak:keycloak-services\"": {
-            "pkg:deb/debian/keycloak": 5
+            "pkg:deb/debian/keycloak": 6
         },
         "\"https://github.com/keycloak/keycloak/\":\"keycloak\"": {
             "pkg:deb/debian/keycloak": 4
@@ -32094,7 +32133,7 @@
             "pkg:deb/debian/starman": 4
         },
         "pkg:cpan/Template-Toolkit": {
-            "pkg:deb/debian/libtemplate-perl": 1
+            "pkg:deb/debian/libtemplate-perl": 13
         },
         "pkg:cpan/Text-CSV_XS": {
             "pkg:deb/debian/libtext-csv-xs-perl": 8
@@ -32476,7 +32515,7 @@
             "pkg:deb/debian/elixir-ex-aws": 1
         },
         "pkg:github/ffmpeg/ffmpeg": {
-            "pkg:deb/debian/ffmpeg": 188
+            "pkg:deb/debian/ffmpeg": 194
         },
         "pkg:github/fltk/fltk": {
             "pkg:deb/debian/fltk1.1": 3,
@@ -32493,7 +32532,7 @@
             "pkg:deb/debian/lhasa": 1
         },
         "pkg:github/freeDiameter/freeDiameter": {
-            "pkg:deb/debian/freediameter": 2
+            "pkg:deb/debian/freediameter": 3
         },
         "pkg:github/freerdp/freerdp": {
             "pkg:deb/debian/freerdp2": 1,
