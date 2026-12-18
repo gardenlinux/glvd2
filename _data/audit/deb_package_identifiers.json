@@ -3544,7 +3544,10 @@
         "CPEs": [
             "cpe:2.3:a:sigstore:cosign:*:*:*:*:*:*:*:*"
         ],
-        "PackageIDs": null,
+        "PackageIDs": [
+            "\"https://pkg.go.dev\":\"github.com/sigstore/cosign/v2\"",
+            "\"https://pkg.go.dev\":\"github.com/sigstore/cosign/v3\""
+        ],
         "PackageURLs": null
     },
     "pkg:deb/debian/coturn": {
@@ -13139,7 +13142,6 @@
             "\"n/a\":\"resteasy\"",
             "\"red hat\":\"keycloak\"",
             "\"red hat\":\"new red hat build of keycloak 26.4.19\"",
-            "\"red hat\":\"new red hat build of keycloak 26.6.10\"",
             "\"red hat\":\"rhbk 26.0.8\"",
             "\"red hat\":\"rhpam 7.13.5 async\"",
             "\"red hat\":\"rhsso 7.6.8\"",
@@ -15070,7 +15072,9 @@
             "cpe:2.3:a:libgit2:libgit2:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/libgit2/libgit2"
+        ]
     },
     "pkg:deb/debian/libglvnd": {
         "VendorProductIDs": [
@@ -23398,7 +23402,9 @@
         ],
         "CPEs": null,
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:github/networkupstools/nut"
+        ]
     },
     "pkg:deb/debian/nvidia-cuda-toolkit": {
         "VendorProductIDs": [
