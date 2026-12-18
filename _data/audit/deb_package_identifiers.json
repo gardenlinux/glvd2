@@ -3468,7 +3468,9 @@
             "\"moby\":\"moby\""
         ],
         "CPEs": null,
-        "PackageIDs": null,
+        "PackageIDs": [
+            "\"https://pkg.go.dev\":\"github.com/containerd/containerd/v2\""
+        ],
         "PackageURLs": null
     },
     "pkg:deb/debian/cookiecutter": {
@@ -3703,7 +3705,8 @@
         ],
         "CPEs": null,
         "PackageIDs": [
-            "\"https://access.redhat.com/downloads/content/package-browser/\":\"cryptsetup\""
+            "\"https://access.redhat.com/downloads/content/package-browser/\":\"cryptsetup\"",
+            "\"https://catalog.redhat.com/software/containers/\":\"cryptsetup-main\""
         ],
         "PackageURLs": null
     },
@@ -3942,7 +3945,9 @@
             "\"n/a\":\"dbus-1.10.x and older branches (eol)\"",
             "\"n/a\":\"dbus-1.12.x stable branch\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:redhat:cost_management_on_premise:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": [
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"dbus\"",
             "\"https://catalog.redhat.com/software/containers/\":\"dbus-main\""
@@ -13130,6 +13135,7 @@
             "\"n/a\":\"resteasy\"",
             "\"red hat\":\"keycloak\"",
             "\"red hat\":\"new red hat build of keycloak 26.4.19\"",
+            "\"red hat\":\"new red hat build of keycloak 26.6.10\"",
             "\"red hat\":\"rhbk 26.0.8\"",
             "\"red hat\":\"rhpam 7.13.5 async\"",
             "\"red hat\":\"rhsso 7.6.8\"",
@@ -19279,6 +19285,7 @@
             "\"wikimedia foundation\":\"mediawiki - math extension\"",
             "\"wikimedia foundation\":\"mediawiki - minervaneue skin\"",
             "\"wikimedia foundation\":\"mediawiki - mobilefrontend extension\"",
+            "\"wikimedia foundation\":\"mediawiki - nuke extension\"",
             "\"wikimedia foundation\":\"mediawiki - oathauth extension\"",
             "\"wikimedia foundation\":\"mediawiki - translate extension\"",
             "\"wikimedia foundation\":\"mediawiki - visualeditor extension\"",
@@ -24653,6 +24660,11 @@
             "\"red hat\":\"openjdk els 11.0.30\"",
             "\"red hat\":\"temurin build of openjdk 25.0.2\"",
             "\"red hat\":\"temurin build of openjdk 25.0.3\"",
+            "\"siemens\":\"f-fx2061-xl_xx_x (swing)\"",
+            "\"siemens\":\"f-fxs2002 sinteso works\"",
+            "\"siemens\":\"f-fxs2009 sintesoview\"",
+            "\"siemens\":\"f-fxs7009 cerberus remote\"",
+            "\"siemens\":\"f-fxs7212 cerberus engineering tool\"",
             "\"siemens\":\"private mendix platform v1.24\"",
             "\"siemens\":\"private mendix platform v2.8.0\"",
             "\"siemens\":\"private mendix platform v2.8.1\"",
@@ -24716,6 +24728,11 @@
             "\"red hat\":\"openjdk els 11.0.30\"",
             "\"red hat\":\"temurin build of openjdk 25.0.2\"",
             "\"red hat\":\"temurin build of openjdk 25.0.3\"",
+            "\"siemens\":\"f-fx2061-xl_xx_x (swing)\"",
+            "\"siemens\":\"f-fxs2002 sinteso works\"",
+            "\"siemens\":\"f-fxs2009 sintesoview\"",
+            "\"siemens\":\"f-fxs7009 cerberus remote\"",
+            "\"siemens\":\"f-fxs7212 cerberus engineering tool\"",
             "\"siemens\":\"private mendix platform v1.24\"",
             "\"siemens\":\"private mendix platform v2.8.0\"",
             "\"siemens\":\"private mendix platform v2.8.1\"",
@@ -24776,6 +24793,11 @@
             "\"red hat\":\"openjdk els 11.0.30\"",
             "\"red hat\":\"temurin build of openjdk 25.0.2\"",
             "\"red hat\":\"temurin build of openjdk 25.0.3\"",
+            "\"siemens\":\"f-fx2061-xl_xx_x (swing)\"",
+            "\"siemens\":\"f-fxs2002 sinteso works\"",
+            "\"siemens\":\"f-fxs2009 sintesoview\"",
+            "\"siemens\":\"f-fxs7009 cerberus remote\"",
+            "\"siemens\":\"f-fxs7212 cerberus engineering tool\"",
             "\"siemens\":\"private mendix platform v1.24\"",
             "\"siemens\":\"private mendix platform v2.8.0\"",
             "\"siemens\":\"private mendix platform v2.8.1\"",
@@ -24818,6 +24840,11 @@
             "\"oracle corporation\":\"oracle graalvm for jdk\"",
             "\"oracle corporation\":\"oracle java se\"",
             "\"oracle corporation\":\"oracle javafx\"",
+            "\"siemens\":\"f-fx2061-xl_xx_x (swing)\"",
+            "\"siemens\":\"f-fxs2002 sinteso works\"",
+            "\"siemens\":\"f-fxs2009 sintesoview\"",
+            "\"siemens\":\"f-fxs7009 cerberus remote\"",
+            "\"siemens\":\"f-fxs7212 cerberus engineering tool\"",
             "\"siemens\":\"private mendix platform v1.24\"",
             "\"siemens\":\"private mendix platform v2.8.0\"",
             "\"siemens\":\"private mendix platform v2.8.1\"",
@@ -27178,6 +27205,18 @@
             "\"https://access.redhat.com/downloads/content/package-browser/\":\"php8.4\"",
             "\"https://www.php.net/\":\"openssl\""
         ],
+        "PackageURLs": [
+            "pkg:software-id/php.net/php"
+        ]
+    },
+    "pkg:deb/debian/php8.6": {
+        "VendorProductIDs": [
+            "\"php group\":\"php\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:php:php:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
         "PackageURLs": [
             "pkg:software-id/php.net/php"
         ]
@@ -33832,6 +33871,7 @@
             "\"redhat\":\"storage\"",
             "\"samba\":\"libldb\"",
             "\"samba\":\"samba\"",
+            "\"samba\":\"talloc\"",
             "\"the samba project\":\"samba\"",
             "\"the samba team\":\"samba\""
         ],
@@ -33846,6 +33886,7 @@
             "\"https://github.com/samba-team/samba\":\"samba\"",
             "\"https://gitlab.com/samba-team/samba\":\"libldb\"",
             "\"https://gitlab.com/samba-team/samba\":\"samba\"",
+            "\"https://gitlab.com/samba-team/samba\":\"talloc\"",
             "\"https://packages.fedoraproject.org/\":\"samba\"",
             "\"https://www.samba.org/\":\"samba\""
         ],
@@ -35486,6 +35527,7 @@
             "\"symfony\":\"symfony/serializer\"",
             "\"symfony\":\"symfony/smsense-notifier\"",
             "\"symfony\":\"symfony/symfony\"",
+            "\"symfony\":\"symfony/validator\"",
             "\"symfony\":\"symfony/webhook\"",
             "\"symfony\":\"twig-bridge\"",
             "\"symfony\":\"twilio-notifier\"",
@@ -35526,6 +35568,7 @@
             "\"https://packagist.org\":\"symfony/serializer\"",
             "\"https://packagist.org\":\"symfony/smsense-notifier\"",
             "\"https://packagist.org\":\"symfony/symfony\"",
+            "\"https://packagist.org\":\"symfony/validator\"",
             "\"https://packagist.org\":\"symfony/webhook\"",
             "\"https://packagist.org/packages/symfony/config\":\"symfony/config\"",
             "\"https://packagist.org/packages/symfony/expression-language\":\"symfony/expression-language\"",
