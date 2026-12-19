@@ -35257,6 +35257,7 @@
             "cpe:2.3:a:encode:starlette:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": [
+            "\"https://pypi.org\":\"starlette\"",
             "\"https://pypi.org/project/starlette/\":\"starlette\""
         ],
         "PackageURLs": [
@@ -39010,6 +39011,16 @@
         ],
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/yq": {
+        "VendorProductIDs": [
+            "\"mikefarah\":\"yq\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:golang/github.com/mikefarah/yq/v4"
+        ]
     },
     "pkg:deb/debian/yt-dlp": {
         "VendorProductIDs": [

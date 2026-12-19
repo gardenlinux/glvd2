@@ -3700,7 +3700,7 @@
             "pkg:deb/debian/racktables": 1
         },
         "\"deeplook\":\"svglib\"": {
-            "pkg:deb/debian/python-svglib": 2
+            "pkg:deb/debian/python-svglib": 3
         },
         "\"defnull\":\"multipart\"": {
             "pkg:deb/debian/multipart": 1
@@ -8114,7 +8114,7 @@
             "pkg:deb/debian/python-multipart": 9
         },
         "\"kludex\":\"starlette\"": {
-            "pkg:deb/debian/starlette": 6
+            "pkg:deb/debian/starlette": 7
         },
         "\"knplabs\":\"snappy\"": {
             "pkg:deb/debian/civicrm": 1
@@ -9338,6 +9338,9 @@
         },
         "\"mikebrady\":\"shairport-sync\"": {
             "pkg:deb/debian/shairport-sync": 2
+        },
+        "\"mikefarah\":\"yq\"": {
+            "pkg:deb/debian/yq": 1
         },
         "\"mikel\":\"mail\"": {
             "pkg:deb/debian/ruby-mail": 1
@@ -18545,7 +18548,7 @@
             "pkg:deb/debian/sudo": 5
         },
         "\"sudo-project\":\"sudo\"": {
-            "pkg:deb/debian/sudo": 1
+            "pkg:deb/debian/sudo": 2
         },
         "\"suphp\":\"suphp\"": {
             "pkg:deb/debian/suphp": 1
@@ -20415,7 +20418,7 @@
             "pkg:deb/debian/node-ws": 5
         },
         "\"weechat\":\"weechat\"": {
-            "pkg:deb/debian/weechat": 3
+            "pkg:deb/debian/weechat": 4
         },
         "\"wekan team\":\"wekan\"": {
             "pkg:deb/debian/wekan": 1
@@ -25180,13 +25183,13 @@
             "pkg:deb/debian/sublime-text": 1
         },
         "cpe:2.3:a:sudo_project:sudo:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/sudo": 5
+            "pkg:deb/debian/sudo": 6
         },
         "cpe:2.3:a:svaarala:duktape:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/duktape": 1
         },
         "cpe:2.3:a:svglib_project:svglib:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/python-svglib": 1
+            "pkg:deb/debian/python-svglib": 2
         },
         "cpe:2.3:a:swftools:swftools:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/swftools": 5
@@ -26157,7 +26160,7 @@
             "pkg:deb/debian/dnsmasq": 14
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"dogtag-pki\"": {
-            "pkg:deb/debian/dogtag-pki": 9
+            "pkg:deb/debian/dogtag-pki": 12
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"dovecot\"": {
             "pkg:deb/debian/dovecot": 7
@@ -27387,7 +27390,7 @@
             "pkg:deb/debian/shadow": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shim\"": {
-            "pkg:deb/debian/shim": 7
+            "pkg:deb/debian/shim": 8
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shim-signed\"": {
             "pkg:deb/debian/shim": 7
@@ -30653,6 +30656,9 @@
         "\"https://pypi.org\":\"pydantic\"": {
             "pkg:deb/debian/pydantic": 7
         },
+        "\"https://pypi.org\":\"starlette\"": {
+            "pkg:deb/debian/starlette": 1
+        },
         "\"https://pypi.org/\":\"pyarrow\"": {
             "pkg:deb/debian/apache-arrow": 1
         },
@@ -32977,7 +32983,7 @@
             "pkg:deb/debian/libheif": 12
         },
         "pkg:github/sudo-project/sudo": {
-            "pkg:deb/debian/sudo": 2
+            "pkg:deb/debian/sudo": 3
         },
         "pkg:github/svarshavchik/courier": {
             "pkg:deb/debian/courier": 1
@@ -33125,6 +33131,9 @@
         },
         "pkg:golang/github.com/lxc/incus/v7/cmd/incusd": {
             "pkg:deb/debian/incus": 69
+        },
+        "pkg:golang/github.com/mikefarah/yq/v4": {
+            "pkg:deb/debian/yq": 1
         },
         "pkg:golang/github.com/oauth2-proxy/oauth2-proxy/v7": {
             "pkg:deb/debian/oauth2-proxy": 1
@@ -34041,7 +34050,7 @@
             "pkg:deb/debian/strawberry-graphql": 1
         },
         "pkg:pypi/svglib": {
-            "pkg:deb/debian/python-svglib": 1
+            "pkg:deb/debian/python-svglib": 2
         },
         "pkg:pypi/tablib": {
             "pkg:deb/debian/python-tablib": 2
