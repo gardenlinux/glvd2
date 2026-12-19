@@ -2018,8 +2018,8 @@
         },
         "\"apple\":\"ios and ipados\"": {
             "pkg:deb/debian/libxslt": 1,
-            "pkg:deb/debian/webkit2gtk": 302,
-            "pkg:deb/debian/wpewebkit": 299
+            "pkg:deb/debian/webkit2gtk": 305,
+            "pkg:deb/debian/wpewebkit": 302
         },
         "\"apple\":\"ios\"": {
             "pkg:deb/debian/firmware-nonfree": 1,
@@ -2035,8 +2035,8 @@
             "pkg:deb/debian/wpewebkit": 9
         },
         "\"apple\":\"ipados\"": {
-            "pkg:deb/debian/webkit2gtk": 20,
-            "pkg:deb/debian/wpewebkit": 20
+            "pkg:deb/debian/webkit2gtk": 21,
+            "pkg:deb/debian/wpewebkit": 21
         },
         "\"apple\":\"iphone_os\"": {
             "pkg:deb/debian/webkit2gtk": 11,
@@ -2060,8 +2060,8 @@
         "\"apple\":\"safari\"": {
             "pkg:deb/debian/chromium-browser": 2,
             "pkg:deb/debian/webkit": 2,
-            "pkg:deb/debian/webkit2gtk": 383,
-            "pkg:deb/debian/wpewebkit": 296
+            "pkg:deb/debian/webkit2gtk": 386,
+            "pkg:deb/debian/wpewebkit": 299
         },
         "\"apple\":\"security update - catalina\"": {
             "pkg:deb/debian/webkit2gtk": 1,
@@ -2073,12 +2073,12 @@
         },
         "\"apple\":\"tvos\"": {
             "pkg:deb/debian/libxslt": 1,
-            "pkg:deb/debian/webkit2gtk": 322,
-            "pkg:deb/debian/wpewebkit": 231
+            "pkg:deb/debian/webkit2gtk": 323,
+            "pkg:deb/debian/wpewebkit": 232
         },
         "\"apple\":\"visionos\"": {
-            "pkg:deb/debian/webkit2gtk": 188,
-            "pkg:deb/debian/wpewebkit": 188
+            "pkg:deb/debian/webkit2gtk": 191,
+            "pkg:deb/debian/wpewebkit": 191
         },
         "\"apple\":\"watch_os\"": {
             "pkg:deb/debian/webkit2gtk": 1,
@@ -2086,8 +2086,8 @@
         },
         "\"apple\":\"watchos\"": {
             "pkg:deb/debian/libxslt": 1,
-            "pkg:deb/debian/webkit2gtk": 277,
-            "pkg:deb/debian/wpewebkit": 241
+            "pkg:deb/debian/webkit2gtk": 278,
+            "pkg:deb/debian/wpewebkit": 242
         },
         "\"appneta\":\"tcpreplay\"": {
             "pkg:deb/debian/tcpreplay": 6
@@ -4524,7 +4524,7 @@
             "pkg:deb/debian/jackson3-core": 1
         },
         "\"fasterxml\":\"jackson-databind\"": {
-            "pkg:deb/debian/jackson-databind": 30,
+            "pkg:deb/debian/jackson-databind": 31,
             "pkg:deb/debian/libjackson-json-java": 2
         },
         "\"fasterxml\":\"jackson-dataformat-cbor\"": {
@@ -4625,7 +4625,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 306
+            "pkg:deb/debian/ffmpeg": 320
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -15917,9 +15917,6 @@
         "\"red hat\":\"libyang\"": {
             "pkg:deb/debian/libyang": 2
         },
-        "\"red hat\":\"new red hat build of keycloak 26.4.19\"": {
-            "pkg:deb/debian/keycloak": 10
-        },
         "\"red hat\":\"newlib\"": {
             "pkg:deb/debian/newlib": 8,
             "pkg:deb/debian/picolibc": 8
@@ -18781,13 +18778,13 @@
             "pkg:deb/debian/symfony": 7
         },
         "\"symfony\":\"symfony/http-client\"": {
-            "pkg:deb/debian/symfony": 12
+            "pkg:deb/debian/symfony": 15
         },
         "\"symfony\":\"symfony/http-foundation\"": {
             "pkg:deb/debian/symfony": 11
         },
         "\"symfony\":\"symfony/http-kernel\"": {
-            "pkg:deb/debian/symfony": 8
+            "pkg:deb/debian/symfony": 9
         },
         "\"symfony\":\"symfony/json-path\"": {
             "pkg:deb/debian/symfony": 4
@@ -18814,13 +18811,13 @@
             "pkg:deb/debian/symfony": 5
         },
         "\"symfony\":\"symfony/security-core\"": {
-            "pkg:deb/debian/symfony": 3
+            "pkg:deb/debian/symfony": 4
         },
         "\"symfony\":\"symfony/security-guard\"": {
             "pkg:deb/debian/symfony": 1
         },
         "\"symfony\":\"symfony/security-http\"": {
-            "pkg:deb/debian/symfony": 4
+            "pkg:deb/debian/symfony": 5
         },
         "\"symfony\":\"symfony/serializer\"": {
             "pkg:deb/debian/symfony": 9
@@ -18829,12 +18826,15 @@
             "pkg:deb/debian/symfony": 1
         },
         "\"symfony\":\"symfony/symfony\"": {
-            "pkg:deb/debian/symfony": 93
+            "pkg:deb/debian/symfony": 100
         },
         "\"symfony\":\"symfony/validator\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 2
         },
         "\"symfony\":\"symfony/webhook\"": {
+            "pkg:deb/debian/symfony": 1
+        },
+        "\"symfony\":\"symfony/workflow\"": {
             "pkg:deb/debian/symfony": 1
         },
         "\"symfony\":\"twig\"": {
@@ -20216,7 +20216,7 @@
             "pkg:deb/debian/vllm": 2
         },
         "\"vllm-project\":\"vllm\"": {
-            "pkg:deb/debian/vllm": 141
+            "pkg:deb/debian/vllm": 142
         },
         "\"vllm-project\":\"vllm-project/vllm\"": {
             "pkg:deb/debian/vllm": 4
@@ -20362,11 +20362,11 @@
         },
         "\"webkit\":\"webkit\"": {
             "pkg:deb/debian/webkit2gtk": 5,
-            "pkg:deb/debian/wpewebkit": 3
+            "pkg:deb/debian/wpewebkit": 5
         },
         "\"webkitgtk\":\"webkitgtk\"": {
             "pkg:deb/debian/webkit2gtk": 5,
-            "pkg:deb/debian/wpewebkit": 3
+            "pkg:deb/debian/wpewebkit": 5
         },
         "\"webkitgtk+\":\"webkitgtk+\"": {
             "pkg:deb/debian/webkitgtk": 1
@@ -21765,7 +21765,7 @@
             "pkg:deb/debian/libyang2": 3
         },
         "cpe:2.3:a:checkmk:checkmk:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/check-mk": 44,
+            "pkg:deb/debian/check-mk": 45,
             "pkg:deb/debian/ckeck-mk": 1
         },
         "cpe:2.3:a:cherrytree_project:cherrytree:*:*:*:*:*:*:*:*": {
@@ -22189,7 +22189,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ffmpeg": 259
+            "pkg:deb/debian/ffmpeg": 273
         },
         "cpe:2.3:a:filezilla-project:filezilla_client:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/filezilla": 1
@@ -25489,7 +25489,7 @@
             "pkg:deb/debian/vllm": 12
         },
         "cpe:2.3:a:vllm:vllm:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/vllm": 61
+            "pkg:deb/debian/vllm": 62
         },
         "cpe:2.3:a:vmware:spring:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/libspring-java": 1
@@ -29909,13 +29909,13 @@
             "pkg:deb/debian/symfony": 7
         },
         "\"https://packagist.org\":\"symfony/http-client\"": {
-            "pkg:deb/debian/symfony": 12
+            "pkg:deb/debian/symfony": 15
         },
         "\"https://packagist.org\":\"symfony/http-foundation\"": {
             "pkg:deb/debian/symfony": 11
         },
         "\"https://packagist.org\":\"symfony/http-kernel\"": {
-            "pkg:deb/debian/symfony": 8
+            "pkg:deb/debian/symfony": 9
         },
         "\"https://packagist.org\":\"symfony/json-path\"": {
             "pkg:deb/debian/symfony": 4
@@ -29942,13 +29942,13 @@
             "pkg:deb/debian/symfony": 5
         },
         "\"https://packagist.org\":\"symfony/security-core\"": {
-            "pkg:deb/debian/symfony": 3
+            "pkg:deb/debian/symfony": 4
         },
         "\"https://packagist.org\":\"symfony/security-guard\"": {
             "pkg:deb/debian/symfony": 1
         },
         "\"https://packagist.org\":\"symfony/security-http\"": {
-            "pkg:deb/debian/symfony": 4
+            "pkg:deb/debian/symfony": 5
         },
         "\"https://packagist.org\":\"symfony/serializer\"": {
             "pkg:deb/debian/symfony": 9
@@ -29957,12 +29957,15 @@
             "pkg:deb/debian/symfony": 1
         },
         "\"https://packagist.org\":\"symfony/symfony\"": {
-            "pkg:deb/debian/symfony": 93
+            "pkg:deb/debian/symfony": 100
         },
         "\"https://packagist.org\":\"symfony/validator\"": {
-            "pkg:deb/debian/symfony": 1
+            "pkg:deb/debian/symfony": 2
         },
         "\"https://packagist.org\":\"symfony/webhook\"": {
+            "pkg:deb/debian/symfony": 1
+        },
+        "\"https://packagist.org\":\"symfony/workflow\"": {
             "pkg:deb/debian/symfony": 1
         },
         "\"https://packagist.org\":\"twig/html-extra\"": {
@@ -31502,11 +31505,11 @@
         },
         "\"https://webkit.org/\":\"webkit\"": {
             "pkg:deb/debian/webkit2gtk": 4,
-            "pkg:deb/debian/wpewebkit": 2
+            "pkg:deb/debian/wpewebkit": 4
         },
         "\"https://webkitgtk.org/\":\"webkitgtk\"": {
             "pkg:deb/debian/webkit2gtk": 4,
-            "pkg:deb/debian/wpewebkit": 2
+            "pkg:deb/debian/wpewebkit": 4
         },
         "\"https://wordpress.org/plugins\":\"gutenberg\"": {
             "pkg:deb/debian/wordpress": 1
@@ -32518,7 +32521,7 @@
             "pkg:deb/debian/elixir-ex-aws": 1
         },
         "pkg:github/ffmpeg/ffmpeg": {
-            "pkg:deb/debian/ffmpeg": 199
+            "pkg:deb/debian/ffmpeg": 213
         },
         "pkg:github/fltk/fltk": {
             "pkg:deb/debian/fltk1.1": 3,
@@ -34059,7 +34062,7 @@
             "pkg:deb/debian/uv": 4
         },
         "pkg:pypi/vllm": {
-            "pkg:deb/debian/vllm": 59
+            "pkg:deb/debian/vllm": 60
         },
         "pkg:pypi/wcmatch": {
             "pkg:deb/debian/python-wcmatch": 1
