@@ -16083,6 +16083,16 @@
             "pkg:cpan/Net-Server"
         ]
     },
+    "pkg:deb/debian/libnet-ssleay-perl": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Net-SSLeay\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/Net-SSLeay"
+        ]
+    },
     "pkg:deb/debian/libnet-statsd-perl": {
         "VendorProductIDs": [
             "\"cosimo\":\"net::statsd\""

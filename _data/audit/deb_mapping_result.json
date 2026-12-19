@@ -1560,7 +1560,7 @@
             "pkg:deb/debian/apache-mime4j": 1
         },
         "\"apache software foundation\":\"apache jena fuseki\"": {
-            "pkg:deb/debian/apache-jena": 5
+            "pkg:deb/debian/apache-jena": 7
         },
         "\"apache software foundation\":\"apache jena sdb\"": {
             "pkg:deb/debian/apache-jena": 1
@@ -2928,7 +2928,7 @@
         },
         "\"canonical\":\"lxd\"": {
             "pkg:deb/debian/incus": 30,
-            "pkg:deb/debian/lxd": 88
+            "pkg:deb/debian/lxd": 110
         },
         "\"canonical\":\"ppp\"": {
             "pkg:deb/debian/ppp": 1
@@ -3501,7 +3501,7 @@
             "pkg:deb/debian/node-dompurify": 35
         },
         "\"curl\":\"curl\"": {
-            "pkg:deb/debian/curl": 98
+            "pkg:deb/debian/curl": 116
         },
         "\"curl\":\"libcurl\"": {
             "pkg:deb/debian/curl": 2
@@ -4625,7 +4625,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 320
+            "pkg:deb/debian/ffmpeg": 321
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -14669,7 +14669,7 @@
             "pkg:deb/debian/pgrouting": 1
         },
         "\"phaag\":\"nfdump\"": {
-            "pkg:deb/debian/nfdump": 1
+            "pkg:deb/debian/nfdump": 5
         },
         "\"philip hazel\":\"sdop\"": {
             "pkg:deb/debian/sdop": 1
@@ -20182,7 +20182,7 @@
             "pkg:deb/debian/vifm": 2
         },
         "\"vim\":\"vim\"": {
-            "pkg:deb/debian/vim": 76
+            "pkg:deb/debian/vim": 80
         },
         "\"vim\":\"vim/vim\"": {
             "pkg:deb/debian/vim": 159
@@ -22189,7 +22189,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/ffmpeg": 273
+            "pkg:deb/debian/ffmpeg": 274
         },
         "cpe:2.3:a:filezilla-project:filezilla_client:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/filezilla": 1
@@ -27387,7 +27387,7 @@
             "pkg:deb/debian/shadow": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shim\"": {
-            "pkg:deb/debian/shim": 6
+            "pkg:deb/debian/shim": 7
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shim-signed\"": {
             "pkg:deb/debian/shim": 7
@@ -28199,7 +28199,7 @@
         },
         "\"https://canonical.com/lxd\":\"lxd\"": {
             "pkg:deb/debian/incus": 2,
-            "pkg:deb/debian/lxd": 5
+            "pkg:deb/debian/lxd": 25
         },
         "\"https://catalog.redhat.com/software/containers/\":\"aom-main\"": {
             "pkg:deb/debian/aom": 4
@@ -28659,6 +28659,9 @@
         },
         "\"https://cpan.org/modules\":\"Net-SAML2\"": {
             "pkg:deb/debian/znuny": 3
+        },
+        "\"https://cpan.org/modules\":\"Net-SSLeay\"": {
+            "pkg:deb/debian/libnet-ssleay-perl": 1
         },
         "\"https://cpan.org/modules\":\"Net-Server\"": {
             "pkg:deb/debian/libnet-server-perl": 18
@@ -32108,6 +32111,9 @@
         "pkg:cpan/Net-OAuth": {
             "pkg:deb/debian/libnet-oauth-perl": 4
         },
+        "pkg:cpan/Net-SSLeay": {
+            "pkg:deb/debian/libnet-ssleay-perl": 1
+        },
         "pkg:cpan/Net-Server": {
             "pkg:deb/debian/libnet-server-perl": 18
         },
@@ -32521,7 +32527,7 @@
             "pkg:deb/debian/elixir-ex-aws": 1
         },
         "pkg:github/ffmpeg/ffmpeg": {
-            "pkg:deb/debian/ffmpeg": 213
+            "pkg:deb/debian/ffmpeg": 214
         },
         "pkg:github/fltk/fltk": {
             "pkg:deb/debian/fltk1.1": 3,
