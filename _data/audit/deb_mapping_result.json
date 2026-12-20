@@ -4845,8 +4845,8 @@
         },
         "\"freerdp\":\"freerdp\"": {
             "pkg:deb/debian/freerdp": 41,
-            "pkg:deb/debian/freerdp2": 341,
-            "pkg:deb/debian/freerdp3": 280
+            "pkg:deb/debian/freerdp2": 361,
+            "pkg:deb/debian/freerdp3": 300
         },
         "\"freeswitch\":\"sofia-sip\"": {
             "pkg:deb/debian/sofia-sip": 6
@@ -4996,7 +4996,7 @@
         },
         "\"ggml-org\":\"llama.cpp\"": {
             "pkg:deb/debian/ggml": 1,
-            "pkg:deb/debian/llama.cpp": 41
+            "pkg:deb/debian/llama.cpp": 42
         },
         "\"ggml-org\":\"whisper.cpp\"": {
             "pkg:deb/debian/whisper.cpp": 6
@@ -6520,7 +6520,7 @@
             "pkg:deb/debian/grocy": 2
         },
         "\"grokability\":\"snipe-it\"": {
-            "pkg:deb/debian/snipe-it": 129
+            "pkg:deb/debian/snipe-it": 160
         },
         "\"grokability, inc.\":\"snipe-it\"": {
             "pkg:deb/debian/snipe-it": 1
@@ -6602,7 +6602,7 @@
             "pkg:deb/debian/wordpress": 1
         },
         "\"guzzle\":\"guzzle\"": {
-            "pkg:deb/debian/guzzle": 18,
+            "pkg:deb/debian/guzzle": 19,
             "pkg:deb/debian/mediawiki": 5
         },
         "\"guzzle\":\"psr7\"": {
@@ -7932,7 +7932,7 @@
             "pkg:deb/debian/rust-kamadak-exif": 1
         },
         "\"kamailio\":\"kamailio\"": {
-            "pkg:deb/debian/kamailio": 2
+            "pkg:deb/debian/kamailio": 3
         },
         "\"kaminari\":\"kaminari\"": {
             "pkg:deb/debian/ruby-kaminari": 2
@@ -8114,7 +8114,7 @@
             "pkg:deb/debian/python-multipart": 9
         },
         "\"kludex\":\"starlette\"": {
-            "pkg:deb/debian/starlette": 7
+            "pkg:deb/debian/starlette": 9
         },
         "\"knplabs\":\"snappy\"": {
             "pkg:deb/debian/civicrm": 1
@@ -9410,7 +9410,7 @@
             "pkg:deb/debian/krb5": 1
         },
         "\"mit\":\"krb5\"": {
-            "pkg:deb/debian/krb5": 17
+            "pkg:deb/debian/krb5": 18
         },
         "\"mitmproxy\":\"mitmproxy\"": {
             "pkg:deb/debian/mitmproxy": 4
@@ -12703,7 +12703,8 @@
             "pkg:deb/debian/open5gs": 3
         },
         "\"nextcloud\":\"nextcloud server\"": {
-            "pkg:deb/debian/nextcloud": 15
+            "pkg:deb/debian/nextcloud": 15,
+            "pkg:deb/debian/nextcloud-server": 1
         },
         "\"nextcloud\":\"nextcloud\"": {
             "pkg:deb/debian/nextcloud-server": 1
@@ -12894,7 +12895,7 @@
             "pkg:deb/debian/node-undici": 16
         },
         "\"nodemailer\":\"nodemailer\"": {
-            "pkg:deb/debian/node-nodemailer": 27
+            "pkg:deb/debian/node-nodemailer": 28
         },
         "\"noderedis\":\"node-redis\"": {
             "pkg:deb/debian/node-redis": 1
@@ -19066,7 +19067,7 @@
         },
         "\"the document foundation\":\"libreoffice\"": {
             "pkg:deb/debian/hsqldb1.8.0": 2,
-            "pkg:deb/debian/libreoffice": 76
+            "pkg:deb/debian/libreoffice": 78
         },
         "\"the document foundation\":\"libvisio\"": {
             "pkg:deb/debian/libvisio": 1
@@ -19625,7 +19626,7 @@
             "pkg:deb/debian/libimager-perl": 1
         },
         "\"tornadoweb\":\"tornado\"": {
-            "pkg:deb/debian/python-tornado": 28,
+            "pkg:deb/debian/python-tornado": 31,
             "pkg:deb/debian/salt": 1
         },
         "\"torprject\":\"tor\"": {
@@ -20340,7 +20341,7 @@
             "pkg:deb/debian/php-web-token-jwt-framework": 3
         },
         "\"web-token\":\"jwt-framework\"": {
-            "pkg:deb/debian/php-web-token-jwt-framework": 15
+            "pkg:deb/debian/php-web-token-jwt-framework": 17
         },
         "\"web-token\":\"jwt-library\"": {
             "pkg:deb/debian/php-web-token-jwt-framework": 14
@@ -22269,8 +22270,8 @@
             "pkg:deb/debian/freeradius": 1
         },
         "cpe:2.3:a:freerdp:freerdp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/freerdp2": 198,
-            "pkg:deb/debian/freerdp3": 198
+            "pkg:deb/debian/freerdp2": 218,
+            "pkg:deb/debian/freerdp3": 218
         },
         "cpe:2.3:a:freeswitch:freeswitch:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/freeswitch": 1
@@ -22338,7 +22339,7 @@
             "pkg:deb/debian/whisper.cpp": 5
         },
         "cpe:2.3:a:ggml:llama.cpp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/llama.cpp": 22
+            "pkg:deb/debian/llama.cpp": 23
         },
         "cpe:2.3:a:ghost:ghost:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ghost": 49
@@ -22726,7 +22727,7 @@
             "pkg:deb/debian/gunicorn": 2
         },
         "cpe:2.3:a:guzzlephp:guzzle:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/guzzle": 8
+            "pkg:deb/debian/guzzle": 9
         },
         "cpe:2.3:a:h2o_project:picotls:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/picotls": 1
@@ -23031,7 +23032,7 @@
             "pkg:deb/debian/tsmuxer": 8
         },
         "cpe:2.3:a:kamailio:kamailio:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/kamailio": 7
+            "pkg:deb/debian/kamailio": 8
         },
         "cpe:2.3:a:kaminari_project:kaminari:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ruby-kaminari": 1
@@ -23748,6 +23749,9 @@
         "cpe:2.3:a:nextcloud:nextcloud:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/nextcloud-server": 1
         },
+        "cpe:2.3:a:nextcloud:nextcloud_server:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/nextcloud-server": 1
+        },
         "cpe:2.3:a:nextcloud:server:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/nextcloud-server": 2
         },
@@ -23823,7 +23827,7 @@
             "pkg:deb/debian/node-undici": 4
         },
         "cpe:2.3:a:nodemailer:nodemailer:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/node-nodemailer": 25
+            "pkg:deb/debian/node-nodemailer": 26
         },
         "cpe:2.3:a:nokogiri:nokogiri:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ruby-nokogiri": 4
@@ -25109,7 +25113,7 @@
             "pkg:deb/debian/libretro-snes9x": 1
         },
         "cpe:2.3:a:snipeitapp:snipe-it:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/snipe-it": 98
+            "pkg:deb/debian/snipe-it": 129
         },
         "cpe:2.3:a:sniproxy_project:sniproxy:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/sniproxy": 1
@@ -25341,7 +25345,7 @@
             "pkg:deb/debian/tmux": 1
         },
         "cpe:2.3:a:tornadoweb:tornado:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/python-tornado": 13
+            "pkg:deb/debian/python-tornado": 16
         },
         "cpe:2.3:a:torproject:tor:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/tor": 13
@@ -25979,7 +25983,7 @@
             "pkg:deb/debian/aardvark-dns": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"accountsservice\"": {
-            "pkg:deb/debian/accountsservice": 1
+            "pkg:deb/debian/accountsservice": 2
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"acl\"": {
             "pkg:deb/debian/acl": 1
@@ -27390,7 +27394,7 @@
             "pkg:deb/debian/shadow": 3
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shim\"": {
-            "pkg:deb/debian/shim": 8
+            "pkg:deb/debian/shim": 9
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"shim-signed\"": {
             "pkg:deb/debian/shim": 7
@@ -27406,6 +27410,9 @@
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sox\"": {
             "pkg:deb/debian/sox": 4
+        },
+        "\"https://access.redhat.com/downloads/content/package-browser/\":\"speech-tools\"": {
+            "pkg:deb/debian/speech-tools": 1
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"spice\"": {
             "pkg:deb/debian/spice": 3
@@ -30657,7 +30664,7 @@
             "pkg:deb/debian/pydantic": 7
         },
         "\"https://pypi.org\":\"starlette\"": {
-            "pkg:deb/debian/starlette": 1
+            "pkg:deb/debian/starlette": 3
         },
         "\"https://pypi.org/\":\"pyarrow\"": {
             "pkg:deb/debian/apache-arrow": 1
@@ -32578,7 +32585,7 @@
             "pkg:deb/debian/geany": 1
         },
         "pkg:github/ggml-org/llama.cpp": {
-            "pkg:deb/debian/llama.cpp": 12
+            "pkg:deb/debian/llama.cpp": 13
         },
         "pkg:github/giuspen/cherrytree": {
             "pkg:deb/debian/cherrytree": 2
@@ -32660,6 +32667,9 @@
         },
         "pkg:github/jorisvink/kore": {
             "pkg:deb/debian/kore": 1
+        },
+        "pkg:github/kamailio/kamailio": {
+            "pkg:deb/debian/kamailio": 1
         },
         "pkg:github/kanboard/kanboard": {
             "pkg:deb/debian/kanboard": 3
@@ -32815,6 +32825,9 @@
         },
         "pkg:github/networkupstools/nut": {
             "pkg:deb/debian/nut": 1
+        },
+        "pkg:github/nextcloud/server": {
+            "pkg:deb/debian/nextcloud-server": 1
         },
         "pkg:github/nfs-ganesha/nfs-ganesha": {
             "pkg:deb/debian/nfs-ganesha": 1
@@ -33677,7 +33690,7 @@
             "pkg:deb/debian/node-node-forge": 1
         },
         "pkg:npm/nodemailer": {
-            "pkg:deb/debian/node-nodemailer": 25
+            "pkg:deb/debian/node-nodemailer": 26
         },
         "pkg:npm/open": {
             "pkg:deb/debian/node-open": 1
@@ -34062,7 +34075,7 @@
             "pkg:deb/debian/pytorch-vision": 2
         },
         "pkg:pypi/tornado": {
-            "pkg:deb/debian/python-tornado": 12
+            "pkg:deb/debian/python-tornado": 15
         },
         "pkg:pypi/trytond": {
             "pkg:deb/debian/tryton-server": 3
