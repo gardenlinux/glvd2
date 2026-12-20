@@ -2373,7 +2373,7 @@
             "pkg:deb/debian/assertj-core": 1
         },
         "\"assimp\":\"assimp\"": {
-            "pkg:deb/debian/assimp": 31
+            "pkg:deb/debian/assimp": 32
         },
         "\"asterisk\":\"asterisk\"": {
             "pkg:deb/debian/asterisk": 37
@@ -2464,6 +2464,9 @@
         },
         "\"axios\":\"axios/axios\"": {
             "pkg:deb/debian/node-axios": 1
+        },
+        "\"axoflow\":\"axosyslog\"": {
+            "pkg:deb/debian/axosyslog": 4
         },
         "\"azure\":\"azure-c-shared-utility\"": {
             "pkg:deb/debian/azure-uamqp-python": 1
@@ -3799,7 +3802,7 @@
             "pkg:deb/debian/dirmngr": 1
         },
         "\"distribution\":\"distribution\"": {
-            "pkg:deb/debian/docker-registry": 5
+            "pkg:deb/debian/docker-registry": 6
         },
         "\"distrobox\":\"distrobox\"": {
             "pkg:deb/debian/distrobox": 1
@@ -4745,6 +4748,9 @@
         "\"fontconfig project\":\"fontconfig\"": {
             "pkg:deb/debian/fontconfig": 1
         },
+        "\"fontello\":\"svgpath\"": {
+            "pkg:deb/debian/node-svg2ttf": 1
+        },
         "\"fontforge\":\"fontforge\"": {
             "pkg:deb/debian/fontforge": 15
         },
@@ -5513,7 +5519,7 @@
             "pkg:deb/debian/autogen": 1
         },
         "\"gnu\":\"libredwg\"": {
-            "pkg:deb/debian/libredwg": 14
+            "pkg:deb/debian/libredwg": 15
         },
         "\"gnu\":\"m4\"": {
             "pkg:deb/debian/m4": 1
@@ -7932,7 +7938,7 @@
             "pkg:deb/debian/rust-kamadak-exif": 1
         },
         "\"kamailio\":\"kamailio\"": {
-            "pkg:deb/debian/kamailio": 3
+            "pkg:deb/debian/kamailio": 4
         },
         "\"kaminari\":\"kaminari\"": {
             "pkg:deb/debian/ruby-kaminari": 2
@@ -8620,7 +8626,7 @@
             "pkg:deb/debian/limesurvey": 1
         },
         "\"limesurvey\":\"limesurvey community edition\"": {
-            "pkg:deb/debian/limesurvey": 16
+            "pkg:deb/debian/limesurvey": 19
         },
         "\"limesurvey\":\"limesurvey\"": {
             "pkg:deb/debian/limesurvey": 18
@@ -11591,7 +11597,7 @@
             "pkg:deb/debian/open-vm-tools": 2
         },
         "\"n/a\":\"open5gs\"": {
-            "pkg:deb/debian/open5gs": 130
+            "pkg:deb/debian/open5gs": 131
         },
         "\"n/a\":\"open62541\"": {
             "pkg:deb/debian/open62541": 2
@@ -13768,7 +13774,7 @@
             "pkg:deb/debian/pdns-recursor": 3
         },
         "\"open5gs\":\"open5gs\"": {
-            "pkg:deb/debian/open5gs": 24
+            "pkg:deb/debian/open5gs": 25
         },
         "\"open62541 project / o6 automation gmbh\":\"open62541\"": {
             "pkg:deb/debian/open62541": 2
@@ -14081,7 +14087,7 @@
             "pkg:deb/debian/python-opentelemetry": 1
         },
         "\"opentofu\":\"opentofu\"": {
-            "pkg:deb/debian/opentofu": 3
+            "pkg:deb/debian/opentofu": 4
         },
         "\"openttd\":\"openttd\"": {
             "pkg:deb/debian/openttd": 1
@@ -14418,6 +14424,9 @@
         },
         "\"osmocom\":\"osmo-iuh\"": {
             "pkg:deb/debian/osmo-iuh": 1
+        },
+        "\"osmocom\":\"osmo-sgsn\"": {
+            "pkg:deb/debian/osmo-sgsn": 1
         },
         "\"ospg\":\"binwalk\"": {
             "pkg:deb/debian/binwalk": 1
@@ -18549,7 +18558,7 @@
             "pkg:deb/debian/sudo": 5
         },
         "\"sudo-project\":\"sudo\"": {
-            "pkg:deb/debian/sudo": 2
+            "pkg:deb/debian/sudo": 3
         },
         "\"suphp\":\"suphp\"": {
             "pkg:deb/debian/suphp": 1
@@ -21547,7 +21556,7 @@
             "pkg:deb/debian/asio": 1
         },
         "cpe:2.3:a:assimp:assimp:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/assimp": 60
+            "pkg:deb/debian/assimp": 61
         },
         "cpe:2.3:a:asterisk:asterisk:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/asterisk": 2
@@ -21953,6 +21962,9 @@
         },
         "cpe:2.3:a:digitaldruid:hoteldruid:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/hoteldruid": 1
+        },
+        "cpe:2.3:a:distribution:distribution:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/docker-registry": 1
         },
         "cpe:2.3:a:distrobox:distrobox:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/distrobox": 1
@@ -22505,7 +22517,7 @@
             "pkg:deb/debian/libidn": 1
         },
         "cpe:2.3:a:gnu:libredwg:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/libredwg": 14
+            "pkg:deb/debian/libredwg": 15
         },
         "cpe:2.3:a:gnu:m4:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/m4": 1
@@ -23032,7 +23044,7 @@
             "pkg:deb/debian/tsmuxer": 8
         },
         "cpe:2.3:a:kamailio:kamailio:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/kamailio": 8
+            "pkg:deb/debian/kamailio": 9
         },
         "cpe:2.3:a:kaminari_project:kaminari:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/ruby-kaminari": 1
@@ -23286,7 +23298,7 @@
             "pkg:deb/debian/limesurvey": 16
         },
         "cpe:2.3:a:limesurvey:limesurvey_community_edition:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/limesurvey": 16
+            "pkg:deb/debian/limesurvey": 19
         },
         "cpe:2.3:a:linux:kernel:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/linux": 2
@@ -24004,7 +24016,7 @@
             "pkg:deb/debian/dovecot": 1
         },
         "cpe:2.3:a:open5gs:open5gs:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/open5gs": 132
+            "pkg:deb/debian/open5gs": 134
         },
         "cpe:2.3:a:open62541:open62541:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/open62541": 6
@@ -25187,7 +25199,7 @@
             "pkg:deb/debian/sublime-text": 1
         },
         "cpe:2.3:a:sudo_project:sudo:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/sudo": 6
+            "pkg:deb/debian/sudo": 7
         },
         "cpe:2.3:a:svaarala:duktape:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/duktape": 1
@@ -26071,7 +26083,7 @@
             "pkg:deb/debian/clevis": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"cockpit\"": {
-            "pkg:deb/debian/cockpit": 11
+            "pkg:deb/debian/cockpit": 12
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"cockpit-files\"": {
             "pkg:deb/debian/cockpit-files": 3
@@ -32327,7 +32339,7 @@
             "pkg:deb/debian/librecad": 1
         },
         "pkg:github/LibreDWG/libredwg": {
-            "pkg:deb/debian/libredwg": 2
+            "pkg:deb/debian/libredwg": 3
         },
         "pkg:github/LimeSurvey/LimeSurvey": {
             "pkg:deb/debian/limesurvey": 3
@@ -32404,7 +32416,7 @@
             "pkg:deb/debian/bluez-alsa": 1
         },
         "pkg:github/assimp/assimp": {
-            "pkg:deb/debian/assimp": 23
+            "pkg:deb/debian/assimp": 24
         },
         "pkg:github/avahi/avahi": {
             "pkg:deb/debian/avahi": 3
@@ -32669,7 +32681,7 @@
             "pkg:deb/debian/kore": 1
         },
         "pkg:github/kamailio/kamailio": {
-            "pkg:deb/debian/kamailio": 1
+            "pkg:deb/debian/kamailio": 2
         },
         "pkg:github/kanboard/kanboard": {
             "pkg:deb/debian/kanboard": 3
@@ -32868,7 +32880,7 @@
             "pkg:deb/debian/ollama": 1
         },
         "pkg:github/open5gs/open5gs": {
-            "pkg:deb/debian/open5gs": 9
+            "pkg:deb/debian/open5gs": 10
         },
         "pkg:github/open62541/open62541": {
             "pkg:deb/debian/open62541": 1
@@ -32887,6 +32899,9 @@
         },
         "pkg:github/osTicket/osTicket": {
             "pkg:deb/debian/osticket": 1
+        },
+        "pkg:github/osmocom/osmo-sgsn": {
+            "pkg:deb/debian/osmo-sgsn": 1
         },
         "pkg:github/ossc-db/pg_hint_plan": {
             "pkg:deb/debian/pg-hint-plan-17": 1,
@@ -32996,7 +33011,7 @@
             "pkg:deb/debian/libheif": 12
         },
         "pkg:github/sudo-project/sudo": {
-            "pkg:deb/debian/sudo": 3
+            "pkg:deb/debian/sudo": 4
         },
         "pkg:github/svarshavchik/courier": {
             "pkg:deb/debian/courier": 1
@@ -33103,6 +33118,9 @@
         "pkg:golang/github.com/diskfs/go-diskfs": {
             "pkg:deb/debian/rclone": 1
         },
+        "pkg:golang/github.com/distribution/distribution/v3": {
+            "pkg:deb/debian/docker-registry": 1
+        },
         "pkg:golang/github.com/dundee/gdu/v5": {
             "pkg:deb/debian/gdu": 1
         },
@@ -33173,7 +33191,7 @@
             "pkg:deb/debian/openbao": 16
         },
         "pkg:golang/github.com/opentofu/opentofu": {
-            "pkg:deb/debian/opentofu": 3
+            "pkg:deb/debian/opentofu": 4
         },
         "pkg:golang/github.com/rclone/rclone": {
             "pkg:deb/debian/rclone": 26
@@ -33727,6 +33745,9 @@
         },
         "pkg:npm/source-map-js": {
             "pkg:deb/debian/node-postcss": 1
+        },
+        "pkg:npm/svgpath": {
+            "pkg:deb/debian/node-svg2ttf": 1
         },
         "pkg:npm/tar-fs": {
             "pkg:deb/debian/node-tar-fs": 1

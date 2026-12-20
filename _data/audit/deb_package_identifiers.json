@@ -1527,6 +1527,14 @@
             "pkg:maven/org.apache.axis/axis"
         ]
     },
+    "pkg:deb/debian/axosyslog": {
+        "VendorProductIDs": [
+            "\"axoflow\":\"axosyslog\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/ayttm": {
         "VendorProductIDs": [
             "\"n/a\":\"ayttm\""
@@ -4437,9 +4445,13 @@
             "\"distribution\":\"distribution\"",
             "\"n/a\":\"distribution/distribution\""
         ],
-        "CPEs": null,
+        "CPEs": [
+            "cpe:2.3:a:distribution:distribution:*:*:*:*:*:*:*:*"
+        ],
         "PackageIDs": null,
-        "PackageURLs": null
+        "PackageURLs": [
+            "pkg:golang/github.com/distribution/distribution/v3"
+        ]
     },
     "pkg:deb/debian/docker.io": {
         "VendorProductIDs": [
@@ -22739,6 +22751,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/node-svg2ttf": {
+        "VendorProductIDs": [
+            "\"fontello\":\"svgpath\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:npm/svgpath"
+        ]
+    },
     "pkg:deb/debian/node-svgo": {
         "VendorProductIDs": [
             "\"svg\":\"svgo\""
@@ -25535,6 +25557,16 @@
         "CPEs": null,
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/osmo-sgsn": {
+        "VendorProductIDs": [
+            "\"osmocom\":\"osmo-sgsn\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/osmocom/osmo-sgsn"
+        ]
     },
     "pkg:deb/debian/osquery": {
         "VendorProductIDs": [
