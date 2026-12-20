@@ -2611,6 +2611,9 @@
         "\"biopython\":\"biopython\"": {
             "pkg:deb/debian/python-biopython": 1
         },
+        "\"biosig\":\"libbiosig\"": {
+            "pkg:deb/debian/biosig": 1
+        },
         "\"bitcoin\":\"bitcoin\"": {
             "pkg:deb/debian/bitcoin": 1
         },
@@ -20195,6 +20198,7 @@
             "pkg:deb/debian/vifm": 2
         },
         "\"vim\":\"vim\"": {
+            "pkg:deb/debian/libvterm": 1,
             "pkg:deb/debian/vim": 80
         },
         "\"vim\":\"vim/vim\"": {
@@ -25915,6 +25919,9 @@
         "cpe:2.3:o:apple:watchos:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/webkit2gtk": 5,
             "pkg:deb/debian/wpewebkit": 4
+        },
+        "cpe:2.3:o:biosig:libbiosig:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/biosig": 1
         },
         "cpe:2.3:o:canonical:ubantu_kernel:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/linux": 2

@@ -1844,11 +1844,13 @@
     },
     "pkg:deb/debian/biosig": {
         "VendorProductIDs": [
+            "\"biosig\":\"libbiosig\"",
             "\"the biosig project\":\"libbiosig\"",
             "\"the_biosig_project\":\"libbiosig\""
         ],
         "CPEs": [
-            "cpe:2.3:a:the_biosig_project:libbiosig:*:*:*:*:*:*:*:*"
+            "cpe:2.3:a:the_biosig_project:libbiosig:*:*:*:*:*:*:*:*",
+            "cpe:2.3:o:biosig:libbiosig:*:*:*:*:*:*:*:*"
         ],
         "PackageIDs": null,
         "PackageURLs": null
@@ -17487,6 +17489,14 @@
             "\"https://chromium.googlesource.com/\":\"libvpx\"",
             "\"https://chromium.googlesource.com/webm/\":\"libvpx\""
         ],
+        "PackageURLs": null
+    },
+    "pkg:deb/debian/libvterm": {
+        "VendorProductIDs": [
+            "\"vim\":\"vim\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
         "PackageURLs": null
     },
     "pkg:deb/debian/libweb-api-perl": {
