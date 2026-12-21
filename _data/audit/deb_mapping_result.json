@@ -2783,6 +2783,9 @@
         "\"buc\":\"traceroute\"": {
             "pkg:deb/debian/traceroute": 1
         },
+        "\"buildbot\":\"buildbot\"": {
+            "pkg:deb/debian/buildbot": 1
+        },
         "\"builderio\":\"builderio/qwik\"": {
             "pkg:deb/debian/qwik": 1
         },
@@ -2811,7 +2814,7 @@
             "pkg:deb/debian/rust-rustix": 1
         },
         "\"bytecodealliance\":\"wasmtime\"": {
-            "pkg:deb/debian/rust-wasmtime": 88
+            "pkg:deb/debian/rust-wasmtime": 105
         },
         "\"byvoid\":\"opencc\"": {
             "pkg:deb/debian/opencc": 1
@@ -14748,7 +14751,7 @@
             "pkg:deb/debian/phpbb3": 1
         },
         "\"phpipam\":\"phpipam\"": {
-            "pkg:deb/debian/phpipam": 13
+            "pkg:deb/debian/phpipam": 14
         },
         "\"phpipam\":\"phpipam/phpipam\"": {
             "pkg:deb/debian/phpipam": 19
@@ -15090,7 +15093,7 @@
             "pkg:deb/debian/ejabberd": 1
         },
         "\"proftpd project\":\"proftpd\"": {
-            "pkg:deb/debian/proftpd-dfsg": 10
+            "pkg:deb/debian/proftpd-dfsg": 14
         },
         "\"proftpd\":\"proftpd\"": {
             "pkg:deb/debian/proftpd-dfsg": 5
@@ -16521,6 +16524,9 @@
         "\"rurban\":\"gd\"": {
             "pkg:deb/debian/libgd-perl": 1
         },
+        "\"russell marks\":\"nomarch\"": {
+            "pkg:deb/debian/nomarch": 1
+        },
         "\"russellhaering\":\"gosaml2\"": {
             "pkg:deb/debian/golang-github-russellhaering-gosaml2": 1
         },
@@ -16665,6 +16671,9 @@
         },
         "\"samboy\":\"maradns\"": {
             "pkg:deb/debian/maradns": 1
+        },
+        "\"saml-toolkits\":\"python3-saml\"": {
+            "pkg:deb/debian/python3-onelogin-saml2": 1
         },
         "\"saml-toolkits\":\"ruby-saml\"": {
             "pkg:deb/debian/ruby-saml": 7
@@ -18419,7 +18428,7 @@
             "pkg:deb/debian/sqlite3": 1
         },
         "\"sqlite\":\"sqlite\"": {
-            "pkg:deb/debian/sqlite3": 25
+            "pkg:deb/debian/sqlite3": 34
         },
         "\"sqlite\":\"sqlite3\"": {
             "pkg:deb/debian/sqlite3": 1
@@ -19079,7 +19088,7 @@
         },
         "\"the document foundation\":\"libreoffice\"": {
             "pkg:deb/debian/hsqldb1.8.0": 2,
-            "pkg:deb/debian/libreoffice": 78
+            "pkg:deb/debian/libreoffice": 79
         },
         "\"the document foundation\":\"libvisio\"": {
             "pkg:deb/debian/libvisio": 1
@@ -20649,7 +20658,7 @@
             "pkg:deb/debian/wolfssh": 4
         },
         "\"wolfssl\":\"wolfssl\"": {
-            "pkg:deb/debian/wolfssl": 98
+            "pkg:deb/debian/wolfssl": 111
         },
         "\"woodpecker-ci\":\"woodpecker\"": {
             "pkg:deb/debian/woodpecker": 6
@@ -20784,7 +20793,7 @@
         },
         "\"xen\":\"xen\"": {
             "pkg:deb/debian/linux": 6,
-            "pkg:deb/debian/xen": 156
+            "pkg:deb/debian/xen": 157
         },
         "\"xerial\":\"snappy-java\"": {
             "pkg:deb/debian/snappy-java": 4
@@ -20884,7 +20893,7 @@
             "pkg:deb/debian/libwoodstox-java": 1
         },
         "\"xstream\":\"xstream\"": {
-            "pkg:deb/debian/libxstream-java": 2
+            "pkg:deb/debian/libxstream-java": 4
         },
         "\"yahoo\":\"serialize-javascript\"": {
             "pkg:deb/debian/node-serialize-javascript": 4
@@ -21713,6 +21722,9 @@
         "cpe:2.3:a:buc:traceroute:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/traceroute": 1
         },
+        "cpe:2.3:a:buildbot:buildbot:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/buildbot": 1
+        },
         "cpe:2.3:a:busybox:busybox:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/busybox": 8
         },
@@ -21728,7 +21740,7 @@
             "pkg:deb/debian/rust-rustix": 1
         },
         "cpe:2.3:a:bytecodealliance:wasmtime:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/rust-wasmtime": 41
+            "pkg:deb/debian/rust-wasmtime": 58
         },
         "cpe:2.3:a:c-ares:c-ares:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/c-ares": 1
@@ -23374,8 +23386,8 @@
             "pkg:deb/debian/mantis": 2
         },
         "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/mariadb": 1,
-            "pkg:deb/debian/mariadb-10.5": 1
+            "pkg:deb/debian/mariadb": 3,
+            "pkg:deb/debian/mariadb-10.5": 3
         },
         "cpe:2.3:a:mariadb_foundation:mariadb_server:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/mariadb": 1
@@ -24521,7 +24533,7 @@
             "pkg:deb/debian/node-prismjs": 1
         },
         "cpe:2.3:a:proftpd:proftpd:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/proftpd-dfsg": 16
+            "pkg:deb/debian/proftpd-dfsg": 20
         },
         "cpe:2.3:a:prometheus:prometheus:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/golang-github-prometheus-common": 1
@@ -25151,7 +25163,7 @@
             "pkg:deb/debian/libspring-java": 1
         },
         "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/sqlite3": 22
+            "pkg:deb/debian/sqlite3": 31
         },
         "cpe:2.3:a:sqlitedict:sqlitedict:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/sqlitedict": 1
@@ -27453,7 +27465,7 @@
             "pkg:deb/debian/squid": 5
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"sssd\"": {
-            "pkg:deb/debian/sssd": 43
+            "pkg:deb/debian/sssd": 44
         },
         "\"https://access.redhat.com/downloads/content/package-browser/\":\"stunnel\"": {
             "pkg:deb/debian/stunnel": 2
@@ -29457,7 +29469,10 @@
             "pkg:deb/debian/wolfssl": 1
         },
         "\"https://github.com/wolfSSL/wolfssl\":\"wolfssl\"": {
-            "pkg:deb/debian/wolfssl": 3
+            "pkg:deb/debian/wolfssl": 4
+        },
+        "\"https://github.com/wolfSSL/wolfssl/releases\":\"wolfssl\"": {
+            "pkg:deb/debian/wolfssl": 1
         },
         "\"https://github.com/yahoo/serialize-javascript\":\"serialize-javascript\"": {
             "pkg:deb/debian/node-serialize-javascript": 1
@@ -31902,13 +31917,13 @@
             "pkg:deb/debian/uv": 1
         },
         "pkg:cargo/wasmtime": {
-            "pkg:deb/debian/rust-wasmtime": 29
+            "pkg:deb/debian/rust-wasmtime": 43
         },
         "pkg:cargo/wasmtime-wasi": {
             "pkg:deb/debian/rust-wasmtime": 8
         },
         "pkg:cargo/wasmtime-wasi-http": {
-            "pkg:deb/debian/rust-wasmtime": 4
+            "pkg:deb/debian/rust-wasmtime": 7
         },
         "pkg:composer/apache/thrift": {
             "pkg:deb/debian/thrift": 10
@@ -32232,6 +32247,9 @@
         },
         "pkg:deb/debian/libmpeg3": {
             "pkg:deb/debian/libmpeg3": 1
+        },
+        "pkg:deb/debian/nomarch": {
+            "pkg:deb/debian/nomarch": 1
         },
         "pkg:deb/debian/wide-dhcpv6": {
             "pkg:deb/debian/wide-dhcpv6": 1
@@ -32940,7 +32958,7 @@
             "pkg:deb/debian/erlang-jose": 8
         },
         "pkg:github/proftpd/proftpd": {
-            "pkg:deb/debian/proftpd-dfsg": 9
+            "pkg:deb/debian/proftpd-dfsg": 13
         },
         "pkg:github/prometheus/prometheus": {
             "pkg:deb/debian/golang-github-prometheus-common": 1
@@ -33003,7 +33021,7 @@
             "pkg:deb/debian/electrum": 1
         },
         "pkg:github/sqlite/sqlite": {
-            "pkg:deb/debian/sqlite3": 9
+            "pkg:deb/debian/sqlite3": 18
         },
         "pkg:github/sshock/AFFLIBv3": {
             "pkg:deb/debian/afflib": 1
@@ -33924,6 +33942,9 @@
         "pkg:pypi/bleach": {
             "pkg:deb/debian/python-bleach": 2
         },
+        "pkg:pypi/buildbot": {
+            "pkg:deb/debian/buildbot": 1
+        },
         "pkg:pypi/celery": {
             "pkg:deb/debian/celery": 1
         },
@@ -34065,6 +34086,9 @@
         },
         "pkg:pypi/python-jose": {
             "pkg:deb/debian/python-jose": 2
+        },
+        "pkg:pypi/python3-saml": {
+            "pkg:deb/debian/python3-onelogin-saml2": 1
         },
         "pkg:pypi/radicale": {
             "pkg:deb/debian/radicale": 1

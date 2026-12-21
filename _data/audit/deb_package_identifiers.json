@@ -2352,6 +2352,18 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/buildbot": {
+        "VendorProductIDs": [
+            "\"buildbot\":\"buildbot\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:buildbot:buildbot:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/buildbot"
+        ]
+    },
     "pkg:deb/debian/buildstream": {
         "VendorProductIDs": [
             "\"apache software foundation\":\"apache buildstream\""
@@ -23222,6 +23234,16 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/nomarch": {
+        "VendorProductIDs": [
+            "\"russell marks\":\"nomarch\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:deb/debian/nomarch"
+        ]
+    },
     "pkg:deb/debian/nordvpn": {
         "VendorProductIDs": [
             "\"nordvpn\":\"nordvpn\""
@@ -30066,6 +30088,16 @@
         ],
         "PackageIDs": null,
         "PackageURLs": null
+    },
+    "pkg:deb/debian/python3-onelogin-saml2": {
+        "VendorProductIDs": [
+            "\"saml-toolkits\":\"python3-saml\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:pypi/python3-saml"
+        ]
     },
     "pkg:deb/debian/python3.10": {
         "VendorProductIDs": [
@@ -38255,6 +38287,7 @@
         "PackageIDs": [
             "\"https://github.com/wolfSSL/wolfssl\":\"wolfSSL\"",
             "\"https://github.com/wolfSSL/wolfssl\":\"wolfssl\"",
+            "\"https://github.com/wolfSSL/wolfssl/releases\":\"wolfssl\"",
             "\"https://www.wolfssl.com/download\":\"wolfssl\"",
             "\"https://www.wolfssl.com/download/\":\"wolfSSL\"",
             "\"https://www.wolfssl.com/download/\":\"wolfssl\""
