@@ -4097,6 +4097,9 @@
         "\"ecki\":\"net-tools\"": {
             "pkg:deb/debian/net-tools": 1
         },
+        "\"eclipse foundation\":\"eclipse iceoryx™\"": {
+            "pkg:deb/debian/iceoryx": 2
+        },
         "\"eclipse foundation\":\"eclipse ide\"": {
             "pkg:deb/debian/eclipse": 1
         },
@@ -4634,7 +4637,7 @@
             "pkg:deb/debian/fetchmail": 1
         },
         "\"ffmpeg\":\"ffmpeg\"": {
-            "pkg:deb/debian/ffmpeg": 321
+            "pkg:deb/debian/ffmpeg": 324
         },
         "\"ffuf\":\"ffuf\"": {
             "pkg:deb/debian/ffuf": 1
@@ -8749,6 +8752,9 @@
         "\"llama.cpp\":\"llama.cpp\"": {
             "pkg:deb/debian/llama.cpp": 17
         },
+        "\"lldap\":\"lldap\"": {
+            "pkg:deb/debian/lldap": 1
+        },
         "\"lldpd\":\"lldpd\"": {
             "pkg:deb/debian/lldpd": 1
         },
@@ -10646,7 +10652,7 @@
             "pkg:deb/debian/gpac": 12
         },
         "\"n/a\":\"gpac\"": {
-            "pkg:deb/debian/gpac": 80
+            "pkg:deb/debian/gpac": 83
         },
         "\"n/a\":\"gpac\\\"\"": {
             "pkg:deb/debian/ccextractor": 1,
@@ -22684,7 +22690,7 @@
             "pkg:deb/debian/ausweisapp2": 1
         },
         "cpe:2.3:a:gpac:gpac:*:*:*:*:*:*:*:*": {
-            "pkg:deb/debian/gpac": 186
+            "pkg:deb/debian/gpac": 189
         },
         "cpe:2.3:a:gpsd_project:gpsd:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/gpsd": 2
@@ -23351,6 +23357,9 @@
         },
         "cpe:2.3:a:llama.cpp:llama.cpp:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/llama.cpp": 1
+        },
+        "cpe:2.3:a:lldap:lldap:*:*:*:*:*:*:*:*": {
+            "pkg:deb/debian/lldap": 1
         },
         "cpe:2.3:a:llvm:llvm-project:*:*:*:*:*:*:*:*": {
             "pkg:deb/debian/llvm-toolchain-18": 2,
@@ -28462,6 +28471,9 @@
         "\"https://cpan.org/modules\":\"CSS-Minifier-XS\"": {
             "pkg:deb/debian/libcss-minifier-xs-perl": 1
         },
+        "\"https://cpan.org/modules\":\"Cache-Cache\"": {
+            "pkg:deb/debian/libcache-cache-perl": 1
+        },
         "\"https://cpan.org/modules\":\"Catalyst-Authentication-Credential-HTTP\"": {
             "pkg:deb/debian/libcatalyst-authentication-credential-http-perl": 1
         },
@@ -32041,6 +32053,9 @@
             "pkg:deb/debian/libcpan-meta-yaml-perl": 1,
             "pkg:deb/debian/perl": 1
         },
+        "pkg:cpan/Cache-Cache": {
+            "pkg:deb/debian/libcache-cache-perl": 1
+        },
         "pkg:cpan/Catalyst-Plugin-Authentication": {
             "pkg:deb/debian/libcatalyst-plugin-authentication-perl": 1
         },
@@ -32780,6 +32795,9 @@
         },
         "pkg:github/libyal/libpff": {
             "pkg:deb/debian/libpff": 1
+        },
+        "pkg:github/lldap/lldap": {
+            "pkg:deb/debian/lldap": 1
         },
         "pkg:github/mackron/dr_libs": {
             "pkg:deb/debian/libchdr": 1

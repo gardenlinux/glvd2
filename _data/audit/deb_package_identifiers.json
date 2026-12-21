@@ -11399,6 +11399,14 @@
         "PackageIDs": null,
         "PackageURLs": null
     },
+    "pkg:deb/debian/iceoryx": {
+        "VendorProductIDs": [
+            "\"eclipse foundation\":\"eclipse iceoryx™\""
+        ],
+        "CPEs": null,
+        "PackageIDs": null,
+        "PackageURLs": null
+    },
     "pkg:deb/debian/icinga-php-library": {
         "VendorProductIDs": [
             "\"icinga\":\"ipl-web\""
@@ -14069,6 +14077,16 @@
         "PackageIDs": null,
         "PackageURLs": [
             "pkg:github/cacalabs/libcaca"
+        ]
+    },
+    "pkg:deb/debian/libcache-cache-perl": {
+        "VendorProductIDs": null,
+        "CPEs": null,
+        "PackageIDs": [
+            "\"https://cpan.org/modules\":\"Cache-Cache\""
+        ],
+        "PackageURLs": [
+            "pkg:cpan/Cache-Cache"
         ]
     },
     "pkg:deb/debian/libcap2": {
@@ -18392,6 +18410,18 @@
         "PackageIDs": null,
         "PackageURLs": [
             "pkg:github/ggml-org/llama.cpp"
+        ]
+    },
+    "pkg:deb/debian/lldap": {
+        "VendorProductIDs": [
+            "\"lldap\":\"lldap\""
+        ],
+        "CPEs": [
+            "cpe:2.3:a:lldap:lldap:*:*:*:*:*:*:*:*"
+        ],
+        "PackageIDs": null,
+        "PackageURLs": [
+            "pkg:github/lldap/lldap"
         ]
     },
     "pkg:deb/debian/lldpad": {
