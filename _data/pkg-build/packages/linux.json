@@ -25,6 +25,31 @@
         "upstream_version": "6.12.119"
       }
     },
+    "6.12.98-1gl13~bp1877": {
+      "pkg_name": "linux",
+      "version": "6.12.98-1gl13~bp1877",
+      "purl": "pkg:deb/gardenlinux/linux",
+      "repo": "package-linux",
+      "commit": "26788625553f02a5ff6b1c4561446785f8db3075",
+      "provenance": "built-from-upstream",
+      "provenance_override": {
+        "automatic": {
+          "provenance": "unknown"
+        },
+        "configured": {
+          "provenance": "built-from-upstream",
+          "reason": "Assess kernel versions using upstream applicability and branch-specific affectedness."
+        }
+      },
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": false,
+        "upstream_src": false,
+        "has_patches": true,
+        "upstream_version": "6.12.98"
+      }
+    },
     "6.18.65-1gl0~bp2150": {
       "pkg_name": "linux",
       "version": "6.18.65-1gl0~bp2150",
@@ -85,6 +110,37 @@
         "upstream_src": false,
         "has_patches": true,
         "upstream_version": "6.18.67"
+      }
+    },
+    "6.18.70-1gl0~bp2150": {
+      "pkg_name": "linux",
+      "version": "6.18.70-1gl0~bp2150",
+      "purl": "pkg:deb/gardenlinux/linux",
+      "repo": "package-linux",
+      "commit": "e90df418acc02f55e838cac999c1ffc8bf7160c3",
+      "provenance": "built-from-upstream",
+      "provenance_override": {
+        "automatic": {
+          "provenance": "unknown"
+        },
+        "configured": {
+          "provenance": "built-from-upstream",
+          "reason": "Assess kernel versions using upstream applicability and branch-specific affectedness."
+        }
+      },
+      "fixed_cves": [
+        {
+          "id": "CVE-2026-31688",
+          "kind": "patch-filename"
+        }
+      ],
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": false,
+        "upstream_src": false,
+        "has_patches": true,
+        "upstream_version": "6.18.70"
       }
     }
   }

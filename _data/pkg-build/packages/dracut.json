@@ -29,6 +29,21 @@
         "upstream_src": false,
         "has_patches": true
       }
+    },
+    "113-5gl0~bp1877": {
+      "pkg_name": "dracut",
+      "version": "113-5gl0~bp1877",
+      "purl": "pkg:deb/gardenlinux/dracut",
+      "repo": "package-dracut",
+      "commit": "996b5c61fc70a7bb47bbeb2ceaccf2da8ded1020",
+      "provenance": "patched-from-debian",
+      "signals": {
+        "built_by_gl": true,
+        "apt_src": false,
+        "salsa_src": true,
+        "upstream_src": false,
+        "has_patches": true
+      }
     }
   }
 }
