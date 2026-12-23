@@ -1,0 +1,13 @@
+{
+  "skip_reason": "fips-flavor-temporarily-excluded",
+  "release": "1877.31",
+  "asset": {
+    "id": 923329947,
+    "name": "gcp-gardener_fips_prod-arm64-1877.31-1a8539bf.sbom",
+    "browser_download_url": "https://github.com/gardenlinux/gardenlinux/releases/download/1877.31/gcp-gardener_fips_prod-arm64-1877.31-1a8539bf.sbom",
+    "size": 10531385,
+    "digest": "sha256:d5c5f859af95f2b80a1fab03747d40ec190342cb0178e68b3af257afaad274fb"
+  },
+  "flavor": "gcp-gardener_fips_prod-arm64-1877.31",
+  "source_packages": null
+}

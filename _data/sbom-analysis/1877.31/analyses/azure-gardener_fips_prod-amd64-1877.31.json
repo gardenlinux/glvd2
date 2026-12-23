@@ -1,0 +1,13 @@
+{
+  "skip_reason": "fips-flavor-temporarily-excluded",
+  "release": "1877.31",
+  "asset": {
+    "id": 923229948,
+    "name": "azure-gardener_fips_prod-amd64-1877.31-1a8539bf.sbom",
+    "browser_download_url": "https://github.com/gardenlinux/gardenlinux/releases/download/1877.31/azure-gardener_fips_prod-amd64-1877.31-1a8539bf.sbom",
+    "size": 10758620,
+    "digest": "sha256:5a6fd3ffee193010a67aee9c362562f0fd8e40681a526330409aab9be3ceead7"
+  },
+  "flavor": "azure-gardener_fips_prod-amd64-1877.31",
+  "source_packages": null
+}
